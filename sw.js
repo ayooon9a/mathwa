@@ -1,5 +1,7 @@
 // مَثوى - عامل الخدمة: يحفظ التطبيق والقرآن والأدعية للعمل بدون إنترنت
-const VERSION = "mathwa-v1";
+// + التنبيهات عبر OneSignal
+try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"); } catch (e) {}
+const VERSION = "mathwa-v2";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
