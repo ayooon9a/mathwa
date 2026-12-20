@@ -144,8 +144,10 @@ h2{font-size:1.15em;margin:18px 0 6px;color:var(--gink)}
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
 window.OneSignalDeferred = window.OneSignalDeferred || [];
+window.pushErr = "";
 OneSignalDeferred.push(async function (OneSignal) {
-  await OneSignal.init({ appId: "87dc7d41-90c2-43ae-a7a4-4aa05f4130a1", serviceWorkerPath: "sw.js", serviceWorkerParam: { scope: "/" } });
+  try { await OneSignal.init({ appId: "87dc7d41-90c2-43ae-a7a4-4aa05f4130a1", serviceWorkerPath: "OneSignalSDKWorker.js", serviceWorkerParam: { scope: "/push/onesignal/" } });
+  } catch (x) { window.pushErr = String(x && x.message || x); }
   OneSignal.Notifications.addEventListener("permissionChange", () => window.pushRefresh && window.pushRefresh());
   OneSignal.User.PushSubscription.addEventListener("change", () => window.pushRefresh && window.pushRefresh());
 });
@@ -543,7 +545,7 @@ const installHelp = () => isStandalone() ? `<p class="note" style="margin:0">ا�
   : isIOS() ? `<p style="margin:0">افتح الموقع في <b>Safari</b>، ثم اضغط زر <b>المشاركة</b> (المربع والسهم)، ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>`
   : `<p style="margin:0">من قائمة المتصفح (⋮) اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>${installEvt ? `<button class="btn p w" id="inst" style="margin-top:10px">تثبيت التطبيق الآن</button>` : ""}`;
 function withOS(fn) { (window.OneSignalDeferred = window.OneSignalDeferred || []).push(fn); }
-const pushOn = () => !!(window.OneSignal && OneSignal.Notifications && OneSignal.Notifications.permission && OneSignal.User.PushSubscription.optedIn);
+const pushOn = () => !!(window.OneSignal && OneSignal.Notifications && OneSignal.Notifications.permission && OneSignal.User.PushSubscription.optedIn && OneSignal.User.PushSubscription.token);
 function pushBox() {
   if (isIOS() && !isStandalone()) return `<p style="margin:0">على الآيفون والآيباد لازم تضيف التطبيق للشاشة الرئيسية أولًا (الشرح تحت)، وبعدها افتح مَثوى من الأيقونة وارجع هنا وفعّل التنبيهات.</p>`;
   if (!("Notification" in window) || !("serviceWorker" in navigator)) return `<p style="margin:0">متصفحك ما يدعم التنبيهات. جرّب Chrome أو Safari بآخر تحديث.</p>`;
@@ -553,9 +555,12 @@ function pushBox() {
     ? `<p style="margin:0 0 10px">&#128276; التنبيهات مفعّلة ✓ يوصلك تنبيه عند إضافة متوفى جديد وتذكير الجمعة.</p><button class="btn w" id="pushoff">إيقاف التنبيهات</button>`
     : `<p style="margin:0 0 10px">يوصلك تنبيه عند إضافة متوفى جديد أو صورة، وتذكير يوم الجمعة بالدعاء لموتاكم.</p><button class="btn p w" id="pushon">&#128276; فعّل التنبيهات</button>`;
 }
+function pushDiag() { try { const o = window.OneSignal, ps = o && o.User && o.User.PushSubscription;
+  const st = !o ? "sdk:لم يُحمَّل" : `إذن:${o.Notifications.permission ? "نعم" : "لا"} · اشتراك:${ps.optedIn ? "نعم" : "لا"} · رمز:${ps.token ? "موجود" : "غير موجود"} · id:${ps.id ? String(ps.id).slice(0, 8) : "-"}`;
+  return `<p class="note" style="margin:10px 0 0;font-size:.75em;direction:rtl">حالة التقنية: ${e(st)}${window.pushErr ? " · خطأ: " + e(window.pushErr) : ""}</p>`; } catch (x) { return ""; } }
 function bindPush() {
   const box = $("pushbox"); if (!box) return;
-  box.innerHTML = pushBox();
+  box.innerHTML = pushBox() + pushDiag();
   if ($("pushon")) $("pushon").onclick = () => withOS(async OS => {
     try { if (!OS.Notifications.permission) await OS.Notifications.requestPermission(); if (OS.Notifications.permission) await OS.User.PushSubscription.optIn(); } catch (x) {}
     bindPush(); toast(pushOn() ? "تم تفعيل التنبيهات" : "ما تم التفعيل");
@@ -806,6 +811,11 @@ document.addEventListener("click", ev => { const b = ev.target.closest("[data-go
 $("back").onclick = () => { history.length > 1 ? history.back() : go("home"); };
 
 render();
+let reloading = false;
+function refresh(force) { if (reloading || (!force && DB.at && Date.now() - DB.at < 30000)) return; reloading = true;
+  loadAll().then(() => { reloading = false; const k = route()[0]; if (!["req", "admin", "settings", "search", "s", "qr"].includes(k) && !document.querySelector(".sheet")) render(); }).catch(() => { reloading = false; }); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
+addEventListener("hashchange", () => { const [k, a] = route(); if ((k === "d" || k === "map") && a && !DB.list.some(x => x.id === a)) refresh(true); });
 loadAll().then(() => { const k = route()[0]; if (!["req", "admin", "settings", "search", "s", "qr"].includes(k)) render(); else if (k === "search" && $("q")) $("q").dispatchEvent(new Event("input")); });
 setInterval(() => { if (route()[0] === "home") render(); }, 60000);
 function sheet(html, bind) { const w = document.createElement("div"); w.className = "sheet"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
@@ -831,7 +841,7 @@ bell.onclick = () => { if (isIOS() && !isStandalone()) return iosSheet();
     bellUpdate(); if (pushOn()) toast("تم تفعيل التنبيهات"); else if ("Notification" in window && Notification.permission === "denied") toast("التنبيهات مقفلة من إعدادات جهازك"); }); };
 const _pr = window.pushRefresh; window.pushRefresh = () => { _pr && _pr(); bellUpdate(); };
 withOS(() => bellUpdate()); addEventListener("hashchange", bellUpdate); bellUpdate();
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.getRegistration("/").then(r => { if (!r) return navigator.serviceWorker.register("/sw.js"); }).catch(() => {}));
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.filter(r => r.scope.replace(location.origin, "") === "/" && r.active && /sw\.js\?/.test(r.active.scriptURL)).map(r => r.unregister()))).then(() => navigator.serviceWorker.register("/sw.js")).catch(() => {}));
 }
 </script>
 </body>
