@@ -1,11 +1,12 @@
 // مَثوى - عامل الخدمة: يحفظ التطبيق والقرآن والأدعية للعمل بدون إنترنت
 // + التنبيهات عبر OneSignal
+// v4: الصفحة الرئيسية تُجلب من الشبكة أولًا (عشان التحديثات توصل على طول)، والنسخة المحفوظة احتياط
 try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"); } catch (e) {}
-const VERSION = "mathwa-v2";
+const VERSION = "mathwa-v4";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -28,21 +29,36 @@ self.addEventListener("fetch", e => {
     e.respondWith(cacheFirst("mathwa-fonts", req));
     return;
   }
-  // ملفات التطبيق: من الذاكرة فورًا، مع تحديثها في الخلفية
-  if (url.origin === self.location.origin) {
-    e.respondWith(
-      caches.open(VERSION).then(c =>
-        c.match(req, { ignoreSearch: true }).then(hit => {
-          const net = fetch(req).then(res => {
-            if (res.status === 200) c.put(req, res.clone()).catch(() => {});
-            return res;
-          }).catch(() => hit || c.match("/index.html"));
-          return hit || net;
-        })
-      )
-    );
+  if (url.origin !== self.location.origin) return; // قاعدة البيانات وغيرها: من الشبكة دائمًا
+
+  // الصفحة نفسها: من الشبكة أولًا (مهلة ٤ ثواني)، وإذا النت ضعيف أو مقطوع فمن المحفوظ
+  const isPage = req.mode === "navigate" || url.pathname === "/" || url.pathname === "/index.html";
+  if (isPage) {
+    e.respondWith(caches.open(VERSION).then(c => {
+      const saved = () => c.match("/").then(h => h || c.match("/index.html"));
+      const net = fetch(req, { cache: "no-store" }).then(res => {
+        if (res.status === 200) { c.put("/", res.clone()).catch(() => {}); return res; }
+        return saved().then(h => h || res); // صفحة خطأ من السيرفر؟ نعرض المحفوظة
+      });
+      const timeout = new Promise(r => setTimeout(r, 4000)).then(saved);
+      return Promise.race([net.catch(saved), timeout.then(h => h || net)]).then(r => r || net).catch(saved);
+    }));
+    return;
   }
-  // قاعدة البيانات (Supabase): من الشبكة دائمًا، والتطبيق يحفظ نسخته بنفسه
+
+  // باقي ملفات التطبيق: من الذاكرة فورًا، مع تحديثها في الخلفية
+  e.respondWith(
+    caches.open(VERSION).then(c =>
+      c.match(req, { ignoreSearch: true }).then(hit => {
+        const net = fetch(req).then(res => {
+          if (res.status === 200) c.put(req, res.clone()).catch(() => {});
+          return res;
+        });
+        if (hit) { net.catch(() => {}); return hit; }
+        return net;
+      })
+    )
+  );
 });
 
 function cacheFirst(name, req) {
