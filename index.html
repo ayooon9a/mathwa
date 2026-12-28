@@ -1044,12 +1044,17 @@ html[data-th=n] .bntx.k-c,html[data-th=h] .bntx.k-c{background:#1E2A25;color:#ED
 
 /* 28n قلب أحبتي */
 .resw{position:relative}.resw>.res{padding-inline-end:62px}
-.fvh{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:var(--soft);color:var(--mut);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fvh svg{fill:none;stroke:currentColor}.fvh.on{color:#C0392B}.fvh.on svg{fill:currentColor}.fvh:active{transform:translateY(-50%) scale(.9)}
-.hc{position:relative}.fvh.fvc{top:auto;bottom:6px;transform:none;inset-inline-end:auto;inset-inline-start:var(--fvx,38px);width:30px;height:30px;background:var(--card);box-shadow:0 0 0 2px var(--au),0 2px 6px rgba(0,0,0,.15)}.fvh.fvc svg{width:18px;height:18px}.fvh.fvc:active{transform:scale(.9)}
+.fvq{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:var(--soft);color:var(--mut);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fvq svg{fill:none;stroke:currentColor}.fvq.on{color:#C0392B}.fvq.on svg{fill:currentColor}.fvq:active{transform:translateY(-50%) scale(.9)}
+.hc{position:relative}.fvq.fvc{top:auto;bottom:6px;transform:none;inset-inline-end:auto;inset-inline-start:var(--fvx,38px);width:30px;height:30px;background:var(--card);box-shadow:0 0 0 2px var(--au),0 2px 6px rgba(0,0,0,.15)}.fvq.fvc svg{width:18px;height:18px}.fvq.fvc:active{transform:scale(.9)}
 .ftst{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;background:#14473A;color:#fff;border-radius:16px;padding:12px 14px;font-size:.88em;box-shadow:0 8px 22px rgba(0,0,0,.25)}.ftst[hidden]{display:none}.ftst span{flex:1}
 .ftst button{border:0;background:none;color:#F3DFA8;font:inherit;font-weight:700;padding:4px 6px;cursor:pointer}
 .btn.fvrm{background:#A33!important;color:#fff!important;border-color:#A33!important}
+
+.fvsg{display:flex;align-items:center;gap:8px;margin:12px 0 0;background:color-mix(in srgb,var(--card) 88%,#F6E3B0);border:1.5px solid color-mix(in srgb,var(--au) 60%,transparent);border-radius:16px;padding:10px 12px;text-align:start;color:var(--ink)}
+.fvsg>span{font-size:1.3em}.fvsg div{flex:1;min-width:0}.fvsg b{display:block;font-size:.92em}.fvsg small{font-size:.76em;color:var(--mut)}
+.fvsg button{border:0;font:inherit;font-size:.82em;font-weight:700;border-radius:11px;padding:7px 12px;cursor:pointer}.fvsg .y{background:var(--g);color:#F3DFA8}.fvsg .n{background:none;color:var(--mut)}
+.fvok{margin:10px 0 0;text-align:center;color:var(--gink);font-weight:700;font-size:.9em}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -1314,7 +1319,7 @@ const gHas = d => !!(gridPos(d) || (d.x != null && d.status !== "u"));
 const graveChip = d => { if (!d.grave) return ""; const o = graveOld(d.grave), t = o ? "قبر قديم · الصف " + ar(o.r + 1) : "قبر " + d.grave, go = gHas(d);
   return `<span class="gch"${go ? ` data-go="map-${e(d.id)}" role="link" aria-label="${e(t)} · عرض مكانه في المخطط"` : ""}><svg width="9" height="11" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 11.5V5Q1 1 5 1Q9 1 9 5V11.5Z" fill="none" stroke="#1E6B4E" stroke-width="1.5"/></svg>${e(t)}</span>`; };
 const metaL = parts => `<span class="mtl">${parts.filter(Boolean).map(p => p.startsWith('<span class="gch"') ? p : `<span>${p}</span>`).join("")}</span>`;
-const resItem = (d, sub, nm) => { const ya = agoShort(d); return `<div class="resw"><button class="res" data-go="d-${e(d.id)}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span style="display:block"><b${nm ? ' class="fitn"' : ""}>${e(nm || fullName(d))}</b><span>${sub}</span></span>${ya ? `<em class="yago">${ya}</em>` : ""}</button>${favBtn(d)}</div>`; };
+const resItem = (d, sub, nm, fv) => { const ya = agoShort(d); return `${fv ? `<div class="resw">` : ""}<button class="res" data-go="d-${e(d.id)}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span style="display:block"><b${nm ? ' class="fitn"' : ""}>${e(nm || fullName(d))}</b><span>${sub}</span></span>${ya ? `<em class="yago">${ya}</em>` : ""}</button>${fv ? favBtn(d) + "</div>" : ""}`; };
 let ctx = null;
 
 
@@ -1330,7 +1335,7 @@ function friHtml() { if (new Date(Date.now() + 3 * 36e5).getUTCDay() !== 5) retu
   return `<h2 class="obh"><span aria-hidden="true">&#129293;</span>جمعة مباركة<small class="obs">رحلوا هذا الأسبوع</small></h2><div class="frs"><p>اقرأ لهم الفاتحة وادعُ لهم</p>${l.slice(0, 6).map(d => `<a class="frn" href="#f-${e(d.id)}"><b class="fitn">${e(dispName(d))}</b><i>${agoTxt(daysAgo(d))}</i></a>`).join("")}${l.length === 1 ? `<a class="btn frb" href="#f-${e(l[0].id)}">&#128214; اقرأ ${l[0].gender === "f" ? "لها" : "له"} الفاتحة</a>` : `<small class="frt">اضغط على الاسم لتقرأ الفاتحة</small>`}</div>`; }
 function hCard(d, cls, go, sub) { const f = d.gender === "f", old = d.grave && graveOld(d.grave);
   const gl = d.burialPlace ? `<span class="ocg ocg1 ocbp"><small>${f ? "دُفنت في" : "دُفن في"}</small><b>${e(d.burialPlace)}</b></span>` : d.grave && !old ? `<button type="button" class="ocg ocg1" data-go="${gHas(d) ? "map-" : "d-"}${e(d.id)}" aria-label="${e("قبر " + d.grave)}"><small>القبر</small><b>${e(d.grave)}</b></button>` : "";
-  return `<div class="occ ocx oc2 tkt hc ${cls}"><button class="ocb" data-go="${go}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span class="oct"><b class="fitn">${e(dispName(Object.assign({}, d, { grandfather: "" })))}</b><span class="oco">${sub}</span>${d.occNote && !d.occUrl && cls === "" ? `<small>&#128205; ${e(d.occNote)}</small>` : ""}</span></button><div class="ocst">${gl}<a class="ocfb" href="#f-${e(d.id)}">&#128214; الفاتحة</a><small class="ocn" data-ftc="${e(d.id)}"></small></div>${favBtn(d, "fvc")}${cls === "" && d.occUrl ? `<a class="ocl" href="${e(d.occUrl)}" target="_blank" rel="noopener">&#128205; ${e(d.occNote || "الموقع")}</a>` : ""}</div>`; }
+  return `<div class="occ ocx oc2 tkt hc ${cls}"><button class="ocb" data-go="${go}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span class="oct"><b class="fitn">${e(dispName(Object.assign({}, d, { grandfather: "" })))}</b><span class="oco">${sub}</span>${d.occNote && !d.occUrl && cls === "" ? `<small>&#128205; ${e(d.occNote)}</small>` : ""}</span></button><div class="ocst">${gl}<a class="ocfb" href="#f-${e(d.id)}">&#128214; الفاتحة</a><small class="ocn" data-ftc="${e(d.id)}"></small></div>${cls === "" && d.occUrl ? `<a class="ocl" href="${e(d.occUrl)}" target="_blank" rel="noopener">&#128205; ${e(d.occNote || "الموقع")}</a>` : ""}</div>`; }
 function homeOcc() { const l = DB.list.map(d => [d, occOf(d)]).filter(x => x[1] && !majInfo(x[0])); if (!l.length) return "";
   l.sort((a, b) => (P.fav.includes(b[0].id) ? 1 : 0) - (P.fav.includes(a[0].id) ? 1 : 0));
   return `<h2 class="obh"><span aria-hidden="true">&#129293;</span>مناسبات اليوم</h2>` + l.map(([d, o]) => hCard(d, "", "f-" + d.id, `${o} ${d.gender === "f" ? "لرحيلها" : "لرحيله"}`)).join(""); }
@@ -1482,7 +1487,7 @@ V.wafayat = () => { const all = DB.list.filter(d => d.dateG).sort((a, b) => (b.d
   <div class="wsum"><p>${st.y ? `انتقل إلى رحمة الله في <b>${arD(st.y)}هـ</b>: <b>${ar(base.length)}</b> من أحبتنا` : `المسجّلين في الأرشيف: <b>${ar(base.length)}</b>`}</p>${gtxt.length ? `<div class="wg">${gtxt.map(t => `<span>${t}</span>`).join("")}</div>` : ""}</div>
   <div class="wfl" role="group" aria-label="تصفية">${[["all", "الكل"], ["m", "الرجال"], ["f", "النساء"], ["k", "الأطفال"]].map(([k, t]) => `<button data-wg="${k}" aria-pressed="${st.g === k}">${t}</button>`).join("")}</div>
   <label class="l" for="wq">ابحث في الأرشيف</label><input class="inp" id="wq" type="search" autocomplete="off" placeholder="اكتب الاسم أو العائلة">
-  <div id="wl">${groups.map((g, i) => `<details class="mon" ${i === 0 ? "open" : ""}><summary>${e(g.m)}<span class="ct">${ar(g.l.length)}</span></summary>${g.l.map(d => resItem(d, metaL([e(hij(new Date(d.dateG + "T12:00:00Z"))), graveChip(d)]))).join("")}</details>`).join("")}</div>
+  <div id="wl">${groups.map((g, i) => `<details class="mon" ${i === 0 ? "open" : ""}><summary>${e(g.m)}<span class="ct">${ar(g.l.length)}</span></summary>${g.l.map(d => resItem(d, metaL([e(hij(new Date(d.dateG + "T12:00:00Z"))), graveChip(d)]), "", 1)).join("")}</details>`).join("")}</div>
   <p class="empty" id="wn" ${groups.length ? "hidden" : ""}>لا توجد نتائج.</p>` : `<p class="empty">${loaded ? "لا توجد وفيات مسجلة بتاريخ بعد." : "جاري التحميل…"}</p>`, () => { const q = $("wq"); if (!q) return;
   app.querySelectorAll("[data-wy]").forEach(b => b.onclick = () => { st.y = b.dataset.wy ? +b.dataset.wy : null; const sx = window.scrollY; render(); window.scrollTo(0, sx); });
   app.querySelectorAll("[data-wg]").forEach(b => b.onclick = () => { st.g = b.dataset.wg; const sx = window.scrollY; render(); window.scrollTo(0, sx); });
@@ -1499,16 +1504,16 @@ V.search = () => ["البحث عن متوفى", `
   <div id="rs" aria-live="polite"></div>`, () => { const q = $("q"), rs = $("rs");
   const draw = () => { const v = q.value.trim(); if (!v) { rs.innerHTML = DB.list.length ? "" : `<p class="empty">${loaded ? "لا توجد أسماء مسجلة بعد." : "جاري تحميل الأسماء…"}</p>`; return; }
     const fs = findS(v), r = fs.l; clearTimeout(sT); if (v.length >= 2) sT = setTimeout(() => hit("search", norm(v).trim()), 1500);
-    rs.innerHTML = r.length ? (fs.full ? `<p class="note">${ar(r.length)} نتيجة</p>` : `<p class="note">ما لقينا الاسم كامل، هذي أقرب النتائج:</p>`) + r.slice(0, 100).map(d => resItem(d, metaL([e(dateTxt(d) || ""), graveChip(d)]))).join("") + (r.length > 100 ? `<p class="note">اكتب أكثر لتضييق النتائج.</p>` : "")
+    rs.innerHTML = r.length ? (fs.full ? `<p class="note">${ar(r.length)} نتيجة</p>` : `<p class="note">ما لقينا الاسم كامل، هذي أقرب النتائج:</p>`) + r.slice(0, 100).map(d => resItem(d, metaL([e(dateTxt(d) || ""), graveChip(d)]), "", 1)).join("") + (r.length > 100 ? `<p class="note">اكتب أكثر لتضييق النتائج.</p>` : "")
       : `<div class="empty"><p>لم نعثر على الاسم. يمكنك إرسال طلب لإضافته.</p><button class="btn p" data-go="req">إرسال طلب إضافة</button></div>`; };
   q.addEventListener("input", draw); draw(); q.focus(); }];
 
-V.d = id => { const d = DB.list.find(x => x.id === id); if (!d) return ["غير موجود", `<p class="empty">لم نعثر على هذه الصفحة. ربما حُذف الاسم أو لم تُحمَّل البيانات بعد.</p>`]; ctx = d; hitOnce("view", d.id);
+V.d = id => { const d = DB.list.find(x => x.id === id); if (!d) return ["غير موجود", `<p class="empty">لم نعثر على هذه الصفحة. ربما حُذف الاسم أو لم تُحمَّل البيانات بعد.</p>`]; ctx = d; hitOnce("view", d.id); fvVisit(d);
   const st = STL[d.status || "u"], fav = P.fav.includes(d.id), loc = gridPos(d) || (d.x != null && d.status !== "u"), f = d.gender === "f", lh = f ? "لها" : "له";
   const bo = d.burialPlace, share = `https://wa.me/?text=${encodeURIComponent(`${fullName(d)}\n${bo ? (f ? "دُفنت في " : "دُفن في ") + bo : `مقبرة عنك | العليوات${d.grave ? "\n" + graveLbl(d) : ""}${d.zone ? "\n" + zoneName(d.zone) : ""}`}\n${dLink(d)}`)}`;
   const mi = majInfo(d), occ = occOf(d), n0 = daysAgo(d), az = n0 != null && n0 >= 0 && n0 <= 29, vt = (P.vis || {})[d.id] === todayStr(), ad = (P.azd || {})[d.id], tb = S().tasbih, k = famKey(d), fc = k ? DB.list.filter(x => famKey(x) === k).length : 0;
   const dt = dateTxt(d), N = +((tb || {}).n) || 100, tl = ((P.tsb || {})[d.id] || 0);
-  return ["صفحة المتوفى", `
+  return ["صفحة المتوفى", `${fvSug(d, "v")}
   <div class="card dhd" style="text-align:center"><div class="dics"><button class="dic" id="fv" aria-pressed="${fav}" aria-label="${fav ? "في أحبتي" : "أضف لأحبتي"}">${fav ? "&#129293;" : "&#9825;"}</button><a class="dic" href="${share}" target="_blank" rel="noopener" aria-label="مشاركة واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></a></div>
   <div class="avw"><img class="av" src="${e(avatar(d))}" alt="${f || !d.photoPath ? "صورة رمزية" : "صورة المتوفى"}" width="120" height="120">${canPh(d) && !(P.phs || {})[d.id] ? `<button class="phadd" data-pha="${e(d.id)}">&#128247; أضف صورته</button>` : ""}</div><p class="dname">${e((d.title ? d.title + " " : "") + d.name)}</p><p class="dsub">${e(fullName(d).slice(d.name.length).trim())}</p>${sinceHtml(d)}${dt ? `<p class="ddt">${e(dt)}</p>` : ""}
   ${bo ? `<div class="bout"><span aria-hidden="true">&#127759;</span><div><small>مكان الدفن</small><b>${f ? "دُفنت" : "دُفن"} في ${e(bo)}</b></div></div>` : `<div class="dchp"><span>عنك – العليوات</span>${d.zone ? `<span>${e(zoneName(d.zone))}</span>` : ""}${d.grave ? `<span>${e(graveLbl(d))}</span>` : ""}${loc ? `<button class="ok" data-go="map-${e(d.id)}">&#128205; عرض الموقع${gridPos(d) ? "" : " · " + st[0]}</button>` : `<button data-go="req-${e(d.id)}">&#128205; طلب إضافة الموقع</button>`}</div>`}
@@ -2482,11 +2487,11 @@ async function hdShare(d) { if (!sb) return toast("تأكد من الإنترن�
   x.strokeStyle = "rgba(243,223,168,.75)"; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(bx, y, bw, bh, 52) : x.rect(bx, y, bw, bh); x.stroke(); x.fillStyle = "#FFFFFF"; x.fillText(bt, W / 2, y + 68);
   x.fillStyle = "#D3E2DA"; x.font = cvF(34); x.fillText("من تطبيق مَثوى · عنك | العليوات", W / 2, H - 190); x.direction = "ltr"; x.fillStyle = "#F3DFA8"; x.font = cvF(44, 700); x.fillText(appLink().replace(/^https?:\/\//, ""), W / 2, H - 120);
   cv.toBlob(b => shareImg(b, "mathwa-ahdu.jpg", `🤍 أهدوا لروح ${nm} جزء أو سورة من القرآن\n${url}`), "image/jpeg", .9); }
-/* ===== 28n: قلب «أحبتي» في كل القوائم ===== */
+/* ===== 28n: قلب «أحبتي» في البحث والأرشيف + اقتراح الإضافة ===== */
 const FVSVG = `<svg viewBox="0 0 24 24" width="21" height="21" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
-const favBtn = (d, cls) => { const on = (P.fav || []).includes(d.id); return `<button type="button" class="fvh${cls ? " " + cls : ""}${on ? " on" : ""}" data-fv="${e(d.id)}" aria-pressed="${on}" aria-label="${on ? "إزالة من أحبتي" : "أضف لأحبتي"}">${FVSVG}</button>`; };
+const favBtn = (d, cls) => { const on = (P.fav || []).includes(d.id); return `<button type="button" class="fvq${cls ? " " + cls : ""}${on ? " on" : ""}" data-fv="${e(d.id)}" aria-pressed="${on}" aria-label="${on ? "إزالة من أحبتي" : "أضف لأحبتي"}">${FVSVG}</button>`; };
 function favPaint(id) { const on = P.fav.includes(id); document.querySelectorAll(`[data-fv="${id}"]`).forEach(b => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "إزالة من أحبتي" : "أضف لأحبتي"); }); }
-function favRefresh() { const r = route()[0]; if (r === "home" || r === "fav") { const sx = window.scrollY; render(); window.scrollTo(0, sx); } }
+function favRefresh() { const r = route()[0]; if (r === "home" || r === "fav" || (r === "d" && !document.querySelector(".sheet"))) { const sx = window.scrollY; render(); window.scrollTo(0, sx); } }
 function favRm(id) { const old = (P.rem || {})[id], i = P.fav.indexOf(id); if (i >= 0) P.fav.splice(i, 1); if (P.rem) delete P.rem[id]; savePrefs(); remDel(id); favPaint(id); favRefresh(); return old; }
 function favAdd(id, c) { if (!P.fav.includes(id)) P.fav.push(id); P.rem = P.rem || {}; P.rem[id] = c ? JSON.parse(JSON.stringify(c)) : remDef(); savePrefs(); remSync([id]); favPaint(id); favRefresh(); }
 let ftT = null; function ftoast(m, undo) { let t = $("ftst"); if (!t) { t = document.createElement("div"); t.id = "ftst"; t.className = "ftst"; t.setAttribute("role", "status"); document.body.appendChild(t); }
@@ -2497,6 +2502,12 @@ function favQuick(id) { const d = DB.list.find(x => x.id === id); if (!d) return
     w.querySelector("#fvrm").onclick = () => { const old = favRm(id); close(); ftoast("تمت الإزالة من أحبتي", () => { favAdd(id, old); toast("رجع لأحبتي 🤍"); }); }; });
   const c = remDef(); favAdd(id, c); ftoast(remAny(c) ? "انضاف لأحبتي 🤍 · مع تذكيرات الدعاء" : "انضاف لأحبتي 🤍", () => { favRm(id); toast("تم التراجع"); }); }
 document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-fv]"); if (!b) return; ev.preventDefault(); ev.stopPropagation(); favQuick(b.dataset.fv); }, true);
+function fvVisit(d) { if (P.fav.includes(d.id)) return; const T = todayStr(); P.dvis = P.dvis || {}; const v = P.dvis[d.id] || { n: 0, l: "" }; if (v.l !== T) { v.n++; v.l = T; P.dvis[d.id] = v; const k = Object.keys(P.dvis); if (k.length > 300) delete P.dvis[k[0]]; savePrefs(); } }
+function fvSug(d, w) { if (!d || P.fav.includes(d.id) || (P.fvNo || {})[d.id]) return ""; if (w === "v" && !((P.dvis || {})[d.id] && P.dvis[d.id].n >= 3)) return ""; const f = d.gender === "f";
+  return `<div class="fvsg" data-fvw="${e(d.id)}"><span aria-hidden="true">${w === "v" ? "&#128099;" : "&#129293;"}</span><div><b>${w === "v" ? `تزور${f ? "ها" : "ه"} كثير &#129293;` : `تبي تضيف${f ? "ها" : "ه"} لأحبتي؟`}</b><small>${w === "v" ? `تبي تضيف${f ? "ها" : "ه"} لأحبتي؟` : `عشان نذكّرك تدعي ${f ? "لها" : "له"}`}</small></div><button type="button" class="y" data-fvs="add" data-id="${e(d.id)}">أضف</button><button type="button" class="n" data-fvs="no" data-id="${e(d.id)}">لا</button></div>`; }
+document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-fvs]"); if (!b) return; ev.preventDefault(); ev.stopPropagation(); const id = b.dataset.id, box = b.closest(".fvsg");
+  if (b.dataset.fvs === "no") { P.fvNo = P.fvNo || {}; P.fvNo[id] = 1; savePrefs(); if (box) box.remove(); return; }
+  const c = remDef(); favAdd(id, c); if (box && document.body.contains(box)) box.outerHTML = `<p class="fvok">&#10003; انضاف لأحبتي &#129293;</p>`; ftoast(remAny(c) ? "انضاف لأحبتي 🤍 · مع تذكيرات الدعاء" : "انضاف لأحبتي 🤍", () => { favRm(id); toast("تم التراجع"); }); }, true);
 /* ----- تذكير المناسبات (وسم في OneSignal) ----- */
 function favTag() {}
 /* ----- أحبتي وتذكيرات الدعاء ----- */
@@ -2613,7 +2624,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-28n";
+const BUILD = "2026-12-28o";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3954,7 +3965,7 @@ function calEditor(el) { let cal = (S().cal || []).slice(), pick = null;
 
 /* ----- شاركني الأجر ----- */
 async function fatDone(d) { const f = d.gender === "f", lh = f ? "لها" : "له";
-  sheet(`<div class="fds"><div class="fdk">&#10003;</div><h4>تقبّل الله منك &#129293;</h4><p>وصلت الفاتحة لروح<br><b>${e(dispName(d))}</b></p><span class="fdc" id="fdc"></span><button class="btn p w" id="fdsh">&#128228; شارك الأجر مع غيرك</button><button class="btn w" style="margin-top:8px" data-x>تمام</button></div>`, async w => {
+  sheet(`<div class="fds"><div class="fdk">&#10003;</div><h4>تقبّل الله منك &#129293;</h4><p>وصلت الفاتحة لروح<br><b>${e(dispName(d))}</b></p><span class="fdc" id="fdc"></span>${fvSug(d, "f")}<button class="btn p w" id="fdsh" style="margin-top:12px">&#128228; شارك الأجر مع غيرك</button><button class="btn w" style="margin-top:8px" data-x>تمام</button></div>`, async w => {
     let n = 0; w.querySelector("#fdsh").onclick = () => fatShare(d, n);
     try { const T = todayStr(); if ((P.fat || {})[d.id] !== T && sb) { await sb.rpc("add_fatiha", { did: d.id, dev: P.dev }); P.fat = Object.fromEntries(Object.entries(P.fat || {}).filter(([x, v]) => v === T)); P.fat[d.id] = T; savePrefs(); }
       if (sb) { const { data } = await sb.rpc("fatiha_today", { did: d.id }); n = +data || 0; } } catch (x) {}
