@@ -1335,7 +1335,7 @@ let ctx = null;
 
 /* ===== v16: مناسبات اليوم، التشييع، عدّاد الأجر، الشجرة، التعازي، الإخفاء ===== */
 function favStrip() { const l = (P.fav || []).map(id => DB.list.find(x => x.id === id)).filter(Boolean); if (!l.length) return "";
-  return `<div class="fvs"><div class="fvh"><b>&#129293; أحبتي</b><button data-go="fav">الكل &#8249;</button></div><div class="fvl">${l.map(d => `<a href="#f-${e(d.id)}" aria-label="اقرأ الفاتحة لـ ${e(dispName(d))}"><img src="${e(avatar(d))}" alt="" loading="lazy"><small>${e(d.name)}</small></a>`).join("")}</div><p class="fvn">اضغط على الصورة تفتح الفاتحة</p></div>`; }
+  return `<div class="fvs"><div class="fvh"><b>&#129293; أحبتي</b><button data-go="fav">الكل &#8249;</button></div><div class="fvl">${l.map(d => `<a href="#d-${e(d.id)}" aria-label="صفحة ${e(dispName(d))}"><img src="${e(avatar(d))}" alt="" loading="lazy"><small>${e(d.name)}</small></a>`).join("")}</div><p class="fvn">اضغط على الصورة تفتح صفحة المتوفى</p></div>`; }
 function remHtml() { const T = todayStr(), el = DB.list.filter(d => { const n = daysAgo(d); return d.dateG && n != null && n > 10 && !occOf(d) && !majInfo(d); }); if (!el.length) return "";
   let h = 0; for (const c of T) h = (h * 31 + c.charCodeAt(0)) >>> 0; const L = window._remIds && window._remIds.length ? el.filter(d => window._remIds.includes(d.id)) : [], pool = L.length ? L : el, d = pool.sort((a, b) => a.id < b.id ? -1 : 1)[h % pool.length], f = d.gender === "f";
   const yr = (() => { try { return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { year: "numeric" }).format(Date.parse(d.dateG + "T12:00:00Z")).replace(/\s*هـ$/, ""); } catch (x) { return ""; } })();
@@ -2537,6 +2537,12 @@ function fvSug(d, w) { if (!d || P.fav.includes(d.id) || (P.fvNo || {})[d.id]) r
 document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-fvs]"); if (!b) return; ev.preventDefault(); ev.stopPropagation(); const id = b.dataset.id, box = b.closest(".fvsg");
   if (b.dataset.fvs === "no") { P.fvNo = P.fvNo || {}; P.fvNo[id] = 1; savePrefs(); if (box) box.remove(); return; }
   const c = remDef(); favAdd(id, c); if (box && document.body.contains(box)) box.outerHTML = `<p class="fvok">&#10003; انضاف لأحبتي &#129293;</p>`; ftoast(remAny(c) ? "انضاف لأحبتي 🤍 · مع تذكيرات الدعاء" : "انضاف لأحبتي 🤍", () => { favRm(id); toast("تم التراجع"); }); }, true);
+V.ahdu = () => { const fl = (P.fav || []).map(id => DB.list.find(x => x.id === id)).filter(Boolean);
+  return ["لمن تهدي؟", `<div class="hdh"><small>أهدوا لروح أحبتكم</small><b>جزء أو سورة من القرآن &#129293;</b><p>اختر المتوفى وتنفتح لك صفحة الإهداء</p></div>
+  ${fl.length ? `<div class="fvs" style="margin-top:14px"><div class="fvh"><b>&#129293; أحبتي</b></div><div class="fvl">${fl.map(d => `<a href="#hd-${e(d.id)}" aria-label="أهدِ لروح ${e(dispName(d))}"><img src="${e(avatar(d))}" alt="" loading="lazy"><small>${e(d.name)}</small></a>`).join("")}</div></div>` : ""}
+  <label class="l" for="ahq">${fl.length ? "أو ابحث بالاسم" : "ابحث عن المتوفى"}</label><input class="inp" id="ahq" type="search" autocomplete="off" enterkeyhint="search" placeholder="اكتب اسم المتوفى…"><div id="ahr"></div>`, () => {
+    const q = $("ahq"), r = $("ahr"); q.addEventListener("input", () => { const v = q.value.trim(); if (!v) { r.innerHTML = ""; return; } const l = findS(v).l.slice(0, 40);
+      r.innerHTML = l.length ? l.map(d => `<button class="res" data-go="hd-${e(d.id)}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span style="display:block"><b>${e(fullName(d))}</b><span>${e(dateTxt(d) || "")}</span></span><em class="yago" style="font-size:1.3em">&#8249;</em></button>`).join("") : `<p class="empty">ما لقينا الاسم.</p>`; }); }]; };
 /* ----- تذكير المناسبات (وسم في OneSignal) ----- */
 function favTag() {}
 /* ----- أحبتي وتذكيرات الدعاء ----- */
@@ -2653,7 +2659,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-28q";
+const BUILD = "2026-12-28r";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3322,7 +3328,7 @@ AP.wn = el => { const W0 = S().wn, pre = !(W0 && W0.src === WN_DEF.key), w = pre
 
 /* ----- بنرات الرئيسية: تلقائي (وفاة · مناسبة · ليلة الأحبة) + من الأدمن (نص أو صورة) ----- */
 const BNK = { a: ["تنبيه", "&#9888;&#65039;"], u: ["تحديث", "&#10024;"], c: ["الجمعية", "&#129309;"] };
-const BNG = [["الأساسية", [["", "بدون رابط"], ["home", "الرئيسية"], ["quran", "القرآن الكريم"], ["sura", "سورة معينة…"], ["tsb-z", "التسبيح"], ["ziyara", "الزيارة والأدعية"], ["ptimes", "مواقيت الصلاة"], ["qibla", "القبلة"], ["guide", "ماذا أفعل عند الوفاة؟"]]],
+const BNG = [["الأساسية", [["", "بدون رابط"], ["home", "الرئيسية"], ["quran", "القرآن الكريم"], ["sura", "سورة معينة…"], ["ahdu", "أهدوا لروحه"], ["hdd", "أهدوا لروح متوفى معين…"], ["tsb-z", "التسبيح"], ["ziyara", "الزيارة والأدعية"], ["ptimes", "مواقيت الصلاة"], ["qibla", "القبلة"], ["guide", "ماذا أفعل عند الوفاة؟"]]],
   ["المقبرة", [["map", "خريطة المقبرة"], ["glow", "المقبرة المضيئة"], ["wafayat", "أرشيف الوفيات"], ["fam", "عوائل العليوات"], ["qr", "باركود المقبرة"], ["dec", "متوفى معين…"]]],
   ["أحبتي", [["wafa", "ليلة الأحبة"], ["fav", "أحبتي"]]],
   ["شارك", [["mkh", "ختمة الشهر"], ["vol", "التطوع"], ["phc", "كمّلوا صور أحبتنا"], ["req", "طلب إضافة أو تصحيح"], ["report", "بلّغ عن مشكلة"], ["suggest", "رأيك يهمنا"], ["services", "أرقام تهمّك"]]],
@@ -3332,7 +3338,7 @@ const bnCfg = () => { const c = Object.assign({ max: 6, sec: 3, off: {}, ord: []
 function bnAct() { const T = todayStr(), fun = funList().length, x = P.bnx || {};
   return (S().bn || []).filter(b => b && b.id && !b.off && !x[b.id] && (!b.from || b.from <= T) && (!b.to || b.to >= T) && !(b.k === "c" && fun) && (b.sh === "i" ? b.img : b.t))
     .sort((a, b) => "auc".indexOf(a.k) - "auc".indexOf(b.k)); }
-function bnHref(b) { return b.go === "url" ? (b.url || "") : b.go === "sura" ? (b.sur ? "#s-" + b.sur : "") : b.go === "dec" ? (b.did ? "#d-" + b.did : "") : b.go ? "#" + b.go : ""; }
+function bnHref(b) { return b.go === "url" ? (b.url || "") : b.go === "sura" ? (b.sur ? "#s-" + b.sur : "") : b.go === "dec" ? (b.did ? "#d-" + b.did : "") : b.go === "hdd" ? (b.did ? "#hd-" + b.did : "") : b.go ? "#" + b.go : ""; }
 function bnSlide(b, pv) { const h = bnHref(b), go = h ? ` data-bngo="${e(h)}" role="link" tabindex="0"` : "", x = pv ? "" : `<button type="button" class="bnx" data-bnx="${e(b.id)}" aria-label="إخفاء">&#10005;</button>`;
   if (b.sh === "i") return `<div class="bnim"${go}><img src="${e(pv || pub(b.img))}" alt="${e(b.t || "إعلان")}" loading="lazy">${x}</div>`;
   return `<div class="bntx k-${b.k || "u"}"${go}>${x}<i aria-hidden="true">${(BNK[b.k] || BNK.u)[1]}</i><span><b>${e(b.t)}</b>${b.s ? `<small>${e(b.s)}</small>` : ""}</span>${h && b.b ? `<em>${e(b.b)}</em>` : ""}</div>`; }
@@ -3355,7 +3361,7 @@ document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target
 AP.bn = el => { const T = todayStr(), C = bnCfg(); let img = null, pv = "", ed = null, keepImg = null, did = "";
   const L = (S().bn || []).filter(b => b && b.id), fun = funList().length;
   const st = b => b.off ? "موقوف" : !b.to || b.to >= T ? (b.from && b.from > T ? "يبدأ " + b.from : "شغال") : "انتهى";
-  const golbl = b => { if (b.go === "sura") return QS[+b.sur - 1] ? "سورة " + QS[+b.sur - 1][0] : "سورة"; if (b.go === "dec") { const d = DB.list.find(x => x.id === b.did); return d ? dispName(d) : "متوفى"; } const f = BN_GO.find(x => x[0] === (b.go || "")); return f ? f[1].replace(/…$/, "") : ""; };
+  const golbl = b => { if (b.go === "sura") return QS[+b.sur - 1] ? "سورة " + QS[+b.sur - 1][0] : "سورة"; if (b.go === "dec" || b.go === "hdd") { const d = DB.list.find(x => x.id === b.did); return (b.go === "hdd" ? "أهدوا لروح " : "") + (d ? dispName(d) : "متوفى"); } const f = BN_GO.find(x => x[0] === (b.go || "")); return f ? f[1].replace(/…$/, "") : ""; };
   const AUTO = [["gn", "✨ ليلة النور الجماعية", "قبل الموعد بيوم ونص", "#0F2E28"], ["ev", "🌙 مناسبة الليلة", "تلقائي من المناسبات", "#6B5526"], ["wafa", "🕯️ ليلة الأحبة", "كل خميس", "#14473A"]];
   const items = AUTO.map(a => ({ id: a[0], auto: a })).concat(L.map(b => ({ id: "b:" + b.id, b }))), oi = id => { const i = C.ord.indexOf(id); return i < 0 ? 999 : i; };
   items.sort((a, b) => oi(a.id) - oi(b.id));
@@ -3391,7 +3397,7 @@ AP.bn = el => { const T = todayStr(), C = bnCfg(); let img = null, pv = "", ed =
   el.querySelectorAll("[data-ut]").forEach(b => b.onclick = async () => { const id = b.dataset.ut; try { await saveSettings({ bn: (S().bn || []).map(z => z.id === id ? Object.assign({}, z, { off: !z.off }) : z) }); toast("تم ✓"); AP.bn(el); } catch (x) { toast("تعذّر الحفظ"); } });
   const sv = id => (el.querySelector(`#${id} [aria-pressed="true"]`) || {}).dataset.v, setSeg = (id, v) => el.querySelectorAll(`#${id} button`).forEach(z => z.setAttribute("aria-pressed", z.dataset.v === v));
   const rd = () => ({ k: sv("bnk"), sh: sv("bnsh"), t: (sv("bnsh") === "i" ? $("bnalt") : $("bnt")).value.trim(), s: $("bns").value.trim(), b: $("bnb").value.trim(), go: $("bngo").value, url: $("bnu").value.trim(), sur: $("bnsu").value, did, from: $("bnfr").value, to: $("bnto").value });
-  const draw = () => { const r = rd(); $("bnI").hidden = r.sh !== "i"; $("bnT").hidden = r.sh === "i"; $("bnuw").hidden = r.go !== "url"; $("bnsw").hidden = r.go !== "sura"; $("bndw").hidden = r.go !== "dec";
+  const draw = () => { const r = rd(); $("bnI").hidden = r.sh !== "i"; $("bnT").hidden = r.sh === "i"; $("bnuw").hidden = r.go !== "url"; $("bnsw").hidden = r.go !== "sura"; $("bndw").hidden = r.go !== "dec" && r.go !== "hdd";
     const p2 = pv || (keepImg ? pub(keepImg) : ""); $("bnpv").innerHTML = r.sh === "i" ? (p2 ? bnSlide(r, p2) : `<p class="note" style="margin:0">اختر صورة عشان تشوف المعاينة</p>`) : (r.t ? bnSlide(r, "x") : `<p class="note" style="margin:0">اكتب العنوان عشان تشوف المعاينة</p>`); };
   const decShow = () => { const q = $("bndq").value.trim(), box = $("bndr"); const sel = DB.list.find(x => x.id === did);
     if (sel && (!q || q === dispName(sel))) { box.innerHTML = `<p class="bndok">&#10003; ${e(dispName(sel))}</p>`; return; } if (q.length < 2) { box.innerHTML = ""; return; }
@@ -3414,11 +3420,11 @@ AP.bn = el => { const T = todayStr(), C = bnCfg(); let img = null, pv = "", ed =
   $("bnpub").onclick = async () => { const r = rd();
     if (r.sh === "i" && !img && !keepImg) return toast("اختر صورة أول"); if (r.sh === "t" && !r.t) return toast("اكتب العنوان");
     if (r.go === "url" && !/^https?:\/\/\S+\.\S+/i.test(r.url)) return toast("اكتب رابط صحيح يبدأ بـ https://");
-    if (r.go === "sura" && !r.sur) return toast("اختر السورة"); if (r.go === "dec" && !r.did) return toast("اختر المتوفى من النتائج");
+    if (r.go === "sura" && !r.sur) return toast("اختر السورة"); if ((r.go === "dec" || r.go === "hdd") && !r.did) return toast("اختر المتوفى من النتائج");
     if (r.to && r.from && r.to < r.from) return toast("تاريخ النهاية قبل البداية");
     const bt = $("bnpub"), lbl = bt.textContent; bt.disabled = true; bt.textContent = "جاري الحفظ…";
     try { const n = { id: ed || Date.now().toString(36), k: r.k, sh: r.sh, t: r.t, from: r.from, to: r.to, go: r.go };
-      if (r.go === "url") n.url = r.url; if (r.go === "sura") n.sur = r.sur; if (r.go === "dec") n.did = r.did; if (r.sh === "t") { if (r.s) n.s = r.s; if (r.b) n.b = r.b; } else n.img = img ? await upload(img, "bn") : keepImg;
+      if (r.go === "url") n.url = r.url; if (r.go === "sura") n.sur = r.sur; if (r.go === "dec" || r.go === "hdd") n.did = r.did; if (r.sh === "t") { if (r.s) n.s = r.s; if (r.b) n.b = r.b; } else n.img = img ? await upload(img, "bn") : keepImg;
       const cur = (S().bn || []).filter(b => b && b.id); let list;
       if (ed) list = cur.map(b => b.id === ed ? Object.assign(n, b.off ? { off: true } : {}) : b); else list = [n, ...cur.filter(b => !b.to || b.to >= isoAdd(T, -30))];
       const c0 = bnCfg(), patch = { bn: list }; if (!ed && c0.ord.length) patch.bnCfg = Object.assign({}, c0, { ord: ["b:" + n.id].concat(c0.ord) }); await saveSettings(patch); toast(ed ? "تم حفظ التعديل ✓" : "نُشر البنر 🤍"); AP.bn(el); }
