@@ -1029,6 +1029,18 @@ html[data-th=n] .bntx.k-c,html[data-th=h] .bntx.k-c{background:#1E2A25;color:#ED
 .hwq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.hwq button{border:0;background:var(--card);color:var(--gink);border-radius:16px;padding:10px 0 8px;font:inherit;font-size:.74em;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.06);cursor:pointer}
 .hwq i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:0 auto 5px;border-radius:13px;font-style:normal;font-size:1.45em;background:linear-gradient(150deg,var(--g),var(--gd));box-shadow:inset 0 0 0 1.5px var(--au)}
 .hwc{text-align:center;font-size:.76em;color:var(--mut);margin:10px 0 0}.hwc b{color:var(--au)}
+
+/* 28m أهدوا لروحه */
+.hdb{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;border:1.5px solid color-mix(in srgb,var(--au) 55%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--card) 88%,#F6E3B0),var(--card));color:var(--ink);border-radius:18px;padding:12px 14px;font:inherit;text-align:start;cursor:pointer}
+.hdb>span{font-size:1.5em}.hdb b{display:block;color:var(--gink)}.hdb small{display:block;font-size:.76em;color:var(--mut)}.hdb em{margin-inline-start:auto;font-style:normal;color:var(--au);font-size:1.3em}
+.hdh{text-align:center;background:linear-gradient(170deg,var(--g),var(--gd));color:#fff;border-radius:22px;padding:18px 14px 14px}.hdh img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #E6C97A;background:#fff;box-shadow:0 0 0 7px rgba(230,201,122,.18)}
+.hdh small{display:block;color:#E6C97A;font-weight:700;margin-top:6px;font-size:.8em}.hdh b{display:block;font-size:1.15em;color:#F3DFA8}.hdh p{margin:6px 0 0;font-size:.86em;color:#D3E2DA}.hdh p b{display:inline;color:#F3DFA8;font-size:1em}
+.hdtb{display:flex;margin:12px 0 0;background:var(--soft);border-radius:14px;padding:4px}.hdtb button{flex:1;border:0;background:none;font:inherit;padding:8px;border-radius:11px;color:var(--mut);cursor:pointer}.hdtb button[aria-pressed=true]{background:var(--g);color:#F3DFA8;font-weight:700}
+.hdj{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.hdj button{position:relative;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 0;font:inherit;cursor:pointer}
+.hdj button.on{background:color-mix(in srgb,var(--au) 28%,var(--card));border-color:var(--au);font-weight:700}.hdj s{position:absolute;top:-7px;left:-5px;text-decoration:none;background:var(--g);color:#F3DFA8;font-size:.62em;border-radius:10px;min-width:20px;padding:1px 4px}
+.hds{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 13px;font:inherit;text-align:start;cursor:pointer}.hds span{font-size:.76em;color:var(--mut)}.hds em{margin-inline-start:auto;font-style:normal;color:var(--gink);font-weight:700;font-size:.85em}
+.hdsn{background:#FFFC00!important;color:#111!important;border-color:#E8E300!important;font-weight:700;margin-top:14px}
+.gfbar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;margin-top:14px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 -6px 18px rgba(0,0,0,.08)}.gfbar .btn{margin:0}.gfbar .btn.p{flex:1}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -1511,6 +1523,7 @@ V.d = id => { const d = DB.list.find(x => x.id === id); if (!d) return ["غير 
   ${n0 != null && n0 >= 0 && n0 <= 14 && ctHasShahid() ? `<a class="shln" href="#services" onclick="window._svcGo='shahid'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9813D" stroke-width="1.8" aria-hidden="true"><path d="M6 21V9a6 6 0 0 1 12 0v12Z"/><line x1="4" y1="21" x2="20" y2="21"/></svg><span>تحتاج شاهد للقبر؟</span><b>أرقام تهمّك ‹</b></a>` : ""}
   ${d.bio ? `<h2>نبذة عن${f ? "ها" : "ه"}</h2><div class="card bio">${e(d.bio)}</div>` : ""}
   <h2>كتاب التعازي</h2><div class="card">${az ? `<div class="cnh"><span>قدّموا التعزية <b id="ac">…</b></span><button class="btn" id="ab" ${ad ? "disabled" : ""}>${ad ? "&#10003; عزّيت" : "&#129330; أحسن الله عزاءكم"}</button></div>` : ""}<div id="cnl"><p class="note" style="margin:0">جاري التحميل…</p></div><button class="btn w" style="margin-top:10px" id="cnw">&#9997;&#65039; اكتب تعزية أو دعاء</button></div>
+  <button class="hdb" data-go="hd-${e(d.id)}"><span aria-hidden="true">&#128214;</span><span><b>أهدوا ${lh} من القرآن</b><small>جزء أو سورة · وشاركها في سنابك</small></span><em>&#8249;</em></button>
   <div class="dg2"><div class="card"><span class="note">الختمة الجماعية</span><b class="big" id="kc" style="font-size:1.3em">…</b><button class="btn w" data-go="kh-${e(d.id)}" style="min-height:40px">احجز جزء</button></div>
   ${fc > 1 ? `<button class="card" data-go="fm-${e(k)}" style="border:1px solid #D9C28A;cursor:pointer;font:inherit;color:var(--ink)"><span class="note">عائلة</span><b class="big" style="font-size:1.2em;color:var(--gink)">${e(k)}</b><small class="note">${ar(fc)} اسم في المقبرة ‹</small></button>` : `<button class="card" data-go="ziyara" style="cursor:pointer;font:inherit;color:var(--ink)"><span class="note">${d.burialPlace ? "الزيارة والأدعية" : "اقرأ عند القبر"}</span><b class="big" style="font-size:1.2em;color:var(--gink)">&#128332;</b><small class="note">الزيارة والأدعية ‹</small></button>`}</div>
   ${relHtml(d)}
@@ -1583,7 +1596,7 @@ const qName = k => k === "k" ? "آية الكرسي" : /^\d+$/.test(k) && QS[+k 
 const qNorm = t => String(t || "").replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]/g, "").replace(/[ٱأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ء/g, "").replace(/\s+/g, " ").trim();
 let QN = null;
 function qSaveLast(k, v) { if (!/^\d+$/.test(k)) return; const o = P.qlast || {}; if (o.k === k && o.v === v) return; P.qlast = { k, v, at: Date.now() }; clearTimeout(window._qst); window._qst = setTimeout(savePrefs, 800); }
-V.quran = () => { const L = P.qlast, tab = window._qtab || "s";
+V.quran = () => { window._gift = null; const L = P.qlast, tab = window._qtab || "s";
   return ["القرآن الكريم", `${L && QS[+L.k - 1] ? `<button class="qcont" data-go="s-${e(L.k)}~${e(L.v)}"><span>&#128278;</span><span><small>متابعة القراءة</small><b>سورة ${e(QS[+L.k - 1][0])} · الآية ${ar(L.v)}</b></span><i>‹</i></button>` : ""}
    <div class="qsrch"><input class="inp" id="qq" type="search" placeholder="ابحث في القرآن… (كلمة أو جزء من آية)" autocomplete="off"></div><div id="qres" hidden></div>
    <div id="qmain"><div class="qfav">${QL.map(([k, n]) => `<button data-go="s-${k}">${e(n.replace("سورة ", ""))}</button>`).join("")}</div>
@@ -1609,7 +1622,7 @@ function bindFP(a) { const u = () => { if (window._fpui) window._fpui(); }; a.on
     if (P.qauto && n <= 114 && R1 && R1[2]) { FP.s = n; a.src = R1[2] + String(n).padStart(3, "0") + ".mp3"; a.play().catch(() => {}); if (route()[0] === "s") go("s-" + n); } else { FP = null; u(); } }; }
 V.s = k0 => { const [k, vq0] = String(k0).split("~"), vq = +vq0 || 0, n = (QL.find(x => x[0] === k) || [])[1] || qName(k); if (!n) return ["", ""]; const full = /^\d+$/.test(k) && !QDATA[k]; const s = S(), d = ctx;
   const gift = d ? (d.gender === "f" ? s.giftF : s.giftM).replace("{الاسم}", fullName(d)) : s.giftAll, mf = !d && k === "1" && window._mf, fk = d && k === "1" && window._fk === d.id;
-  return [n, `${readTools()}${mf ? `<div class="mfb">&#129293; قراءتك تُهدى لأحبتك: ${e(mf)}</div>` : ""}${fk ? `<div class="mfb" id="fkb" style="text-align:center">&#129293; تُهدى لروح ${e(dispName(d))}</div>` : ""}
+  return [n, `${readTools()}${mf ? `<div class="mfb">&#129293; قراءتك تُهدى لأحبتك: ${e(mf)}</div>` : ""}${fk ? `<div class="mfb" id="fkb" style="text-align:center">&#129293; تُهدى لروح ${e(dispName(d))}</div>` : ""}${gfHtml(k)}
   <div class="plbar"><button class="btn p" id="pl" aria-pressed="false">&#9654; استماع</button><span class="note" id="plst">بصوت ${qrCur()[2] && k !== "k" ? qrCur()[1] : RECITER}</span></div>
   <div class="qrsel"><label for="qrs">القارئ</label><select class="inp" id="qrs">${QRC.map(r => `<option value="${r[0]}" ${qrCur()[0] === r[0] ? "selected" : ""}>${e(r[1])}${r[2] ? " · السورة كاملة" : " · آية آية"}</option>`).join("")}</select></div>
   ${qrCur()[2] && k === "k" ? `<p class="note" style="text-align:center;margin:4px 0 0">آية الكرسي تُسمع بصوت ${RECITER} آية آية</p>` : ""}
@@ -1618,7 +1631,7 @@ V.s = k0 => { const [k, vq0] = String(k0).split("~"), vq = +vq0 || 0, n = (QL.fi
   ${k !== "1" && k !== "k" && k !== "9" ? `<p class="basm" id="v-b">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>` : ""}
   <div class="card quran" id="qt"><p class="empty">جاري التحميل…</p></div>${d && k === "1" ? `<button class="btn p w fdn" id="fdn">&#10003; قرأتها · تقبّل الله</button>` : ""}
   <h2>إهداء الثواب</h2><div class="card read">${e(gift)}</div>
-  <p class="note">التلاوة من موقع everyayah.com، وحقوقها محفوظة للقارئ.</p>`, async () => { bindRead(); { const fd = $("fdn"); if (fd) fd.onclick = () => fatDone(d); }
+  <p class="note">التلاوة من موقع everyayah.com، وحقوقها محفوظة للقارئ.</p>${gfBar(k)}`, async () => { bindRead(); { const fd = $("fdn"); if (fd) fd.onclick = () => fatDone(d); } gfBind(k);
     if (fk) { window._fk = null; (async () => { try { const T = todayStr(); if ((P.fat || {})[d.id] !== T && sb) { await sb.rpc("add_fatiha", { did: d.id, dev: P.dev }); P.fat = Object.fromEntries(Object.entries(P.fat || {}).filter(([x, v]) => v === T)); P.fat[d.id] = T; savePrefs(); }
       const { data: n } = sb ? await sb.rpc("fatiha_today", { did: d.id }) : { data: 0 }; const b = $("fkb"); if (b && n) b.innerHTML = `&#129293; تُهدى لروح ${e(dispName(d))}<br><b>&#10003; ${n <= 1 ? "أنت أول من قرأ " + (d.gender === "f" ? "لها" : "له") + " الفاتحة اليوم" : "قرأتها " + (d.gender === "f" ? "لها" : "له") + " · وصرتم " + plP(n, 1) + " اليوم"}</b>`; } catch (x) {} })(); }
     let q; try { q = full ? await loadQFull() : await loadQuran(); } catch (x) { $("qt").innerHTML = `<p class="empty">تعذّر تحميل النص، تأكد من الإنترنت.</p>`; return; }
@@ -2397,6 +2410,69 @@ async function khLoad(d) { const g = $("khg"); if (!g || !sb) return; let rows =
       w.querySelector("#khr").onclick = async () => { await sb.rpc("release_juz", { did: d.id, j, dev: P.dev }); delete P.kh[d.id + "_" + j]; savePrefs(); close(); khLoad(d); }; });
     toast(r.done ? `الجزء ${ar(j)} مقروء${r.reader ? " · " + r.reader : ""}` : `الجزء ${ar(j)} محجوز${r.reader ? " لـ " + r.reader : ""}`); }); }
 
+/* ===== 28m: أهدوا لروحه من القرآن (جزء أو سورة) + مشاركة في السناب ===== */
+const HDPOP = [36, 56, 67, 55, 18, 1, 112, 97, 73, 76];
+const hdPl = (n, w) => n === 1 ? w[0] : n === 2 ? w[1] : `${ar(n)} ${n <= 10 ? w[2] : w[0]}`;
+const hdBoth = (j, s) => [j ? hdPl(j, ["جزء", "جزأين", "أجزاء"]) : "", s ? hdPl(s, ["سورة", "سورتين", "سور"]) : ""].filter(Boolean).join(" و");
+function hdJz(n) { const a = QJ[n - 1], b = QJ[n] || [115, 1]; return { su: a[0], ay: a[1], end: b[1] === 1 ? b[0] - 1 : b[0] }; }
+V.hd = k0 => { const [id, rf] = String(k0 || "").split("~"), d = DB.list.find(x => x.id === id); if (!d) return ["أهدوا لروحه", `<p class="empty">${loaded ? "لم نعثر على هذا الاسم." : "جاري التحميل…"}</p>`]; ctx = d;
+  if (rf && /^[0-9a-f]{6,20}$/i.test(rf)) { P.gref = Object.assign({}, P.gref || {}, { [d.id]: rf }); savePrefs(); }
+  const f = d.gender === "f", lh = f ? "لها" : "له", tab = window._hdt || "j";
+  return [f ? "أهدوا لروحها" : "أهدوا لروحه", `<div class="hdh"><img src="${e(avatar(d))}" alt="" width="84" height="84"><small>أهدوا لروح</small><b class="fitn">${e(dispName(d))}</b><p id="hdt">جزء أو سورة من القرآن &#129293;</p></div>
+  <div class="hdtb" role="group"><button data-hdt="j" aria-pressed="${tab === "j"}">الأجزاء</button><button data-hdt="s" aria-pressed="${tab === "s"}">السور</button></div>
+  <div id="hdg"></div><p class="note" style="text-align:center">اختر أي جزء أو سورة، حتى لو انقرت قبل، واقرأها من المصحف اللي في التطبيق. وفي الآخر اضغط «قرأته» &#129293;</p>
+  <button class="btn w hdsn" id="hdsh"><span aria-hidden="true">&#128123;</span> شاركها في سنابك</button><p class="note" style="text-align:center;margin-top:6px">إذا أحد قرأ ${lh} من رابطك، يوصلك إشعار &#129293;</p>
+  <button class="btn w" style="margin-top:8px" data-go="d-${e(d.id)}">صفحة ${f ? "المتوفاة" : "المتوفى"}</button>`, () => {
+    app.querySelectorAll("[data-hdt]").forEach(b => b.onclick = () => { window._hdt = b.dataset.hdt; app.querySelectorAll("[data-hdt]").forEach(x => x.setAttribute("aria-pressed", x === b)); hdDraw(d); });
+    $("hdsh").onclick = () => hdShare(d); hdDraw(d); hdLoad(d); }]; };
+async function hdLoad(d) { if (!sb) return; try { const { data } = await sb.rpc("gift_stats", { did: d.id }); if (!data) return; window._hds = { id: d.id, v: data }; const t = $("hdt");
+  if (t) t.innerHTML = +data.j || +data.s ? `انقرى ${d.gender === "f" ? "لها" : "له"} حتى الحين <b>${hdBoth(+data.j || 0, +data.s || 0)}</b> &#129293;` : `كن أول من يهدي ${d.gender === "f" ? "لها" : "له"} &#129293;`; hdDraw(d); } catch (x) {} }
+function hdDraw(d) { const g = $("hdg"); if (!g) return; const st = window._hds && window._hds.id === d.id ? window._hds.v : { jm: {}, sm: {} }, tab = window._hdt || "j";
+  if (tab === "j") g.innerHTML = `<div class="hdj">${Array.from({ length: 30 }, (_, i) => { const n = i + 1, c = +(st.jm || {})[n] || 0; return `<button type="button" data-hj="${n}" class="${c ? "on" : ""}" aria-label="الجزء ${ar(n)}${c ? "، انقرى " + ar(c) : ""}">${ar(n)}${c ? `<s>${ar(c)}</s>` : ""}</button>`; }).join("")}</div>`;
+  else { const row = n => { const c = +(st.sm || {})[n] || 0; return `<button type="button" class="hds" data-hs="${n}"><b>${e(qName(n))}</b><span>${c ? (c === 1 ? "انقرت مرة" : c === 2 ? "انقرت مرتين" : `انقرت ${ar(c)} ${c <= 10 ? "مرات" : "مرة"}`) : ""}</span><em>اقرأ</em></button>`; };
+    g.innerHTML = HDPOP.map(row).join("") + `<label class="l" for="hdo">سورة ثانية</label><select class="inp" id="hdo"><option value="">اختر السورة</option>${QS.map((x, i) => `<option value="${i + 1}">${ar(i + 1)} · ${e(x[0])}</option>`).join("")}</select>`;
+    const o = $("hdo"); if (o) o.onchange = () => { if (o.value) hdGo(d, "s", +o.value); }; }
+  g.querySelectorAll("[data-hj]").forEach(b => b.onclick = () => hdGo(d, "j", +b.dataset.hj)); g.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => hdGo(d, "s", +b.dataset.hs)); }
+function hdGo(d, k, n) { window._gift = { did: d.id, k, n, t: Date.now() }; if (k === "s") return go("s-" + n); const z = hdJz(n); go("s-" + z.su + (z.ay > 1 ? "~" + z.ay : "")); }
+function gfCur(k) { const g = window._gift; if (!g || Date.now() - g.t > 6 * 36e5 || !/^\d+$/.test(k)) return null; const d = DB.list.find(x => x.id === g.did); if (!d) return null;
+  if (g.k === "s") return +k === g.n ? { g, d } : null; const z = hdJz(g.n); return +k >= z.su && +k <= z.end ? { g, d, z } : null; }
+function gfHtml(k) { const c = gfCur(k); if (!c) return ""; const { g, d } = c, what = g.k === "j" ? "الجزء " + ar(g.n) : qName(g.n);
+  return `<div class="mfb" style="text-align:center">&#129293; تقرأ ${e(what)} لروح ${e(dispName(d))}${g.k === "j" ? `<br><small>من ${e(qName(c.z.su))}${c.z.end > c.z.su ? " إلى " + e(qName(c.z.end)) : ""}</small>` : ""}</div>`; }
+function gfBar(k) { const c = gfCur(k); if (!c) return ""; const { g, d } = c, f = g.k === "j", nx = f && +k < c.z.end;
+  return `<div class="gfbar">${nx ? `<button class="btn" id="gfnx">${e(qName(+k + 1))} &#8249;</button>` : ""}<button class="btn p" id="gfok">&#10003; ${f ? "قرأته وأهديته" : "قرأتها وأهديتها"}</button></div>`; }
+function gfBind(k) { const c = gfCur(k); if (!c) return; const { g, d } = c;
+  if ($("gfnx")) $("gfnx").onclick = () => go("s-" + (+k + 1));
+  $("gfok").onclick = async ev => { if (!sb) return toast("تأكد من الإنترنت"); ev.target.disabled = true; let st = null;
+    try { const { data, error } = await sb.rpc("gift_add", { did: d.id, k: g.k, num: g.n, rf: (P.gref || {})[d.id] || null, dev: P.dev }); if (error) throw error; st = data; } catch (x) { ev.target.disabled = false; return toast("تعذّر الحفظ، تأكد من الإنترنت"); }
+    window._gift = null; if (st) window._hds = { id: d.id, v: st }; const f = d.gender === "f";
+    sheet(`<p style="font-size:2.2em;margin:0;text-align:center;color:var(--gink)">&#10003;</p><p style="font-weight:700;text-align:center;margin:4px 0 0">تقبّل الله منك &#129293;</p><p class="note" style="text-align:center">أهديت ${g.k === "j" ? "الجزء " + ar(g.n) : e(qName(g.n))} لروح ${e(dispName(d))}${st && (+st.j || +st.s) ? `<br>صار المجموع: <b>${hdBoth(+st.j || 0, +st.s || 0)}</b>` : ""}</p>
+      <div class="btns"><button class="btn hdsn" id="gfsh">&#128123; شاركها أنت بعد</button><button class="btn" id="gfbk">رجوع</button></div>`, (w, close) => { w.querySelector("#gfsh").onclick = () => { close(); hdShare(d); }; w.querySelector("#gfbk").onclick = () => { close(); go("hd-" + d.id); }; }); }; }
+async function hdShare(d) { if (!sb) return toast("تأكد من الإنترنت"); toast("جاري تجهيز الصورة…"); let tok = null, st = null, sub = null;
+  try { const ps = window.OneSignal && OneSignal.User && OneSignal.User.PushSubscription; if (ps && ps.optedIn && ps.id) sub = String(ps.id).slice(0, 80); } catch (x) {}
+  try { const r = await sb.rpc("gift_ref_new", { did: d.id, dev: P.dev, sub }); if (r.error) throw r.error; tok = r.data; } catch (x) { return toast("تعذّر تجهيز الرابط، تأكد من الإنترنت"); }
+  try { const r = await sb.rpc("gift_stats", { did: d.id }); st = r.data; } catch (x) {}
+  const f = d.gender === "f", url = `${appLink()}/#hd-${d.id}~${tok}`; await cvFonts();
+  const ld = src => tmo(new Promise(res => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }), 4000).catch(() => null);
+  const lg = await cvLogo(), av = await ld(avatar(d)) || await ld(d.gender === "f" ? AVF : AVM), W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+  const bg = x.createLinearGradient(0, 0, W * .3, H); bg.addColorStop(0, "#1F5E4A"); bg.addColorStop(.55, "#123F31"); bg.addColorStop(1, "#0A2A20"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  const gl = x.createRadialGradient(W / 2, 760, 40, W / 2, 760, 620); gl.addColorStop(0, "rgba(243,223,168,.28)"); gl.addColorStop(1, "rgba(243,223,168,0)"); x.fillStyle = gl; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "rgba(243,223,168,.10)"; x.lineWidth = 2; for (let yy = 40; yy < H; yy += 96) for (let xx = (yy / 96 % 2) * 48 + 40; xx < W; xx += 96) { x.beginPath(); x.moveTo(xx, yy - 18); x.lineTo(xx + 7, yy - 7); x.lineTo(xx + 18, yy); x.lineTo(xx + 7, yy + 7); x.lineTo(xx, yy + 18); x.lineTo(xx - 7, yy + 7); x.lineTo(xx - 18, yy); x.lineTo(xx - 7, yy - 7); x.closePath(); x.stroke(); }
+  x.strokeStyle = "#C9A24A"; x.lineWidth = 4; x.strokeRect(34, 34, W - 68, H - 68);
+  x.direction = "rtl"; x.textAlign = "center"; let y = 120;
+  if (lg) { x.save(); x.beginPath(); x.arc(W / 2, y + 80, 80, 0, 7); x.fillStyle = "#FBF7EC"; x.fill(); x.clip(); x.drawImage(lg, W / 2 - 72, y + 8, 144, 144); x.restore(); x.beginPath(); x.arc(W / 2, y + 80, 83, 0, 7); x.strokeStyle = "#D6B46A"; x.lineWidth = 5; x.stroke(); }
+  y = 420; x.fillStyle = "#E6C97A"; x.font = cvF(50, 700); x.fillText("أهدوا لروح", W / 2, y);
+  const cy = 680, r0 = 170; x.save(); x.shadowColor = "rgba(243,223,168,.6)"; x.shadowBlur = 60; x.beginPath(); x.arc(W / 2, cy, r0 + 10, 0, 7); x.fillStyle = "#E6C97A"; x.fill(); x.restore();
+  x.save(); x.beginPath(); x.arc(W / 2, cy, r0, 0, 7); x.fillStyle = "#EFE7D6"; x.fill(); x.clip(); if (av) { const s = Math.max(2 * r0 / av.width, 2 * r0 / av.height); x.drawImage(av, W / 2 - av.width * s / 2, cy - av.height * s / 2, av.width * s, av.height * s); } x.restore();
+  y = cy + r0 + 110; const nm = dispName(d); let fs = 76; x.font = cvF(fs, 700); while (x.measureText(nm).width > W - 160 && fs > 44) { fs -= 4; x.font = cvF(fs, 700); } x.fillStyle = "#F3DFA8"; x.fillText(nm, W / 2, y);
+  y += 72; x.fillStyle = "#D3E2DA"; x.font = cvF(42); x.fillText("جزء أو سورة من القرآن 🤍", W / 2, y);
+  const j = st ? +st.j || 0 : 0, s = st ? +st.s || 0 : 0; y += 150;
+  if (j || s) { const cols = [[j, "جزء"], [s, "سورة"]].filter(c => c[0]), sp = 300, x0 = W / 2 + (cols.length - 1) * sp / 2;
+    cols.forEach((c, i) => { const cx = x0 - i * sp; x.fillStyle = "#F3DFA8"; x.font = cvF(130, 700); x.fillText(ar(c[0]), cx, y); x.fillStyle = "#E6C97A"; x.font = cvF(40); x.fillText(c[1], cx, y + 62); }); y += 150; }
+  else { x.fillStyle = "#F3DFA8"; x.font = cvF(46, 700); x.fillText(`كن أول من يهدي ${f ? "لها" : "له"} 🤍`, W / 2, y - 40); y += 30; }
+  const bt = `اقرأ ${f ? "لها" : "له"} جزء أو سورة`; x.font = cvF(48, 700); const bw = x.measureText(bt).width + 120, bh = 104, bx = (W - bw) / 2; y += 20;
+  x.strokeStyle = "rgba(243,223,168,.75)"; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(bx, y, bw, bh, 52) : x.rect(bx, y, bw, bh); x.stroke(); x.fillStyle = "#FFFFFF"; x.fillText(bt, W / 2, y + 68);
+  x.fillStyle = "#D3E2DA"; x.font = cvF(34); x.fillText("من تطبيق مَثوى · عنك | العليوات", W / 2, H - 190); x.direction = "ltr"; x.fillStyle = "#F3DFA8"; x.font = cvF(44, 700); x.fillText(appLink().replace(/^https?:\/\//, ""), W / 2, H - 120);
+  cv.toBlob(b => shareImg(b, "mathwa-ahdu.jpg", `🤍 أهدوا لروح ${nm} جزء أو سورة من القرآن\n${url}`), "image/jpeg", .9); }
 /* ----- تذكير المناسبات (وسم في OneSignal) ----- */
 function favTag() {}
 /* ----- أحبتي وتذكيرات الدعاء ----- */
@@ -2513,7 +2589,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-28l";
+const BUILD = "2026-12-28m";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3911,7 +3987,7 @@ V.wafa = () => { const { l, lbl } = wafaList(), st = wafaSt(), T = todayStr(), d
       ch.subscribe(stt => { if (stt === "SUBSCRIBED") ch.track({ at: Date.now() }).catch(() => {}); }); } catch (x) {} }]; };
 
 /* ================= التنقل ================= */
-function route() { const h = decodeURIComponent(location.hash.slice(1)) || "home", m = h.match(/^(d|map|z|s|req|kh|qrd|fm|tsb|f|admin)-(.+)$/); return m ? [m[1], m[2]] : [h, null]; }
+function route() { const h = decodeURIComponent(location.hash.slice(1)) || "home", m = h.match(/^(d|map|z|s|req|kh|hd|qrd|fm|tsb|f|admin)-(.+)$/); return m ? [m[1], m[2]] : [h, null]; }
 let rendering = 0;
 function rdLeave() { const c = window._rdc; window._rdc = null; if (c) { try { sb.removeChannel(c); } catch (x) {} } }
 const rdN = n => n === 1 ? "شخص يقرأ" : n === 2 ? "شخصين يقرأون" : n <= 10 ? ar(n) + " أشخاص يقرأون" : ar(n) + " شخص يقرأون";
