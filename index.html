@@ -1041,6 +1041,15 @@ html[data-th=n] .bntx.k-c,html[data-th=h] .bntx.k-c{background:#1E2A25;color:#ED
 .hds{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 13px;font:inherit;text-align:start;cursor:pointer}.hds span{font-size:.76em;color:var(--mut)}.hds em{margin-inline-start:auto;font-style:normal;color:var(--gink);font-weight:700;font-size:.85em}
 .hdsn{background:#FFFC00!important;color:#111!important;border-color:#E8E300!important;font-weight:700;margin-top:14px}
 .gfbar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;margin-top:14px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 -6px 18px rgba(0,0,0,.08)}.gfbar .btn{margin:0}.gfbar .btn.p{flex:1}
+
+/* 28n قلب أحبتي */
+.resw{position:relative}.resw>.res{padding-inline-end:62px}
+.fvh{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:var(--soft);color:var(--mut);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fvh svg{fill:none;stroke:currentColor}.fvh.on{color:#C0392B}.fvh.on svg{fill:currentColor}.fvh:active{transform:translateY(-50%) scale(.9)}
+.hc{position:relative}.fvh.fvc{top:auto;bottom:6px;transform:none;inset-inline-end:auto;inset-inline-start:var(--fvx,38px);width:30px;height:30px;background:var(--card);box-shadow:0 0 0 2px var(--au),0 2px 6px rgba(0,0,0,.15)}.fvh.fvc svg{width:18px;height:18px}.fvh.fvc:active{transform:scale(.9)}
+.ftst{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;background:#14473A;color:#fff;border-radius:16px;padding:12px 14px;font-size:.88em;box-shadow:0 8px 22px rgba(0,0,0,.25)}.ftst[hidden]{display:none}.ftst span{flex:1}
+.ftst button{border:0;background:none;color:#F3DFA8;font:inherit;font-weight:700;padding:4px 6px;cursor:pointer}
+.btn.fvrm{background:#A33!important;color:#fff!important;border-color:#A33!important}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -1305,7 +1314,7 @@ const gHas = d => !!(gridPos(d) || (d.x != null && d.status !== "u"));
 const graveChip = d => { if (!d.grave) return ""; const o = graveOld(d.grave), t = o ? "قبر قديم · الصف " + ar(o.r + 1) : "قبر " + d.grave, go = gHas(d);
   return `<span class="gch"${go ? ` data-go="map-${e(d.id)}" role="link" aria-label="${e(t)} · عرض مكانه في المخطط"` : ""}><svg width="9" height="11" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 11.5V5Q1 1 5 1Q9 1 9 5V11.5Z" fill="none" stroke="#1E6B4E" stroke-width="1.5"/></svg>${e(t)}</span>`; };
 const metaL = parts => `<span class="mtl">${parts.filter(Boolean).map(p => p.startsWith('<span class="gch"') ? p : `<span>${p}</span>`).join("")}</span>`;
-const resItem = (d, sub, nm) => { const ya = agoShort(d); return `<button class="res" data-go="d-${e(d.id)}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span style="display:block"><b${nm ? ' class="fitn"' : ""}>${e(nm || fullName(d))}</b><span>${sub}</span></span>${ya ? `<em class="yago">${ya}</em>` : ""}</button>`; };
+const resItem = (d, sub, nm) => { const ya = agoShort(d); return `<div class="resw"><button class="res" data-go="d-${e(d.id)}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span style="display:block"><b${nm ? ' class="fitn"' : ""}>${e(nm || fullName(d))}</b><span>${sub}</span></span>${ya ? `<em class="yago">${ya}</em>` : ""}</button>${favBtn(d)}</div>`; };
 let ctx = null;
 
 
@@ -1321,7 +1330,7 @@ function friHtml() { if (new Date(Date.now() + 3 * 36e5).getUTCDay() !== 5) retu
   return `<h2 class="obh"><span aria-hidden="true">&#129293;</span>جمعة مباركة<small class="obs">رحلوا هذا الأسبوع</small></h2><div class="frs"><p>اقرأ لهم الفاتحة وادعُ لهم</p>${l.slice(0, 6).map(d => `<a class="frn" href="#f-${e(d.id)}"><b class="fitn">${e(dispName(d))}</b><i>${agoTxt(daysAgo(d))}</i></a>`).join("")}${l.length === 1 ? `<a class="btn frb" href="#f-${e(l[0].id)}">&#128214; اقرأ ${l[0].gender === "f" ? "لها" : "له"} الفاتحة</a>` : `<small class="frt">اضغط على الاسم لتقرأ الفاتحة</small>`}</div>`; }
 function hCard(d, cls, go, sub) { const f = d.gender === "f", old = d.grave && graveOld(d.grave);
   const gl = d.burialPlace ? `<span class="ocg ocg1 ocbp"><small>${f ? "دُفنت في" : "دُفن في"}</small><b>${e(d.burialPlace)}</b></span>` : d.grave && !old ? `<button type="button" class="ocg ocg1" data-go="${gHas(d) ? "map-" : "d-"}${e(d.id)}" aria-label="${e("قبر " + d.grave)}"><small>القبر</small><b>${e(d.grave)}</b></button>` : "";
-  return `<div class="occ ocx oc2 tkt hc ${cls}"><button class="ocb" data-go="${go}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span class="oct"><b class="fitn">${e(dispName(Object.assign({}, d, { grandfather: "" })))}</b><span class="oco">${sub}</span>${d.occNote && !d.occUrl && cls === "" ? `<small>&#128205; ${e(d.occNote)}</small>` : ""}</span></button><div class="ocst">${gl}<a class="ocfb" href="#f-${e(d.id)}">&#128214; الفاتحة</a><small class="ocn" data-ftc="${e(d.id)}"></small></div>${cls === "" && d.occUrl ? `<a class="ocl" href="${e(d.occUrl)}" target="_blank" rel="noopener">&#128205; ${e(d.occNote || "الموقع")}</a>` : ""}</div>`; }
+  return `<div class="occ ocx oc2 tkt hc ${cls}"><button class="ocb" data-go="${go}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span class="oct"><b class="fitn">${e(dispName(Object.assign({}, d, { grandfather: "" })))}</b><span class="oco">${sub}</span>${d.occNote && !d.occUrl && cls === "" ? `<small>&#128205; ${e(d.occNote)}</small>` : ""}</span></button><div class="ocst">${gl}<a class="ocfb" href="#f-${e(d.id)}">&#128214; الفاتحة</a><small class="ocn" data-ftc="${e(d.id)}"></small></div>${favBtn(d, "fvc")}${cls === "" && d.occUrl ? `<a class="ocl" href="${e(d.occUrl)}" target="_blank" rel="noopener">&#128205; ${e(d.occNote || "الموقع")}</a>` : ""}</div>`; }
 function homeOcc() { const l = DB.list.map(d => [d, occOf(d)]).filter(x => x[1] && !majInfo(x[0])); if (!l.length) return "";
   l.sort((a, b) => (P.fav.includes(b[0].id) ? 1 : 0) - (P.fav.includes(a[0].id) ? 1 : 0));
   return `<h2 class="obh"><span aria-hidden="true">&#129293;</span>مناسبات اليوم</h2>` + l.map(([d, o]) => hCard(d, "", "f-" + d.id, `${o} ${d.gender === "f" ? "لرحيلها" : "لرحيله"}`)).join(""); }
@@ -1480,7 +1489,7 @@ V.wafayat = () => { const all = DB.list.filter(d => d.dateG).sort((a, b) => (b.d
   { const on = app.querySelector('.wyr [aria-pressed="true"]'); if (on) on.scrollIntoView({ inline: "center", block: "nearest" }); }
   const ds = [...app.querySelectorAll(".mon")], hs = groups.map(g => g.l.map(hay));
   q.addEventListener("input", () => { const v = norm(q.value.trim()); let any = 0;
-    ds.forEach((dt, i) => { const items = dt.querySelectorAll(".res"); let c = 0; items.forEach((it, j) => { const ok = !v || hs[i][j].includes(v); it.hidden = !ok; c += ok; });
+    ds.forEach((dt, i) => { const items = dt.querySelectorAll(".resw"); let c = 0; items.forEach((it, j) => { const ok = !v || hs[i][j].includes(v); it.hidden = !ok; c += ok; });
       dt.hidden = !c; if (v) dt.open = !!c; else dt.open = i === 0; any += c; });
     $("wn").hidden = !!any; }); }]; };
 V.search = () => ["البحث عن متوفى", `
@@ -2473,6 +2482,21 @@ async function hdShare(d) { if (!sb) return toast("تأكد من الإنترن�
   x.strokeStyle = "rgba(243,223,168,.75)"; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(bx, y, bw, bh, 52) : x.rect(bx, y, bw, bh); x.stroke(); x.fillStyle = "#FFFFFF"; x.fillText(bt, W / 2, y + 68);
   x.fillStyle = "#D3E2DA"; x.font = cvF(34); x.fillText("من تطبيق مَثوى · عنك | العليوات", W / 2, H - 190); x.direction = "ltr"; x.fillStyle = "#F3DFA8"; x.font = cvF(44, 700); x.fillText(appLink().replace(/^https?:\/\//, ""), W / 2, H - 120);
   cv.toBlob(b => shareImg(b, "mathwa-ahdu.jpg", `🤍 أهدوا لروح ${nm} جزء أو سورة من القرآن\n${url}`), "image/jpeg", .9); }
+/* ===== 28n: قلب «أحبتي» في كل القوائم ===== */
+const FVSVG = `<svg viewBox="0 0 24 24" width="21" height="21" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
+const favBtn = (d, cls) => { const on = (P.fav || []).includes(d.id); return `<button type="button" class="fvh${cls ? " " + cls : ""}${on ? " on" : ""}" data-fv="${e(d.id)}" aria-pressed="${on}" aria-label="${on ? "إزالة من أحبتي" : "أضف لأحبتي"}">${FVSVG}</button>`; };
+function favPaint(id) { const on = P.fav.includes(id); document.querySelectorAll(`[data-fv="${id}"]`).forEach(b => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "إزالة من أحبتي" : "أضف لأحبتي"); }); }
+function favRefresh() { const r = route()[0]; if (r === "home" || r === "fav") { const sx = window.scrollY; render(); window.scrollTo(0, sx); } }
+function favRm(id) { const old = (P.rem || {})[id], i = P.fav.indexOf(id); if (i >= 0) P.fav.splice(i, 1); if (P.rem) delete P.rem[id]; savePrefs(); remDel(id); favPaint(id); favRefresh(); return old; }
+function favAdd(id, c) { if (!P.fav.includes(id)) P.fav.push(id); P.rem = P.rem || {}; P.rem[id] = c ? JSON.parse(JSON.stringify(c)) : remDef(); savePrefs(); remSync([id]); favPaint(id); favRefresh(); }
+let ftT = null; function ftoast(m, undo) { let t = $("ftst"); if (!t) { t = document.createElement("div"); t.id = "ftst"; t.className = "ftst"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.innerHTML = `<span>${e(m)}</span>${undo ? `<button type="button">تراجع</button>` : ""}`; t.hidden = false; clearTimeout(ftT); ftT = setTimeout(() => t.hidden = true, 4500);
+  const b = t.querySelector("button"); if (b) b.onclick = () => { t.hidden = true; undo(); }; }
+function favQuick(id) { const d = DB.list.find(x => x.id === id); if (!d) return; const f = d.gender === "f";
+  if (P.fav.includes(id)) return sheet(`<p style="font-weight:700;font-size:1.1em;margin:0;text-align:center">إزالت${f ? "ها" : "ه"} من أحبتي؟</p><p class="note" style="text-align:center">${e(dispName(d))}<br>بتتوقف تذكيرات الدعاء ${f ? "لها" : "له"}</p><div class="btns"><button class="btn fvrm" id="fvrm">إزالة</button><button class="btn" data-x>إلغاء</button></div>`, (w, close) => {
+    w.querySelector("#fvrm").onclick = () => { const old = favRm(id); close(); ftoast("تمت الإزالة من أحبتي", () => { favAdd(id, old); toast("رجع لأحبتي 🤍"); }); }; });
+  const c = remDef(); favAdd(id, c); ftoast(remAny(c) ? "انضاف لأحبتي 🤍 · مع تذكيرات الدعاء" : "انضاف لأحبتي 🤍", () => { favRm(id); toast("تم التراجع"); }); }
+document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-fv]"); if (!b) return; ev.preventDefault(); ev.stopPropagation(); favQuick(b.dataset.fv); }, true);
 /* ----- تذكير المناسبات (وسم في OneSignal) ----- */
 function favTag() {}
 /* ----- أحبتي وتذكيرات الدعاء ----- */
@@ -2589,7 +2613,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-28m";
+const BUILD = "2026-12-28n";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
