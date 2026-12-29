@@ -1366,7 +1366,8 @@ function bindFun(root) { funTick(); (root || app).querySelectorAll("[data-att]")
 async function ajrLoad() { const w = $("ajrw"); if (!w || !sb) return; try { const { data } = await sb.rpc("ajr_month"); if (!data || !$("ajrw")) return;
   const it = [["f", "فاتحة"], ["d", "دعاء"], ["k", "جزء قرآن"], ["t", "تسبيح"], ["v", "زيارة"]].filter(([k]) => +data[k] > 0); if (it.reduce((a, [k]) => a + (+data[k] || 0), 0) < 50) return;
   $("ajrw").innerHTML = `<div class="ajr"><small>&#129293; ما أهديتموه هذا الشهر لأرواح أحبتنا</small><div class="ajg">${it.map(([k, t]) => `<div><b>${ar(data[k])}</b><span>${t}</span></div>`).join("")}</div><p>جزاكم الله خير · كل عمل تهديه يُحسب هنا</p></div>`; } catch (x) {} }
-const TREE_C = { f: ["#2F8F62", "فاتحة"], d: ["#7FB89A", "دعاء"], k: ["#C9A24A", "جزء قرآن"], v: ["#A9C46A", "زيارة"] };
+const TREE_C = { f: ["#2F8F62", "فاتحة"], d: ["#7FB89A", "دعاء"], k: ["#C9A24A", "قرآن"], t: ["#4E9E8C", "تسبيح"], v: ["#A9C46A", "زيارة"] };
+function tgAdd(d) { if (!sb || !d) return; sb.rpc("tasbih_gift_add", { did: d.id, dev: P.dev }).then(({ data }) => { if (data != null && $("tgc")) $("tgc").textContent = ar(data); }, () => {}); }
 function treeSvg(c) { const types = []; Object.keys(TREE_C).forEach(k => { for (let i = 0; i < Math.min(+c[k] || 0, 120); i++) types.push(k); });
   let sd = 7; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280; for (let i = types.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [types[i], types[j]] = [types[j], types[i]]; }
   const N = Math.min(types.length, 120), lv = []; for (let i = 0; i < N; i++) { const r = Math.sqrt((i + .5) / 120), a = i * 2.39996, x = 150 + Math.cos(a) * r * 108, y = 92 + Math.sin(a) * r * 70, rot = (i * 47) % 90 - 45;
@@ -1374,7 +1375,7 @@ function treeSvg(c) { const types = []; Object.keys(TREE_C).forEach(k => { for (
   const big = N > 25;
   return `<svg viewBox="0 0 300 230" role="img" aria-label="شجرة الأجر، ${ar(N)} عمل"><ellipse cx="150" cy="224" rx="78" ry="6" fill="#DCE9DF"/>${big ? `<ellipse cx="150" cy="92" rx="118" ry="80" fill="#2F8F62" opacity=".08"/>` : ""}
   <path d="M150 224V${N ? 120 : 170}" stroke="#8A6B3E" stroke-width="${N > 40 ? 12 : 8}" stroke-linecap="round"/>${N ? `<path d="M150 170l-42-32M150 156l46-36M150 142l-26-40M150 136l32-46" stroke="#8A6B3E" stroke-width="5" stroke-linecap="round" fill="none"/>` : `<path d="M150 172c-14-6-22-18-20-30c14 2 22 14 20 30zM150 166c12-8 24-10 30-4c-6 8-18 8-30 4z" fill="#7FB89A"/>`}${lv.join("")}</svg>`; }
-async function treeLoad(d) { const w = $("tree"); if (!w || !sb) return; try { const { data } = await sb.rpc("tree_counts", { did: d.id }); if (!data || !$("tree")) return; const f = d.gender === "f", tot = ["f", "d", "k", "v"].reduce((a, k) => a + (+data[k] || 0), 0); if ($("trn")) $("trn").textContent = tot ? `${ar(tot)} عمل خير أُهدي ${f ? "لها" : "له"}` : "أول عمل يطلّع أول ورقة";
+async function treeLoad(d) { const w = $("tree"); if (!w || !sb) return; try { const { data } = await sb.rpc("tree_counts", { did: d.id }); if (!data || !$("tree")) return; const f = d.gender === "f", tot = ["f", "d", "k", "t", "v"].reduce((a, k) => a + (+data[k] || 0), 0); if ($("trn")) $("trn").textContent = tot ? `${ar(tot)} عمل خير أُهدي ${f ? "لها" : "له"}` : "أول عمل يطلّع أول ورقة";
   $("tree").innerHTML = `${treeSvg(data)}<b style="color:var(--gink)">شجرة الأجر ${f ? "لها" : "له"}</b><p class="note" style="margin:2px 0 4px">${tot ? `${ar(tot)} عمل خير أُهدي ${f ? "لها" : "له"}، وكل عمل يطلع ورقة جديدة` : `أول ما تقرأ ${f ? "لها" : "له"} الفاتحة أو تدعي ${f ? "لها" : "له"} تطلع أول ورقة &#127793;`}</p>
   <div class="tl">${Object.entries(TREE_C).filter(([k]) => +data[k] > 0).map(([k, [c, t]]) => `<span><i style="background:${c}"></i>${t} ${ar(data[k])}</span>`).join("")}</div>`; } catch (x) {} }
 function cndHtml(d) { return `<h2>كتاب التعازي</h2><div class="card"><div id="cnl"><p class="note" style="margin:0">جاري التحميل…</p></div><button class="btn w" style="margin-top:10px" id="cnw">&#9997;&#65039; اكتب تعزية أو دعاء</button></div>`; }
@@ -1535,7 +1536,7 @@ V.d = id => { const d = DB.list.find(x => x.id === id); if (!d) return ["غير 
   <div class="card ahd"><div class="ahh"><b>أهدِ ${lh}</b><span>اضغط على العمل</span></div>
   <div class="ahg"><a class="aht" href="#f-${e(d.id)}"><i>&#128214;</i><span>الفاتحة</span><b id="fc">…</b></a>
   <button class="aht" id="dut" aria-expanded="false"><i>&#129330;</i><span>الدعاء</span><b id="dc">…</b></button>
-  <button class="aht" id="tst" aria-expanded="false"><i>&#128255;</i><span>التسبيح</span><b>${ar(tl)}</b></button>
+  <button class="aht" id="tst" aria-expanded="false"><i>&#128255;</i><span>التسبيح</span><b id="tgc">…</b></button>
   <button class="aht" id="vb" ${vt ? "disabled" : ""}><i>&#128332;</i><span>${vt ? "زرت" + (f ? "ها" : "ه") + " ✓" : "الزيارة"}</span><b id="vc">…</b></button></div>
   <div class="ahp" id="dup" hidden><div class="dchips">${DUAC(f).map((t, i) => `<button type="button" class="dch" data-du="${i}" aria-pressed="${i === 0}">${e(t)}</button>`).join("")}</div>
   <button class="btn au w" id="dub" ${(P.dua || {})[d.id] === todayStr() ? "disabled" : ""}>${(P.dua || {})[d.id] === todayStr() ? "&#10003; دعوت " + lh + " اليوم" : "&#129293; دعوت " + lh}</button></div>
@@ -2410,6 +2411,7 @@ AP.stats = async el => { el.innerHTML = `<p class="empty">جاري التحمي�
 /* ----- أهدِ الفاتحة + الختمة ----- */
 async function loadDeadExtras(d) { if (!sb) return;
   sb.rpc("fatiha_count", { did: d.id }).then(({ data }) => { if ($("fc")) $("fc").textContent = ar(data || 0); }, () => {});
+  sb.rpc("tasbih_gift_count", { did: d.id }).then(({ data }) => { if ($("tgc")) $("tgc").textContent = ar(data || 0); }, () => {});
   sb.from("khatma").select("juz,done").eq("deceased_id", d.id).then(({ data }) => { if ($("kc")) $("kc").textContent = `${ar((data || []).filter(k => k.done).length)} من ${ar(30)}`; }, () => {});
   const fb = $("fb"); if (fb) fb.onclick = async () => { if ((P.fat || {})[d.id] === todayStr()) { go("s-1"); return; } fb.disabled = true;
     try { const { data, error } = await sb.rpc("add_fatiha", { did: d.id, dev: P.dev }); if (error) throw error; P.fat = Object.fromEntries(Object.entries(P.fat || {}).filter(([k, v]) => v === todayStr())); P.fat[d.id] = todayStr(); savePrefs();
@@ -2659,7 +2661,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-29a";
+const BUILD = "2026-12-29b";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3153,7 +3155,7 @@ function bindV7(d) { const f = d.gender === "f";
     P.vis = Object.fromEntries(Object.entries(P.vis || {}).filter(([k, v]) => v === todayStr())); P.vis[d.id] = todayStr(); P.lv = P.lv || {}; P.lv[d.id] = todayStr(); savePrefs(); $("vc").textContent = ar(data); toast("تقبّل الله زيارتك 🤍"); } catch (x) { vb.disabled = false; toast("تعذّر الحفظ، تأكد من الإنترنت"); } };
   const ab = $("ab"); if (ab) ab.onclick = async () => { ab.disabled = true; try { const { data, error } = await sb.rpc("add_azaa", { did: d.id, dev: P.dev }); if (error) throw error;
     P.azd = P.azd || {}; P.azd[d.id] = 1; savePrefs(); $("ac").textContent = ar(data); ab.innerHTML = "&#10003; عزّيت"; toast("أحسن الله عزاءكم وعظّم أجركم"); } catch (x) { ab.disabled = false; toast("تعذّر الحفظ، تأكد من الإنترنت"); } };
-  const tb = S().tasbih, tsb = $("tsb"); if (tsb && tb) { const N = +tb.n || 100; tsb.onclick = () => { P.tsb = P.tsb || {}; P.tsb[d.id] = ((P.tsb[d.id] || 0) + 1); savePrefs(); const c = P.tsb[d.id] % N; $("tsn").textContent = ar(c === 0 ? N : c); tsb.style.background = `conic-gradient(var(--au) 0 ${c === 0 ? 100 : Math.round(c / N * 100)}%,var(--line) 0)`; if (navigator.vibrate) navigator.vibrate(c === 0 ? [40, 60, 40] : 12); if (c === 0) toast("تقبّل الله، أُهدي ثوابها"); };
+  const tb = S().tasbih, tsb = $("tsb"); if (tsb && tb) { const N = +tb.n || 100; tsb.onclick = () => { P.tsb = P.tsb || {}; P.tsb[d.id] = ((P.tsb[d.id] || 0) + 1); savePrefs(); const c = P.tsb[d.id] % N; $("tsn").textContent = ar(c === 0 ? N : c); tsb.style.background = `conic-gradient(var(--au) 0 ${c === 0 ? 100 : Math.round(c / N * 100)}%,var(--line) 0)`; if (navigator.vibrate) navigator.vibrate(c === 0 ? [40, 60, 40] : 12); if (c === 0) { toast("تقبّل الله، أُهدي ثوابها"); tgAdd(d); } };
     $("tsr").onclick = () => { P.tsb = P.tsb || {}; P.tsb[d.id] = 0; savePrefs(); $("tsn").textContent = ar(0); tsb.style.background = "conic-gradient(var(--au) 0 0%,var(--line) 0)"; }; }
   const icb = $("icb"); if (icb) icb.onclick = () => icsDl(d); }
 function icsDl(d) { const g = deathG(d); if (!g) return toast("تاريخ الوفاة غير متوفر"); const h = hParts(Date.parse(g + "T12:00:00Z")), lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//mathwa//ar", "CALSCALE:GREGORIAN"];
@@ -3864,7 +3866,7 @@ V.tsb = md => { md = md === "o" ? "o" : "z"; const d = ctx, Z = zItems(), S0 = t
       $("tph").textContent = ph;
       if (!down && c === 0) { cn.textContent = "اضغط للبدء"; cn.classList.add("z"); } else { cn.textContent = ar(down ? Math.max(0, N - c) : c); cn.classList.remove("z"); }
       $("tof").textContent = N ? (down ? "باقي من " + ar(N) : "من " + ar(N)) : "بدون هدف"; setF(f, N, c); };
-    const done = m => { $("tdm").textContent = m; $("tdn").hidden = false; };
+    const done = m => { $("tdm").textContent = m; $("tdn").hidden = false; if (d) tgAdd(d); };
     const spark = () => { const r = $("tring"); if (!r || tsP().sk !== "l") return; const p = document.createElement("span"), w = r.offsetWidth || 250, x = 20 + Math.random() * (w - 40);
       p.className = "tpt"; p.style.left = x + "px"; p.style.top = "300px"; p.style.setProperty("--dx", (w / 2 - x) + "px"); p.style.setProperty("--dy", "-110px"); r.appendChild(p); setTimeout(() => p.remove(), 750); };
     const tap = () => { if (!$("tdn").hidden) return; const T = tDay(); T.n++; if (!T.sent && sb) { T.sent = 1; sb.rpc("add_tasbih", { dev: P.dev || "x" }).then(() => {}, () => {}); }
