@@ -1135,6 +1135,19 @@ html[data-ui=w]:not([data-th=n]):not([data-th=h]):not([data-ui2]):not([data-big]
 .pskp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.pskp div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.pskp b{display:block;font-size:1.7em;color:var(--gink,var(--g))}.pskp small{font-size:.8em;color:var(--mut)}
 .psp{display:flex;align-items:center;gap:8px;font-size:.85em;margin:8px 0}.psp>span:first-child{width:7.5em;white-space:nowrap}.psp em{font-style:normal;font-weight:700;white-space:nowrap}
 .pshint{font-size:.8em;color:#7a6a45;background:#FBF6EA;border:1px solid #EBDDBB;border-radius:12px;padding:9px 11px;line-height:1.7;margin:10px 0}
+html[data-ui=m]:not([data-big]) .visit{padding:44px 18px 14px!important}
+html[data-ui=m]:not([data-big]) .visit .vdays{padding:0 8px!important;margin:6px 0 8px!important}
+html[data-ui=m] .visit .vtd{display:none!important}
+html[data-ui=m] .visit .vnx2{justify-content:center}
+html[data-ui=m] .visit .vnx2 b{font-size:1.25em!important;display:inline!important;line-height:1.4}
+html[data-ui=m] .visit .vnx2 span{font-size:.9em!important}
+html[data-ui=m]:not([data-big]) .hero{padding-top:2px!important}
+html[data-ui=m]:not([data-big]) .hero .lgd{width:92px!important;margin:0 auto!important}
+html[data-ui=m]:not([data-big]) .hero .tagl{margin-top:2px!important}
+html[data-ui=m]:not([data-big]) .hero .tagl b{font-size:1.05em!important}
+html[data-ui=m]:not([data-big]) .hero .horn{margin:4px 70px 0!important}
+html[data-ui=m]:not([data-big]) .hero .hpill{margin-top:6px!important;margin-bottom:8px!important}
+html[data-ui=m]:not([data-big]) .hero .hpill>div{padding-top:4px!important;padding-bottom:4px!important}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -2791,7 +2804,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-29g";
+const BUILD = "2026-12-29h";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
