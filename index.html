@@ -1081,6 +1081,7 @@ html[data-th=n] .bntx.k-c,html[data-th=h] .bntx.k-c{background:#1E2A25;color:#ED
 .spkp{margin-top:10px;border:1.5px solid var(--au);border-radius:16px;padding:12px;text-align:center}.spkp[hidden]{display:none}.spkp b{color:var(--gink)}.spkp p{font-size:.86em;color:var(--mut);line-height:1.8;margin:6px 0}
 .spkw{display:flex;gap:4px;justify-content:center;height:26px;align-items:center}.spkw i{width:5px;border-radius:3px;background:var(--au);animation:spkw 1s ease-in-out infinite}.spkw i:nth-child(2){animation-delay:.15s}.spkw i:nth-child(3){animation-delay:.3s}.spkw i:nth-child(4){animation-delay:.45s}.spkw i:nth-child(5){animation-delay:.6s}
 @keyframes spkw{0%,100%{height:6px}50%{height:24px}}
+.fbth{margin:8px 0 0;padding:8px 10px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}.fbth p{margin:0;white-space:pre-line}.fbr{margin-top:6px!important}.fbn{display:inline-block;background:#C0392B;color:#fff;border-radius:8px;padding:1px 7px;font-size:.78em;font-weight:700}.btn.au{border-color:var(--au);color:var(--gink)}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -1767,6 +1768,7 @@ const RQS = { new: ["جديد", "nw"], rev: ["قيد المراجعة", "rv"], w
 let RQD = null, rqAt = 0, RQU = null;
 function rqStat(x) { if (!x) return ["أُغلق الطلب", "nw", "", ""];
   const k = x.reply_kind, ak = k === "photo" || k === "info", pend = ak && (!x.resp_at || x.resp_at < x.replied_at);
+  if (k === "ask" && x.src !== "req") return !x.resp_at || x.resp_at < x.replied_at ? ["❓ نبي توضيح", "ask", x.reply || "", "ask"] : ["وصلنا توضيحك 🤍", "rv", "شكرًا لك، بنطّلع عليه إن شاء الله.", ""];
   if (x.src === "sug") { if (k === "took") return ["✓ تم الأخذ فيه", "ok", x.reply || "", ""]; if (k === "think") return ["🤍 بنفكر فيه", "th", x.reply || "", ""]; if (x.status === "done") return ["✓ وصلنا", "ok", "", ""]; return ["وصلنا", "nw", "شكرًا لك، بنطّلع عليه إن شاء الله.", ""]; }
   if (x.src === "rep") { if (x.status === "done") return ["✓ تم الحل", "ok", x.reply || "", ""]; return ["جديد", "nw", "شكرًا لبلاغك، بنتابعه إن شاء الله.", ""]; }
   if (pend) return [k === "photo" ? "📷 نحتاج صورة" : "✏️ نحتاج معلومة", "ask", x.reply || "", k];
@@ -1779,7 +1781,7 @@ function rqCalc() { const sn = P.rqSeen || {}, dis = P.rqDis || {}, L = []; let 
   (RQD || []).forEach(x => { if (!x.replied_at || x.reply_kind === "none") return; const st = rqStat(x), pend = !!st[3];
     if (pend && dis[x.token] !== x.replied_at) { ask++; L.unshift(x); } else if (!pend && sn[x.token] !== x.replied_at) L.push(x); });
   if (!L.length) return null; const x = L[0], k = x.reply_kind;
-  const sub = k === "photo" ? "نحتاج منك صورة" : k === "info" ? "نحتاج منك معلومة" : k === "sorry" ? "بخصوص طلبك" : k === "took" ? "شكرًا لاقتراحك" : k === "think" ? "شكرًا لرأيك" : x.src === "rep" ? "تم حل المشكلة اللي بلّغت عنها" : "تم تنفيذ طلبك";
+  const sub = k === "ask" ? "الإدارة تسألك عن رسالتك" : k === "photo" ? "نحتاج منك صورة" : k === "info" ? "نحتاج منك معلومة" : k === "sorry" ? "بخصوص طلبك" : k === "took" ? "شكرًا لاقتراحك" : k === "think" ? "شكرًا لرأيك" : x.src === "rep" ? "تم حل المشكلة اللي بلّغت عنها" : "تم تنفيذ طلبك";
   return { n: L.length, ask, sub }; }
 function rqBan() { const u = RQU; return `<div id="rqban">${u ? `<div class="rqb${u.ask ? " ask" : ""}"><button class="rqbm" data-go="myreq"><span class="rqbi" aria-hidden="true">&#128236;</span><span><b>${u.n > 1 ? `عندك ${ar(u.n)} ردود على طلباتك` : "عندك رد على طلبك"}</b><small>${e(u.sub)}</small></span><span class="rqbg">عرض</span></button><button class="rqbx" data-rqx aria-label="إخفاء">&#10005;</button></div>` : ""}</div>`; }
 function rqApply() { RQU = rqCalc(); const b = document.getElementById("rqban"); if (b) { const t = document.createElement("div"); t.innerHTML = rqBan(); b.replaceWith(t.firstChild); }
@@ -1800,17 +1802,24 @@ V.myreq = () => { const L = P.myreq || []; return ["طلباتي", L.length ? L.
           f.onchange = async () => { const fl = f.files[0]; if (!fl) return; bt.disabled = true; bt.textContent = "جاري الإرسال…";
             try { const path = await upload(await shrink(fl, 1280, .8), "r"); const { data: ok, error } = await sb.rpc("req_respond", { tok, info: null, photo: path }); if (error || !ok) throw 0; toast("وصلت الصورة، جزاك الله خير 🤍"); rqAt = 0; render(); }
             catch (x) { bt.disabled = false; bt.innerHTML = "&#128247; أرسل الصورة"; toast("تعذّر الإرسال، تأكد من الإنترنت"); } }; }
+        else if (st[3] === "ask") { ac.hidden = false; ac.innerHTML = `<label class="l" for="ra_${e(tok)}">ردّك</label><textarea class="inp rqi" id="ra_${e(tok)}" rows="3" maxlength="500" placeholder="اكتب توضيحك هنا"></textarea><button class="btn p w" data-fbr>إرسال الرد</button>`;
+          const bt = ac.querySelector("[data-fbr]"), ta = ac.querySelector("textarea"); bt.onclick = async () => { const v = ta.value.trim(); if (v.length < 2) return toast("اكتب توضيحك أول"); bt.disabled = true; bt.textContent = "جاري الإرسال…";
+            try { const { data: ok, error } = await sb.rpc("fb_respond", { tok, info: v }); if (error || !ok) throw 0; toast("وصل ردك، جزاك الله خير 🤍"); rqAt = 0; render(); }
+            catch (x) { bt.disabled = false; bt.textContent = "إرسال الرد"; toast("تعذّر الإرسال، تأكد من الإنترنت"); } }; }
         else if (st[3] === "info") { ac.hidden = false; ac.innerHTML = `<label class="l" for="ri_${e(tok)}">ردّك</label><textarea class="inp rqi" id="ri_${e(tok)}" rows="2" maxlength="500" placeholder="اكتب المعلومة هنا"></textarea><button class="btn p w" data-inf>إرسال</button>`;
           const bt = ac.querySelector("[data-inf]"), ta = ac.querySelector("textarea"); bt.onclick = async () => { const v = ta.value.trim(); if (v.length < 2) return toast("اكتب المعلومة أول"); bt.disabled = true; bt.textContent = "جاري الإرسال…";
             try { const { data: ok, error } = await sb.rpc("req_respond", { tok, info: v, photo: null }); if (error || !ok) throw 0; toast("وصل ردك، جزاك الله خير 🤍"); rqAt = 0; render(); }
             catch (x) { bt.disabled = false; bt.textContent = "إرسال"; toast("تعذّر الإرسال، تأكد من الإنترنت"); } }; } });
       savePrefs(); rqApply(); } catch (x) {} }]; };
-const RPK = { done: "✓ تم", sorry: "✕ اعتذار", photo: "📷 نحتاج صورة", info: "✏️ نحتاج معلومة", took: "✓ تم الأخذ فيه", think: "🤍 بنفكر فيه", fixed: "✓ تم الحل", none: "بدون إشعار" };
-const RPD = { sorry: "شكرًا لك 🤍 ", photo: "نحتاج صورة المتوفى إن توفّرت، عشان نكمل طلبك 🤍", info: "نحتاج منك معلومة عشان نكمل طلبك: ", took: "أخذنا باقتراحك في مَثوى، جزاك الله خير 🤍", think: "شكرًا لك 🤍 وصلتنا فكرتك وبنفكر فيها", fixed: "المشكلة اللي بلّغت عنها انحلّت، شكرًا لك 🤍" };
+const RPK = { done: "✓ تم", sorry: "✕ اعتذار", photo: "📷 نحتاج صورة", info: "✏️ نحتاج معلومة", took: "✓ تم الأخذ فيه", think: "🤍 بنفكر فيه", fixed: "✓ تم الحل", ask: "❓ نبي توضيح", none: "بدون إشعار" };
+const RPD = { sorry: "شكرًا لك 🤍 ", photo: "نحتاج صورة المتوفى إن توفّرت، عشان نكمل طلبك 🤍", info: "نحتاج منك معلومة عشان نكمل طلبك: ", took: "أخذنا باقتراحك في مَثوى، جزاك الله خير 🤍", think: "شكرًا لك 🤍 وصلتنا فكرتك وبنفكر فيها", fixed: "المشكلة اللي بلّغت عنها انحلّت، شكرًا لك 🤍", ask: "شكرًا لك 🤍 وش تقصد بالضبط؟ وضّح لنا أكثر عشان نخدمك صح" };
+const ASKQ = ["وش تقصد بالضبط؟", "أي صفحة تقصد؟", "اذكر لنا مثال", "متى صارت المشكلة؟", "وش اسم المتوفى؟"];
+function fbThread(r) { if (r.reply_kind !== "ask") return ""; const nw = r.resp_at && (!r.replied_at || r.resp_at >= r.replied_at);
+  return `<div class="fbth"><p><b>❓ سألناه:</b> ${e(r.reply || "")}${r.notified_at ? ` <small class="note">· &#128276; وصله تنبيه</small>` : r.push_sub ? "" : ` <small class="note">· بيشوفه في «طلباتي»</small>`}</p>${nw ? `<p class="fbr"><span class="fbn">رد جديد</span> <b>ردّه:</b> ${e(r.resp || "")}</p>` : `<p class="note" style="margin:4px 0 0">بانتظار رده…</p>`}</div>`; }
 const SRY = ["الاسم مضاف من قبل في التطبيق", "ما قدرنا نتأكد من المعلومات المرسلة", "الطلب وصلنا من قبل"];
 async function reqReply(r, k, txt, tb) { tb = tb || "requests"; if (!r) return false;
   if (tb === "requests" && k === "done" && (r.reply_kind === "done" || (r.notified_at && !r.replied_at))) return true;
-  const now = new Date().toISOString(), up = { reply_kind: k, reply: txt || null, replied_at: now, status: tb !== "requests" || k === "done" ? "done" : k === "sorry" ? "sorry" : "wait" };
+  const now = new Date().toISOString(), up = { reply_kind: k, reply: txt || null, replied_at: now, status: tb !== "requests" && k === "ask" ? "new" : tb !== "requests" || k === "done" ? "done" : k === "sorry" ? "sorry" : "wait" };
   const { error } = await sb.from(tb).update(up).eq("id", r.id); if (error) { toast("تعذّر حفظ الرد"); return false; } Object.assign(r, up);
   if (k !== "none" && r.push_sub) { try { const x = await notifyFn({ action: "reply", t: tb, id: r.id }); if (x && x.sent) { r.notified_at = now; toast("وصله تنبيه على جواله 🔔"); return true; } } catch (x) {} }
   toast(k === "none" ? "تم ✓" : r.token ? "تم ✓ بيشوف الرد في «طلباتي»" : "تم ✓"); return true; }
@@ -1818,12 +1827,14 @@ async function reqNotify(r) { return reqReply(r, "done"); }
 function replySheet(r, tb, k, after) {
   const who = r.push_sub ? "&#128276; يوصله إشعار على جواله، ويشوف الرد في «طلباتي»" : r.token ? "&#128241; ما فعّل الإشعارات · بيشوف الرد في «طلباتي»" : "أُرسل قبل ميزة الردود، فما بيشوف الرد في التطبيق" + (r.contact ? " · تقدر تبلّغه واتساب" : "");
   sheet(`<p style="font-weight:700;margin:0 0 6px">${RPK[k]}</p><p class="note" style="margin:0 0 8px">${who}</p>
+  ${k === "ask" ? `<p class="note" style="margin:0 0 6px">اختر سؤال سريع أو عدّل النص:</p><div class="rpq">${ASKQ.map(x => `<button type="button" data-aq>${e(x)}</button>`).join("")}</div>` : ""}
   ${k === "sorry" ? `<p class="note" style="margin:0 0 6px">اختر السبب أو اكتبه بأسلوب لطيف:</p><div class="rpq">${SRY.map(x => `<button type="button" data-sr>${e(x)}</button>`).join("")}</div>` : ""}
   ${k === "done" && tb === "requests" ? `<p class="rqnote ok">الرسالة: «✓ تم تنفيذ طلبك في مَثوى… جزاك الله خير 🤍»</p>` : `<label class="l" for="rpt">نص الرد</label><textarea class="inp" id="rpt" rows="3" maxlength="300">${e(RPD[k] || "")}</textarea>`}
   <div class="btns"><button class="btn p" id="rpgo">إرسال الرد</button><button class="btn" data-x>إلغاء</button></div>`, (w, close) => {
     w.querySelectorAll("[data-sr]").forEach(b => b.onclick = () => { w.querySelector("#rpt").value = RPD.sorry + b.textContent; });
+    w.querySelectorAll("[data-aq]").forEach(b => b.onclick = () => { w.querySelector("#rpt").value = "شكرًا لك 🤍 " + b.textContent + " وضّح لنا أكثر عشان نخدمك صح"; });
     w.querySelector("#rpgo").onclick = async ev => { const t = w.querySelector("#rpt"), txt = t ? t.value.trim() : "";
-      if (k === "info" && txt.length < RPD.info.length + 3) return toast("اكتب وش المعلومة اللي تحتاجها"); if (k === "sorry" && txt.length < RPD.sorry.length + 4) return toast("اختر سبب أو اكتبه");
+      if (k === "info" && txt.length < RPD.info.length + 3) return toast("اكتب وش المعلومة اللي تحتاجها"); if (k === "sorry" && txt.length < RPD.sorry.length + 4) return toast("اختر سبب أو اكتبه"); if (k === "ask" && txt.length < 6) return toast("اكتب سؤالك");
       ev.target.disabled = true; const ok = await reqReply(r, k, txt, tb); close(); if (ok && after) after(); }; }); }
 function reqWa(r) { const dd = r.ref && allRows().find(x => x.id === r.ref), who = dd ? dispName(dd) : r.name;
   const t = r.type === "add" ? `تمت إضافة ${r.name} في تطبيق مَثوى` : r.type === "bio" ? `نُشرت النبذة اللي أرسلتها عن ${who} في تطبيق مَثوى` : r.type === "hide" ? `تم تنفيذ طلبك (${r.field || "الإخفاء"}) بخصوص ${who} في تطبيق مَثوى` : `تم تعديل ${r.field ? r.field + " " : ""}${who} في تطبيق مَثوى`;
@@ -2727,7 +2738,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-29c";
+const BUILD = "2026-12-29d";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3193,9 +3204,10 @@ AP.push = async el => { const s = S(), a = Object.assign({ wafa: true, fri: true
 AP.rep = async el => { el.innerHTML = `<p class="empty">جاري التحميل…</p>`; const { data, error } = await sb.from("reports").select("*").order("created_at", { ascending: false }).limit(100);
   if (error) { el.innerHTML = `<p class="empty">تعذّر التحميل.</p>`; return; }
   el.innerHTML = data.length ? data.map((r, i) => `<div class="card rep"><b>${RK[r.kind] || r.kind}</b> <span class="badge ${r.status === "done" ? "ok" : "warn"}">${r.status === "done" ? "تم الإصلاح" : "جديد"}</span>${r.notified_at ? ` <small class="note">· &#128276; وصله تنبيه</small>` : ""}<br><small class="note">${new Date(r.created_at).toLocaleString("ar-SA", { ...TZ, dateStyle: "medium", timeStyle: "short" })}</small>
-    ${r.note ? `<p style="margin:6px 0 0">${e(r.note)}</p>` : ""}${r.photo_path ? `<img src="${e(pub(r.photo_path))}" alt="صورة البلاغ" loading="lazy">` : ""}
-    <div class="btns">${r.x != null ? `<button class="btn" data-rmap="${r.x},${r.y}">الموقع على الخريطة</button>` : ""}${r.status !== "done" ? (r.token ? `<button class="btn p" data-rk="${i}">✓ تم الحل · بلّغه</button><button class="btn" data-rdone="${e(r.id)}">تم بدون إشعار</button>` : `<button class="btn p" data-rdone="${e(r.id)}">تم الإصلاح</button>`) : ""}<button class="btn" data-rdel="${e(r.id)}">حذف</button></div></div>`).join("") : `<p class="empty">ما فيه بلاغات.</p>`;
+    ${r.note ? `<p style="margin:6px 0 0">${e(r.note)}</p>` : ""}${r.photo_path ? `<img src="${e(pub(r.photo_path))}" alt="صورة البلاغ" loading="lazy">` : ""}${fbThread(r)}
+    <div class="btns">${r.x != null ? `<button class="btn" data-rmap="${r.x},${r.y}">الموقع على الخريطة</button>` : ""}${r.status !== "done" ? (r.token ? `<button class="btn p" data-rk="${i}">✓ تم الحل · بلّغه</button><button class="btn au" data-rq="${i}">❓ نبي توضيح</button><button class="btn" data-rdone="${e(r.id)}">تم بدون إشعار</button>` : `<button class="btn p" data-rdone="${e(r.id)}">تم الإصلاح</button>`) : ""}<button class="btn" data-rdel="${e(r.id)}">حذف</button></div></div>`).join("") : `<p class="empty">ما فيه بلاغات.</p>`;
   el.querySelectorAll("[data-rk]").forEach(b => b.onclick = () => replySheet(data[+b.dataset.rk], "reports", "fixed", () => AP.rep(el)));
+  el.querySelectorAll("[data-rq]").forEach(b => b.onclick = () => replySheet(data[+b.dataset.rq], "reports", "ask", () => AP.rep(el)));
   el.querySelectorAll("[data-rdone]").forEach(b => b.onclick = async () => { await sb.from("reports").update({ status: "done" }).eq("id", b.dataset.rdone); AP.rep(el); });
   el.querySelectorAll("[data-rdel]").forEach(b => b.onclick = async () => { if (!b.dataset.c) { b.dataset.c = 1; b.textContent = "تأكيد الحذف"; return; } await sb.from("reports").delete().eq("id", b.dataset.rdel); AP.rep(el); });
   el.querySelectorAll("[data-rmap]").forEach(b => b.onclick = () => { const [x, y] = b.dataset.rmap.split(",").map(Number); sheet(`<p style="font-weight:700;margin:0 0 8px">موقع البلاغ</p>${mapBox(null, 0, `<circle cx="${x}" cy="${y}" r="34" fill="#C0392B" stroke="#fff" stroke-width="8"/>`)}<button class="btn w" style="margin-top:8px" data-x>إغلاق</button>`); }); };
@@ -3261,7 +3273,7 @@ AP.sug = async el => { el.innerHTML = `<p class="empty">جاري التحميل�
   const top = Object.entries(lc).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const sum = rt.length ? `<div class="card fbsum"><b>تقييم مَثوى</b><p class="fbavg">${ar(avg.toFixed(1))} <small>من ٥ · ${ar(rt.length)} تقييم</small></p><div class="fbbars">${[5, 4, 3, 2, 1].map(v => { const n = rt.filter(r => r.rating === v).length; return `<div><span>${SGF[v]}</span><i><b style="width:${Math.round(n / rt.length * 100)}%"></b></i><small>${ar(n)}</small></div>`; }).join("")}</div>${top.length ? `<p class="note" style="margin:8px 0 0">أكثر شي عاجبهم: ${top.map(t => e(t[0]) + " (" + ar(t[1]) + ")").join("، ")}</p>` : ""}</div>` : "";
   el.innerHTML = sum + (data.length ? data.map((r, i) => `<div class="card"><b>${r.rating ? SGF[r.rating] : SGK[r.kind] || ""}</b> <small class="note">${new Date(r.created_at).toLocaleString("ar-SA", { ...TZ, dateStyle: "medium", timeStyle: "short" })}</small>${r.status === "done" ? ` <span class="note">· تمت</span>` : ""}${r.likes ? `<p class="note" style="margin:6px 0 0">عجبه: ${e(r.likes)}</p>` : ""}${r.note ? `<p style="margin:6px 0 0;white-space:pre-line">${e(r.note)}</p>` : ""}
-    ${r.reply_kind && r.reply_kind !== "none" ? `<p class="rqnote${r.notified_at ? " ok" : ""}">${RPK[r.reply_kind] || ""}${r.notified_at ? " · &#128276; وصله تنبيه" : ""}</p>` : ""}<div class="btns">${r.contact ? `<a class="btn" href="https://wa.me/${e(String(r.contact).replace(/\D/g, "").replace(/^0/, "966"))}" target="_blank" rel="noopener">واتساب</a>` : ""}${r.status !== "done" ? (r.token ? `<button class="btn p" data-sk="took" data-si="${i}">✓ تم الأخذ فيه</button><button class="btn" data-sk="think" data-si="${i}">🤍 بنفكر فيه</button><button class="btn" data-sk="none" data-si="${i}">تمت بدون إشعار</button>` : `<button class="btn p" data-sd="${e(r.id)}">تمت</button>`) : ""}<button class="btn" data-sx="${e(r.id)}">حذف</button></div></div>`).join("") : `<p class="empty">ما فيه اقتراحات بعد.</p>`);
+    ${r.reply_kind === "ask" ? fbThread(r) : r.reply_kind && r.reply_kind !== "none" ? `<p class="rqnote${r.notified_at ? " ok" : ""}">${RPK[r.reply_kind] || ""}${r.notified_at ? " · &#128276; وصله تنبيه" : ""}</p>` : ""}<div class="btns">${r.contact ? `<a class="btn" href="https://wa.me/${e(String(r.contact).replace(/\D/g, "").replace(/^0/, "966"))}" target="_blank" rel="noopener">واتساب</a>` : ""}${r.status !== "done" ? (r.token ? `<button class="btn p" data-sk="took" data-si="${i}">✓ تم الأخذ فيه</button><button class="btn" data-sk="think" data-si="${i}">🤍 بنفكر فيه</button><button class="btn au" data-sk="ask" data-si="${i}">❓ نبي توضيح</button><button class="btn" data-sk="none" data-si="${i}">تمت بدون إشعار</button>` : `<button class="btn p" data-sd="${e(r.id)}">تمت</button>`) : ""}<button class="btn" data-sx="${e(r.id)}">حذف</button></div></div>`).join("") : `<p class="empty">ما فيه اقتراحات بعد.</p>`);
   el.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { const r = data[+b.dataset.si], k = b.dataset.sk; if (k === "none") reqReply(r, "none", null, "suggestions").then(() => AP.sug(el)); else replySheet(r, "suggestions", k, () => AP.sug(el)); });
   el.querySelectorAll("[data-sd]").forEach(b => b.onclick = async () => { await sb.from("suggestions").update({ status: "done" }).eq("id", b.dataset.sd); AP.sug(el); });
   el.querySelectorAll("[data-sx]").forEach(b => b.onclick = async () => { if (!b.dataset.c) { b.dataset.c = 1; b.textContent = "تأكيد الحذف"; return; } await sb.from("suggestions").delete().eq("id", b.dataset.sx); AP.sug(el); }); };
