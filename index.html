@@ -1148,6 +1148,9 @@ html[data-ui=m]:not([data-big]) .hero .tagl b{font-size:1.05em!important}
 html[data-ui=m]:not([data-big]) .hero .horn{margin:4px 70px 0!important}
 html[data-ui=m]:not([data-big]) .hero .hpill{margin-top:6px!important;margin-bottom:8px!important}
 html[data-ui=m]:not([data-big]) .hero .hpill>div{padding-top:4px!important;padding-bottom:4px!important}
+.ded{margin:16px 30px 2px;text-align:center}.dedl{display:flex;align-items:center;gap:10px;color:#B08D3C;font-size:11px;margin:0 60px 6px}.dedl:before,.dedl:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#C9A24A,transparent)}.dedl i{font-style:normal}
+.ded p{margin:0;font-size:.8em;line-height:1.8;color:#3F6B57;font-weight:500}.ded .d2{margin-top:4px;color:#5d7d6d}.ded .dh{color:#B08D3C;font-weight:700}
+html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .ded .d2,html[data-ui2=q] .ded .d2{color:#8FB5A2}html[data-th=n] .ded .dh,html[data-ui2=q] .ded .dh{color:#E0C27A}html[data-th=h] .ded p{color:inherit}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -1566,7 +1569,7 @@ V.home = () => { const s = S(), now = Date.now(), hw = hwOn();
   <button type="button" class="shb" id="shshare"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg></span>مشاركة</button>
   <button type="button" class="shb" id="shcopy"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span>نسخ</button>
   <button type="button" class="shb" id="shqr"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M20 17v.01"/></svg></span>باركود</button></div></div>
-  <p class="note" style="text-align:center;margin-top:14px">مَثوى · غابوا وما غاب ذكرهم · عنك | العليوات</p>`, () => { shBind(); if ($("insg")) { $("insg").onclick = () => onboard(true); $("insx").onclick = () => { P.insx = 1; savePrefs(); $("insb").remove(); }; } tsbCount(); bindLogo(); bindVisit(); if (hw) bindHw(); glCampLoad(); setTimeout(evPopShow, 700); wnCheck(); hvCheck(); ptStart(); bnBind(); ptSilent(() => { if (route()[0] === "home") render(); }); bindHomeExtras(); volHomeLoad(); bindFun(); ajrLoad(); ftcLoad(); remLoad(); if ($("bigoff")) $("bigoff").onclick = () => { P.big = 0; savePrefs(); applyLook(); render(); }; }]; };
+  ${dedHtml()}<p class="note" style="text-align:center;margin-top:${dedTxt() ? 6 : 14}px">مَثوى · غابوا وما غاب ذكرهم${dedTxt() ? "" : " · عنك | العليوات"}</p>`, () => { shBind(); if ($("insg")) { $("insg").onclick = () => onboard(true); $("insx").onclick = () => { P.insx = 1; savePrefs(); $("insb").remove(); }; } tsbCount(); bindLogo(); bindVisit(); if (hw) bindHw(); glCampLoad(); setTimeout(evPopShow, 700); wnCheck(); hvCheck(); ptStart(); bnBind(); ptSilent(() => { if (route()[0] === "home") render(); }); bindHomeExtras(); volHomeLoad(); bindFun(); ajrLoad(); ftcLoad(); remLoad(); if ($("bigoff")) $("bigoff").onclick = () => { P.big = 0; savePrefs(); applyLook(); render(); }; }]; };
 
 V.wafayat = () => { const all = DB.list.filter(d => d.dateG).sort((a, b) => (b.dateG > a.dateG ? 1 : b.dateG < a.dateG ? -1 : 0));
   const yOf = d => hp(Date.parse(d.dateG + "T09:00:00Z")).y, kOf = d => d.title === "الطفل" || d.title === "الطفلة" ? "k" : d.gender === "f" ? "f" : "m";
@@ -2345,7 +2348,15 @@ function plEd(w) { const P = () => Object.assign({}, S().places || {}), sv = asy
   w.querySelectorAll("[data-plu]").forEach(b => b.onclick = () => { const i = +b.dataset.plu, o = ks.slice(); [o[i - 1], o[i]] = [o[i], o[i - 1]]; const p0 = P(), p = {}; o.forEach(k => p[k] = p0[k]); sv(p, "تم الترتيب"); }); }
 function zyItem(z, i) { const f = (k, lab, ta) => `<label class="l" for="zy_${k}_${i}">${lab}</label>${ta ? `<textarea class="inp" id="zy_${k}_${i}" data-k="${k}">${e(z[k])}</textarea>` : `<input class="inp" id="zy_${k}_${i}" data-k="${k}" value="${e(z[k])}">`}`;
   return `<div class="card zy">${f("h", "العنوان")}${f("src", "الراوي أو المصدر")}${f("pre", "تعليمات قبل الدعاء (اختياري)")}${f("t", "نص الدعاء", 1)}${f("tf", "صيغة المؤنث للمتوفاة (اختياري)", 1)}${f("n", "ملاحظة بعد الدعاء (اختياري)", 1)}<button type="button" class="btn w" style="margin-top:8px;color:#B3261E" data-zrm>حذف هذا الدعاء</button></div>`; }
-AP.texts = el => { const s = S(); el.innerHTML = `  <h2>خلفية بطاقة النعي والذكرى</h2>
+const DED_DEF = "إهداء إلى والديّ، وإلى أهالي عنك | العليوات، وإلى جميع المؤمنين والمؤمنات، الأحياء منهم والأموات.\nنسأل الله أن يتقبّل هذا العمل، ويجعل أجره وثوابه لهم جميعًا 🤍";
+const dedTxt = () => { const v = S().ded; return (v == null ? DED_DEF : String(v)).trim(); };
+function dedHtml() { const t = dedTxt(); if (!t) return ""; const L = t.split(/\n+/).map(x => x.trim()).filter(Boolean);
+  const f = L[0].startsWith("إهداء") ? `<b class="dh">إهداء</b>${e(L[0].slice(5))}` : e(L[0]);
+  return `<div class="ded"><div class="dedl"><i>✦</i></div><p>${f}</p>${L.slice(1).map(x => `<p class="d2">${e(x)}</p>`).join("")}</div>`; }
+AP.texts = el => { const s = S(); el.innerHTML = `  <h2>الإهداء (آخر الصفحة الرئيسية)</h2>
+  <div class="card"><p class="note" style="margin:0 0 8px">كل سطر فقرة. إذا بدأ النص بكلمة «إهداء» تطلع بالذهبي. وإذا تركته فاضي ما يطلع الإهداء.</p><textarea class="inp" id="t_ded" style="min-height:110px">${e(dedTxt())}</textarea>
+  <div class="btns" style="margin-top:8px"><button type="button" class="btn p" id="dedsv">حفظ الإهداء</button><button type="button" class="btn" id="dedrs">النص الأصلي</button></div></div>
+  <h2>خلفية بطاقة النعي والذكرى</h2>
   <div class="card"><p class="note" style="margin:0 0 8px">صورة طولية (1080×1350) بخلفية غامقة وبدون كتابة، والتطبيق يكتب الاسم والتاريخ فوقها.</p>
   ${s.cardBg ? `<img src="${e(pub(s.cardBg))}" alt="الخلفية الحالية" style="width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-bottom:8px">` : `<p class="note">حاليًا: التصميم الافتراضي (أخضر بإطار ذهبي)</p>`}
   <div class="btns"><label class="btn p" style="cursor:pointer">رفع خلفية<input type="file" id="cbg" accept="image/*" hidden></label>${s.cardBg ? `<button type="button" class="btn" id="cbgx">رجوع للافتراضي</button>` : ""}</div></div>
@@ -2378,6 +2389,8 @@ AP.texts = el => { const s = S(); el.innerHTML = `  <h2>خلفية بطاقة ا
   const cb = $("cbg"); if (cb) cb.onchange = async () => { const f = cb.files[0]; if (!f) return; toast("جاري الرفع…"); try { const im = await new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = URL.createObjectURL(f); });
     const k = Math.min(1, 1350 / im.height), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
     const b = await new Promise(r => c.toBlob(r, "image/jpeg", .9)); const p = await upload(b, "card"); await saveSettings({ cardBg: p }); toast("تم حفظ الخلفية"); AP.texts(el); } catch (x) { toast("تعذّر الرفع"); } };
+  $("dedsv").onclick = async () => { const v = $("t_ded").value.trim().slice(0, 600); try { await saveSettings({ ded: v }); toast(v ? "تم حفظ الإهداء" : "تم إخفاء الإهداء"); } catch (x) { toast("تعذّر الحفظ"); } };
+  $("dedrs").onclick = () => { $("t_ded").value = DED_DEF; };
   const cx = $("cbgx"); if (cx) cx.onclick = async () => { try { await saveSettings({ cardBg: "" }); toast("رجعت للتصميم الافتراضي"); AP.texts(el); } catch (x) { toast("تعذّر الحفظ"); } };
 
   const bindZy = () => el.querySelectorAll("[data-zrm]").forEach(b => b.onclick = () => b.closest(".zy").remove()); bindZy();
@@ -2804,7 +2817,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-29h";
+const BUILD = "2026-12-31a";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
