@@ -1151,6 +1151,15 @@ html[data-ui=m]:not([data-big]) .hero .hpill>div{padding-top:4px!important;paddi
 .ded{margin:16px 30px 2px;text-align:center}.dedl{display:flex;align-items:center;gap:10px;color:#B08D3C;font-size:11px;margin:0 60px 6px}.dedl:before,.dedl:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#C9A24A,transparent)}.dedl i{font-style:normal}
 .ded p{margin:0;font-size:.8em;line-height:1.8;color:#3F6B57;font-weight:500}.ded .d2{margin-top:4px;color:#5d7d6d}.ded .dh{color:#B08D3C;font-weight:700}
 html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .ded .d2,html[data-ui2=q] .ded .d2{color:#8FB5A2}html[data-th=n] .ded .dh,html[data-ui2=q] .ded .dh{color:#E0C27A}html[data-th=h] .ded p{color:inherit}
+.glnt{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 6px}.glnt small{font-size:.75em;color:#A9B8C0}
+.glsw{font:inherit;display:flex;align-items:center;gap:6px;font-size:.8em;color:#A9B8C0;border:1px solid #3d5466;border-radius:14px;padding:3px 10px;background:#1b2a33;cursor:pointer}.glsw i{width:26px;height:15px;border-radius:9px;background:#3d5466;position:relative;transition:background .2s}.glsw i:after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:right .2s}
+.glsw.on{color:#FFE28A;border-color:#6A5626}.glsw.on i{background:#C9A24A}.glsw.on i:after{right:13px}
+.glwg .gln{display:none}.glwg>.glc{padding:0!important}.glwm.nm .gln{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:8px;font-weight:600;line-height:1.2;letter-spacing:-.2px;color:#71818a;overflow:hidden;text-align:center;padding:0 1px;width:100%;white-space:nowrap;box-sizing:border-box}.glwm.nm .gln>*{max-width:100%;overflow:hidden}.glwm.nm .gln.sm{font-size:6.8px}.glwm.nm .gln small{font-size:6.5px;font-weight:500;opacity:.85}
+.glwm.nm .glc.l1 .gln{color:#FBEBC0}.glwm.nm .glc.l2 .gln,.glwm.nm .glc.l3 .gln{color:#3a2a05}
+.gltl{margin:12px 0 0;background:#132430;border:1px solid #24394a;border-radius:18px;padding:10px 12px;text-align:start}.gltl h4{display:flex;justify-content:space-between;align-items:baseline;font-size:.95em;color:#FFE28A;margin:0 0 4px}.gltl h4 small{font-size:.72em;color:#A9B8C0;font-weight:400}
+.gltr{display:flex;width:100%;align-items:center;gap:8px;padding:8px 2px;border:0;border-top:1px solid #1f3342;background:none;color:#fff;font:inherit;font-size:.88em;text-align:start;cursor:pointer}.gltl h4+.gltr{border-top:0}.gltr b{flex:1;font-weight:600}.gltr b small{display:block;font-size:.8em;color:#C9A24A;font-weight:400}.gltr em{font-style:normal;color:#E5D7A8;font-size:.9em;white-space:nowrap}.gltr span{color:#5b6b75}
+.gltd{width:10px;height:10px;border-radius:3px;flex:none}.gltd.l1{background:#6A5626}.gltd.l2{background:#C9A24A}.gltd.l3{background:#FFE28A;box-shadow:0 0 6px #FFE28A}
+.gltm{display:block;margin:6px auto 0;border:0;background:none;color:#C9A24A;font:inherit;font-size:.82em;cursor:pointer}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -2817,7 +2826,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-31a";
+const BUILD = "2026-12-31b";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3705,15 +3714,18 @@ const dN = n => n <= 10 ? ar(n) + " أيام" : ar(n) + " يومًا";
 let GLM = [];
 V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.length; C = Math.max(...L.map(r => r.length)); } else { R = +s.gridRows || 0; C = +s.gridCols || 0; }
   const by = {}; DB.list.forEach(d => { const p = gridPos(d); if (p) by[p.row + ":" + p.col] = d; }); GLM = [];
+  const w1 = x => String(x || "").trim().split(/\s+/)[0] || "", c1 = {}, c2 = {}; Object.values(by).forEach(d => { const a = w1(d.name), b = a + "|" + w1(d.father); c1[a] = (c1[a] || 0) + 1; c2[b] = (c2[b] || 0) + 1; });
+  const glLab = d => { const a = w1(d.name), f = w1(d.father); let sub = ""; if (c1[a] > 1) { sub = f; if (c2[a + "|" + f] > 1 && d.grave && !graveOld(d.grave)) sub += (sub ? " · " : "") + ar(d.grave); } return `<span class="gln${a.length > 4 || sub.length > 6 ? " sm" : ""}">${e(a)}${sub ? `<small>${e(sub)}</small>` : ""}</span>`; };
   let cells = ""; for (let vr = 0; vr < R; vr++) { const r = L && s.gridFlip ? R - 1 - vr : vr; for (let c = 0; c < C; c++) { const d = by[vr + ":" + c], t = L ? (L[r] || [])[c] : 1;
     GLM.push({ vr, c, id: d ? d.id : null, gap: !d && (t === "" || t == null) });
-    cells += d ? `<button class="glc" data-glw="${e(d.id)}" aria-label="${e(dispName(d))}"></button>` : (t === "" || t == null) ? `<i class="glg"></i>` : `<i class="glo"></i>`; } }
+    cells += d ? `<button class="glc" data-glw="${e(d.id)}" aria-label="${e(dispName(d))}">${glLab(d)}</button>` : (t === "" || t == null) ? `<i class="glg"></i>` : `<i class="glo"></i>`; } }
   const dow = rNow().getUTCDay(), hr = rNow().getUTCHours(), thu = (dow === 4 && hr >= 16) || (dow === 5 && hr < 4), g = gnInfo();
   return ["المقبرة المضيئة", `<div class="glw"><div class="glwh"><small>${thu ? "ليلة الجمعة" : DAYN[dow]} · ${e(hij(Date.now()))}</small><h3>&#10024; المقبرة المضيئة</h3><p>كل نور فاتحة انقرت اليوم لمن رحلوا</p>
    <div class="glwc"><span><b id="glf">…</b> فاتحة اليوم</span><span><b id="gln">…</b> قبر منوّر</span><span id="glon" hidden><i class="gldot"></i><b id="glonn"></b></span></div></div>
    ${g ? `<div class="gnc${g.live ? " on" : ""}"><small>${g.live ? "الحين" : "موعدنا"}</small><h4>&#10024; ليلة النور الجماعية</h4><p>${e(g.t || (g.live ? "اقرأ الفاتحة الحين وشوف المقبرة تضوي معنا 🤍" : "كلنا نقرأ الفاتحة في نفس الوقت ونشوف المقبرة تضوي"))}</p>${g.live ? "" : `<b class="gnw">${e(gnWhen(g.at))}</b><div class="gncd" id="gncd"></div>`}<button class="btn gnb" id="${g.live ? "gnd" : "gnj"}">${g.live ? "&#128367;&#65039; أنِر قبرًا مظلمًا" : "&#129293; ذكّرني وأنا معكم"}</button><p class="gnn" id="gnn"></p></div>` : ""}
-   ${R && C ? `<div class="glwm"><div class="glwg" style="grid-template-columns:repeat(${C},minmax(${C > 14 ? 16 : 0}px,1fr))">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
+   ${R && C ? `<div class="glnt"><small>اضغط على أي قبر</small><button type="button" class="glsw${P.glNm ? " on" : ""}" id="glsw" aria-pressed="${P.glNm ? "true" : "false"}"><i></i>إظهار الأسماء</button></div><div class="glwm${P.glNm ? " nm" : ""}" id="glwm"><div class="glwg" style="grid-template-columns:repeat(${C},minmax(${C > 14 ? 16 : 0}px,1fr))">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
    <div class="glwl"><span style="--c:#6A5626">قليل</span><span style="--c:#C9A24A">متوسط</span><span style="--c:#FFE28A">كثير</span><span class="glfl" id="glfl" hidden>منسي</span></div>
+   <div class="gltl" id="gltl" hidden></div>
    <div class="gltt" id="gltt" hidden>&#10024; أحد أنار قبرًا الحين</div>
    ${R && C ? `<div class="glgo"><div class="glgh"><span>&#127919; هدفنا اليوم</span><b id="glgn">…</b></div><div class="glgb"><i id="glgi"></i></div><small id="glgs"></small></div>
    <button class="btn glbig" id="gld">&#128367;&#65039; أنِر قبرًا مظلمًا</button><p class="glme" id="glme" hidden></p>
@@ -3737,7 +3749,11 @@ V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.len
       const fg = $("glfg"); if (fg) { fg.hidden = !F.size; $("glfl").hidden = !F.size; if (F.size) $("glfgt").innerHTML = `&#129293; <b>${F.size === 1 ? "قبر واحد" : F.size === 2 ? "قبرين" : ar(F.size) + (F.size <= 10 ? " قبور" : " قبرًا")}</b> ما ${F.size === 1 ? "وصله" : "وصلهم"} نور من ${st.days >= 30 ? "أكثر من شهر" : dN(st.days)}<br>يمكن ما بقى أحد يذكرهم… كن أنت`; }
       const fd = $("glfd"); if (fd) { const gs = []; st.feed.filter(x => btn[x.id]).forEach(x => { const a = ago(x.at), g = gs[gs.length - 1]; if (g && Math.abs(Date.parse(g.t) - Date.parse(x.at)) <= 9e4) { g.t = x.at; g.ids.add(x.id); if (rowOf(x.id)) g.rows.add(rowOf(x.id).replace("الصف ", "")); } else gs.push({ a, t: x.at, ids: new Set([x.id]), rows: new Set(rowOf(x.id) ? [rowOf(x.id).replace("الصف ", "")] : []) }); });
         const L2 = gs.slice(0, 4); fd.hidden = !L2.length; $("glfdl").innerHTML = L2.map(g => { const OR = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"], n = g.ids.size, R = [...g.rows].sort((p, q) => OR.indexOf(p) - OR.indexOf(q)), rt = R.length ? (R.length === 1 ? "الصف " + R[0] : "الصف " + R.slice(0, -1).join("، ") + " و" + R[R.length - 1]) : "";
-          return `<p>&#10024; ${e(g.a)} · ${n === 1 ? "" : (n === 2 ? "قبرين" : ar(n) + (n <= 10 ? " قبور" : " قبرًا")) + (rt ? " في " : "")}${e(rt)}</p>`; }).join(""); } };
+          return `<p>&#10024; ${e(g.a)} · ${n === 1 ? "" : (n === 2 ? "قبرين" : ar(n) + (n <= 10 ? " قبور" : " قبرًا")) + (rt ? " في " : "")}${e(rt)}</p>`; }).join(""); }
+      const tl = $("gltl"); if (tl) { const D = ids.filter(id => nOf(id)).map(id => ({ d: DB.list.find(x => x.id === id), n: nOf(id) })).filter(x => x.d).sort((a, b) => b.n - a.n);
+        tl.hidden = !D.length; if (D.length) { const fc = {}; D.forEach(x => { const k = dispName(x.d); fc[k] = (fc[k] || 0) + 1; }); const sh = st.all ? D : D.slice(0, 7);
+          tl.innerHTML = `<h4>&#129293; نوّروا اليوم<small>الأكثر فاتحة أول</small></h4>${sh.map(x => `<button type="button" class="gltr" data-go="d-${e(x.d.id)}"><i class="gltd ${x.n >= 5 ? "l3" : x.n >= 2 ? "l2" : "l1"}"></i><b>${e(dispName(x.d))}${fc[dispName(x.d)] > 1 ? `<small>${e([x.d.grave ? graveLbl(x.d) : "", x.d.zone ? zoneName(x.d.zone) : ""].filter(Boolean).join(" · ") || "اضغط للتفاصيل")}</small>` : ""}</b><em>${x.n === 1 ? "فاتحة" : x.n === 2 ? "فاتحتين" : ar(x.n) + (x.n <= 10 ? " فواتح" : " فاتحة")}</em><span aria-hidden="true">‹</span></button>`).join("")}${D.length > 7 ? `<button type="button" class="gltm" id="gltm">${st.all ? "عرض أقل" : `عرض الكل (${ar(D.length)}) ›`}</button>` : ""}`;
+          const m = $("gltm"); if (m) m.onclick = () => { st.all = !st.all; apply(); }; } } };
     const load = async full => { try { if (!sb || !ids.length) return; const q = [sb.rpc("fatiha_today_many", { ids })]; if (full) q.push(sb.rpc("glow_info", { ids, days: 30 }));
         const [a, b] = await Promise.all(q); st.m = (a && a.data) || {}; if (b && b.data) { const I = b.data; st.rec = new Set(I.recent || []); st.feed = I.feed || []; st.days = I.start ? Math.min(30, Math.round((Date.parse(T0) - Date.parse(I.start)) / 864e5)) : 0; } } catch (x) {} apply(); };
     load(true); let k = 0; clearInterval(glwT); glwT = setInterval(() => { if (route()[0] !== "glow") return glowLeave(); load(++k % 5 === 0); }, 60000);
@@ -3745,6 +3761,7 @@ V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.len
       sheet(`${hdr ? `<p class="glhd">${hdr}</p>` : ""}<div class="glwp"><img src="${e(avatar(d))}" alt=""><b>${e(dispName(d))}</b><small>${n ? `قرأ ${f ? "لها" : "له"} اليوم ${plP(n)}` : `ما انقرت ${f ? "لها" : "له"} فاتحة اليوم بعد`}</small></div>
         <div class="hrvbt">${me ? `<button class="btn" disabled>&#10003; قرأتها اليوم</button>` : `<button class="btn p" data-go="f-${e(d.id)}">&#128214; اقرأ وأنِر قبر${f ? "ها" : "ه"}</button>`}<button class="btn" data-go="d-${e(d.id)}">${f ? "صفحتها" : "صفحته"}</button></div>${again ? `<button class="btn w glag" id="glag">&#8635; اختر قبر ثاني</button>` : ""}`, (w, close) => { w.querySelectorAll("[data-go]").forEach(z => z.addEventListener("click", close)); const ag = w.querySelector("#glag"); if (ag) ag.onclick = () => { close(); again(); }; }); };
     Object.values(btn).forEach(b => b.onclick = () => { const d = DB.list.find(x => x.id === b.dataset.glw); if (d) gSheet(d); });
+    const sw = $("glsw"); if (sw) sw.onclick = () => { P.glNm = P.glNm ? 0 : 1; savePrefs(); sw.classList.toggle("on", !!P.glNm); sw.setAttribute("aria-pressed", P.glNm ? "true" : "false"); $("glwm").classList.toggle("nm", !!P.glNm); };
     const pick = (pool, hdr, empty) => { const P0 = pool(); if (!P0.length) return toast(empty); const cur = ids.find(id => btn[id].dataset.pk), L2 = P0.length > 1 ? P0.filter(x => x !== cur) : P0, id = L2[Math.floor(Math.random() * L2.length)];
       ids.forEach(x => delete btn[x].dataset.pk); btn[id].dataset.pk = 1; apply(); try { btn[id].scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) {}
       const d = DB.list.find(x => x.id === id); if (d) setTimeout(() => gSheet(d, hdr(d), () => pick(pool, hdr, empty)), 380); };
