@@ -1259,6 +1259,12 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 .glwm.wf.st-n .glc:not(.l1):not(.l2):not(.l3) .gst{border-color:rgba(246,207,122,.3)}
 .glwm.wf.st-r .glc:not(.l1):not(.l2):not(.l3):before{background:linear-gradient(#fbecc0,#d9b35e);box-shadow:0 0 5px 1px rgba(255,205,100,.45)}
 .glwm.wf.st-s .glc:not(.l1):not(.l2):not(.l3) .gst{background:#FFE9B0;box-shadow:0 0 6px 2px rgba(255,230,160,.6)}
+.fnp{background:#FFF7E6;border:1.5px dashed #D9B864;border-radius:18px;padding:12px 14px;margin:12px 0;text-align:center;color:#6b5418}.fnp b{display:block;color:#8a6a14;font-size:1.02em}.fnp span{font-size:.86em;line-height:1.7}.fnp .btn{margin-top:8px}
+html[data-th=n] .fnp{background:#2a2414;border-color:#6a5626;color:#e6d6a8}html[data-th=n] .fnp b{color:#FFE28A}
+.fnad{border:1px solid #cfe0d6;border-radius:16px;padding:8px 10px;margin:10px 0}.fnad small{display:inline-block;font-size:.72em;background:#E8F1EC;color:#1B6B4A;border-radius:10px;padding:1px 8px}.fnad div{display:flex;gap:8px;margin-top:6px}.fnad .btn{flex:1;margin:0}
+.fech{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.fech button{font:inherit;font-size:.8em;border:1px solid #d8c9a3;border-radius:14px;padding:4px 10px;background:none;color:#6b5418}
+.fepv{margin-top:8px;font-size:.88em;line-height:1.6;background:#F4F4F4}.fewn{margin:10px 0 0;background:#FFF1EE;border:1px solid #f2c2b8;color:#9a3b25;border-radius:14px;padding:10px;font-size:.85em;line-height:1.6}
+.fndf{text-align:center;margin:0 0 6px;font-size:.92em}.fndf s{color:#a33;opacity:.8}.fndf b{color:#1B6B4A}
 .glwm .gln small{display:block;font-size:.88em;font-weight:400;opacity:.85}.glwm .gln small.glx{font-size:.8em;opacity:.7}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -1548,7 +1554,33 @@ const funList = () => { const now = Date.now(); return DB.list.filter(d => d.fun
 function funCard(d) { const t = Date.parse(d.funeralAt), f = d.gender === "f", dd = Math.round((Date.parse(new Intl.DateTimeFormat("en-CA", TZ).format(t)) - Date.parse(todayStr())) / 864e5);
   return `<div class="fnc" data-fat="${t}"><small>&#128330;&#65039; التشييع ${dd > 0 ? "غدًا" : "اليوم"} · ${fT(t)}</small><b class="fitn">${e(dispName(d))}</b>${d.funeral ? `<span class="fbs">${e(d.funeral)}</span>` : ""}
   <div class="fcd"></div><div class="fnt"><button class="btn" data-att="${e(d.id)}" aria-pressed="false">&#129309; سأحضر</button>${route()[0] === "d" ? (d.azaaUrl ? `<a class="btn g" href="${e(d.azaaUrl)}" target="_blank" rel="noopener">&#128205; العزاء</a>` : "") : `<button class="btn g" data-go="d-${e(d.id)}">${f ? "صفحتها" : "صفحته"}</button>`}</div><p class="fat" data-atn="${e(d.id)}"></p></div>`; }
-const funBanner = () => funList().map(funCard).join("");
+const funBanner = () => funList().map(funCard).join("") + funPend().map(d => funPendCard(d)).join("");
+const funPend = () => DB.list.filter(d => { const n = daysAgo(d); return n != null && n >= 0 && n <= 1 && !d.hidden && !d.funeralAt && !d.funeral; });
+function funPendCard(d, pg) { return `<div class="fnp"><b>&#9203; موعد التشييع يُعلن لاحقًا</b><span>${pg ? "" : e(dispName(d)) + "<br>"}${pushOn() ? "بنبلغك أول ما يتحدد &#128276;" : "فعّل الإشعارات عشان يوصلك الموعد &#128276;"}</span>${pg ? "" : `<button class="btn g" data-go="d-${e(d.id)}">${d.gender === "f" ? "صفحتها" : "صفحته"}</button>`}</div>`; }
+function funWhen(t) { const dd = Math.round((Date.parse(new Intl.DateTimeFormat("en-CA", TZ).format(t)) - Date.parse(todayStr())) / 864e5); return (dd === 0 ? "اليوم" : dd === 1 ? "غدًا" : DAYN[new Date(t + 3 * 36e5).getUTCDay()]) + " " + fT(t); }
+function funEdit(id) { const d = DB.list.find(x => x.id === id) || allRows().find(x => x.id === id); if (!d || !admin) return; const had = !!d.funeralAt, t0 = had ? Date.parse(d.funeralAt) : 0, loc = t0 ? new Date(t0 + 3 * 36e5).toISOString().slice(0, 16) : "", last = (P.funPush || {})[d.id] || 0;
+  sheet(`<p style="font-size:1.1em;font-weight:700;margin:0 0 2px;text-align:center">&#9201;&#65039; ${had ? "تعديل موعد التشييع" : "موعد التشييع"}</p><p class="note" style="text-align:center;margin:0 0 8px">${e(dispName(d))}</p>${had ? `<p class="fndf" id="fe_df"></p>` : ""}
+  <div style="text-align:start"><label class="l" for="fe_t">اليوم والوقت</label><input class="inp" id="fe_t" type="datetime-local" value="${loc}">
+  <div class="fech">${["بعد صلاة الظهر", "بعد صلاة العصر", "بعد صلاة المغرب"].map(x => `<button type="button" data-fch="${x}">${x}</button>`).join("")}</div>
+  <label class="l" for="fe_p">التشييع (المكان أو التفاصيل)</label><input class="inp" id="fe_p" maxlength="140" value="${e(d.funeral || "")}" placeholder="مثال: بعد صلاة العصر من مغتسل عنك">
+  <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700"><input type="checkbox" id="fe_s" checked style="width:20px;height:20px"> ${had ? "أرسل إشعار بالتغيير" : "أرسل إشعار للمشتركين"}</label>
+  <div class="card fepv" id="fe_pv"></div>${last && Date.now() - last < 36e5 ? `<p class="fewn">&#9200; أرسلت إشعار تشييع لنفس المتوفى قبل ${ar(Math.max(1, Math.round((Date.now() - last) / 6e4)))} دقيقة.<br>إذا الموعد للحين ممكن يتغير، الأفضل تحفظ بدون إشعار وترسل لما يتأكد.</p>` : ""}</div>
+  <button class="btn p w" id="fe_ok" style="margin-top:10px">حفظ وإرسال</button><button class="btn w" id="fe_ns" style="margin-top:8px">حفظ بدون إشعار</button>${had ? `<button class="btn w" id="fe_cl" style="margin-top:8px;color:#a33">مسح الموعد (يُعلن لاحقًا)</button>` : ""}<p class="note" id="fe_er" style="color:#a33;text-align:center"></p>`, (w, close) => {
+    const $w = q => w.querySelector(q), T = () => { const v = $w("#fe_t").value; return v ? Date.parse(v + ":00+03:00") : 0; };
+    const txt = () => { const t = T(), p = $w("#fe_p").value.trim(); if (!t && !p) return null; const wh = (t ? funWhen(t) : "") + (p ? (t ? " · " : "") + p : ""); return { h: had ? "⚠️ تغيّر موعد التشييع" : "🕊️ تحدّد موعد التشييع", b: "تشييع " + dispName(d) + "\n" + (had ? "صار: " : "") + wh }; };
+    const upd = () => { const x = txt(), s2 = $w("#fe_s").checked; $w("#fe_pv").hidden = !x || !s2; if (x) $w("#fe_pv").innerHTML = `<b>${e(x.h)}</b><br><span style="white-space:pre-line">${e(x.b)}</span>`; $w("#fe_ok").textContent = s2 ? "حفظ وإرسال" : "حفظ"; $w("#fe_ns").hidden = !s2;
+      const df = $w("#fe_df"); if (df) { const t = T(); df.innerHTML = t && t !== t0 ? `<s>${e(funWhen(t0))}</s> &#8592; <b>${e(funWhen(t))}</b>` : `الموعد الحالي: <b>${e(funWhen(t0))}</b>`; } };
+    w.querySelectorAll("[data-fch]").forEach(b => b.onclick = () => { const p = $w("#fe_p"), v = p.value.replace(/^بعد صلاة (الظهر|العصر|المغرب)\s*/, ""); p.value = b.dataset.fch + (v ? " " + v : ""); upd(); });
+    ["#fe_t", "#fe_p"].forEach(q => $w(q).addEventListener("input", upd)); $w("#fe_s").onchange = upd; upd();
+    const save = async (send, clear) => { const t = clear ? 0 : T(), p = clear ? "" : $w("#fe_p").value.trim(); if (!clear && !t) { $w("#fe_er").textContent = "حدّد اليوم والوقت"; return; } const x = txt();
+      w.querySelectorAll("button").forEach(b => b.disabled = true);
+      try { const { data, error } = await sb.from("deceased").update({ funeral: p || null, funeral_at: t ? new Date(t).toISOString() : null }).eq("id", d.id).select().single(); if (error) throw error; putRow(fromRow(data), d.id);
+        if (send && x) { try { await notifyFn({ action: "send", heading: x.h, body: x.b, url: `https://mathwanak.com/#d-${d.id}` }); P.funPush = Object.assign({}, P.funPush || {}, { [d.id]: Date.now() }); savePrefs(); toast("تم الحفظ وإرسال الإشعار 🤍"); } catch (z) { toast("انحفظ، بس تعذّر الإرسال: " + z.message); } }
+        else toast("تم الحفظ ✓"); close(); render(); }
+      catch (z) { w.querySelectorAll("button").forEach(b => b.disabled = false); $w("#fe_er").textContent = "تعذّر الحفظ. تأكد من الإنترنت وحاول مرة ثانية."; } };
+    $w("#fe_ok").onclick = () => save($w("#fe_s").checked); $w("#fe_ns").onclick = () => save(false); const c = $w("#fe_cl"); if (c) c.onclick = () => save(false, true); }); }
+document.addEventListener("click", ev => { const b = ev.target && ev.target.closest && ev.target.closest("[data-fned],[data-aedit]"); if (!b || !admin) return; ev.preventDefault(); if (b.dataset.fned) funEdit(b.dataset.fned); else { try { edit(b.dataset.aedit); } catch (x) { go("admin"); } } });
+
 function funTick() { document.querySelectorAll(".fnc[data-fat]").forEach(w => { const ms = +w.dataset.fat - Date.now(), c = w.querySelector(".fcd"); if (!c) return;
   if (ms <= 0) { c.innerHTML = `<p>${ms > -90 * 6e4 ? "التشييع الآن · رحم الله من قرأ الفاتحة" : "انتهى التشييع"}</p>`; return; }
   const m = Math.ceil(ms / 6e4), h = Math.floor(m / 60); c.innerHTML = (h ? `<div><b>${ar(h)}</b><span>${h === 1 ? "ساعة" : h === 2 ? "ساعتين" : "ساعات"}</span></div>` : "") + `<div><b>${ar(m % 60)}</b><span>دقيقة</span></div>`; }); }
@@ -1726,7 +1758,7 @@ V.d = id => { const d = DB.list.find(x => x.id === id); if (!d) return ["غير 
   ${!bo && d.desc && d.desc.trim() !== zoneName(d.zone) ? `<p style="margin:10px 0 0;text-align:start">${e(d.desc)}</p>` : ""}<div class="spkp" id="spkp" hidden aria-live="polite"><div class="spkw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b>يقرأ الحين…</b><p id="spkt"></p><button type="button" class="btn" id="spks" style="min-height:36px">&#9208; إيقاف</button></div></div>${bo ? "" : glCard(d)}
   ${canPh(d) ? ((P.phs || {})[d.id] ? `<p class="phsent">&#128247; وصلتنا صورتك ${d.title === "الطفل" ? "له" : "له"} · بتطلع بعد المراجعة &#129293;</p>` : `<div class="phask"><b>ما عندنا صورة ${lh} &#129293;</b><span>إذا عندك صورة ${lh}، أرسلها · وبعد المراجعة تطلع في صفحته</span><button class="btn p w" data-pha="${e(d.id)}">&#128247; أرسل صورته</button></div>`) : ""}
   ${n0 != null && n0 >= 0 && n0 <= 40 ? `<button class="btn w nshr" id="nshr">&#128228; مشاركة النعي</button><button class="btn w thxb" data-thx="${e(d.id)}">&#129293; بطاقة شكر وعرفان</button>` : ""}
-  ${funList().includes(d) ? funCard(d) : ""}${annBan(d)}
+  ${funList().includes(d) ? funCard(d) : funPend().includes(d) ? funPendCard(d, 1) : ""}${admin && (d.funeralAt || (daysAgo(d) != null && daysAgo(d) >= 0 && daysAgo(d) <= 7)) ? `<div class="fnad"><small>يظهر لك كمسؤول بس</small><div><button class="btn p" data-fned="${e(d.id)}">&#9201;&#65039; تعديل التشييع</button><button class="btn w" data-aedit="${e(d.id)}">&#9999;&#65039; كل البيانات</button></div></div>` : ""}${annBan(d)}
   <div class="fbx"><b>${occ ? `&#129293; ${occ} ${f ? "لرحيلها" : "لرحيله"}` : `أهدِ ${lh} الفاتحة`}</b><small id="ftd">${occ && d.occNote ? "&#128205; " + e(d.occNote) : "&nbsp;"}</small><p class="rdn" id="rdn" hidden aria-live="polite"></p><a class="btn au" href="#f-${e(d.id)}">&#128214; اقرأ ${lh} الفاتحة</a>${occ && d.occUrl ? `<a class="btn w" style="margin-top:8px" href="${e(d.occUrl)}" target="_blank" rel="noopener">&#128205; موقع المناسبة</a>` : ""}</div>${deathG(d) ? `<button class="btn w calb" data-cal="${e(d.id)}">&#128197; أضف السنوية لتقويمي</button>` : ""}
   <div class="card ahd"><div class="ahh"><b>أهدِ ${lh}</b><span>اضغط على العمل</span></div>
   <div class="ahg"><a class="aht" href="#f-${e(d.id)}"><i>&#128214;</i><span>الفاتحة</span><b id="fc">…</b></a>
@@ -2939,7 +2971,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-31i";
+const BUILD = "2026-12-31j";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
