@@ -964,8 +964,8 @@ html[data-th=n] .bntx.k-c,html[data-th=h] .bntx.k-c{background:#1E2A25;color:#ED
 .glwh{text-align:center;position:relative}.glwh small{color:#E6C46B;font-size:.82em}.glwh h3{font-size:1.4em;margin:2px 0 0;color:#fff}.glwh p{font-size:.84em;color:#B9C6CC;margin:2px 0 0}
 .glwc{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}.glwc span{background:rgba(255,255,255,.08);border:1px solid rgba(230,196,107,.3);border-radius:14px;padding:5px 12px;font-size:.8em;color:#F3E2B0}.glwc b{color:#FFE28A;font-size:1.15em}
 .glwm{margin:16px 0 0;padding:14px 10px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);overflow-x:auto}
-.glwg{display:grid;gap:8px 5px}
-.glwg>*{display:block;aspect-ratio:.82;border-radius:7px 7px 2px 2px;padding:0;border:1px solid transparent}
+.glwg{display:flex;flex-direction:column;gap:8px 5px}.glwg .glrw{display:grid;column-gap:inherit;position:relative}
+.glwg .glrw>*{display:block;aspect-ratio:.82;border-radius:7px 7px 2px 2px;padding:0;border:1px solid transparent}
 .glg{background:none}.glo{background:#141E24;border-color:#1E2A31}
 .glc{background:#1E2C34;border-color:#2B3E48;cursor:pointer;transition:background .6s,box-shadow .6s}
 .glc.l1{background:#6A5626;border-color:#8A7230;box-shadow:0 0 7px 2px rgba(255,210,110,.35)}
@@ -1154,7 +1154,7 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 .glnt{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 6px}.glnt small{font-size:.75em;color:#A9B8C0}
 .glsw{font:inherit;display:flex;align-items:center;gap:6px;font-size:.8em;color:#A9B8C0;border:1px solid #3d5466;border-radius:14px;padding:3px 10px;background:#1b2a33;cursor:pointer}.glsw i{width:26px;height:15px;border-radius:9px;background:#3d5466;position:relative;transition:background .2s}.glsw i:after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:right .2s}
 .glsw.on{color:#FFE28A;border-color:#6A5626}.glsw.on i{background:#C9A24A}.glsw.on i:after{right:13px}
-.glwg .gln{display:none}.glwg>.glc{padding:0!important}.glwm.nm .gln{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:8px;font-weight:600;line-height:1.2;letter-spacing:-.2px;color:#71818a;overflow:hidden;text-align:center;padding:0 1px;width:100%;white-space:nowrap;box-sizing:border-box}.glwm.nm .gln>*{max-width:100%;overflow:hidden}.glwm.nm .gln.sm{font-size:6.8px}.glwm.nm .gln small{font-size:6.5px;font-weight:500;opacity:.85}
+.glwg .gln{display:none}.glwg .glrw>.glc{padding:0!important}.glwm.nm .gln{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:8px;font-weight:600;line-height:1.2;letter-spacing:-.2px;color:#71818a;overflow:hidden;text-align:center;padding:0 1px;width:100%;white-space:nowrap;box-sizing:border-box}.glwm.nm .gln>*{max-width:100%;overflow:hidden}.glwm.nm .gln.sm{font-size:6.8px}.glwm.nm .gln small{font-size:6.5px;font-weight:500;opacity:.85}
 .glwm.nm .glc.l1 .gln{color:#FBEBC0}.glwm.nm .glc.l2 .gln,.glwm.nm .glc.l3 .gln{color:#3a2a05}
 .gltl{margin:12px 0 0;background:#132430;border:1px solid #24394a;border-radius:18px;padding:10px 12px;text-align:start}.gltl h4{display:flex;justify-content:space-between;align-items:baseline;font-size:.95em;color:#FFE28A;margin:0 0 4px}.gltl h4 small{font-size:.72em;color:#A9B8C0;font-weight:400}
 .gltr{display:flex;width:100%;align-items:center;gap:8px;padding:8px 2px;border:0;border-top:1px solid #1f3342;background:none;color:#fff;font:inherit;font-size:.88em;text-align:start;cursor:pointer}.gltl h4+.gltr{border-top:0}.gltr b{flex:1;font-weight:600}.gltr b small{display:block;font-size:.8em;color:#C9A24A;font-weight:400}.gltr em{font-style:normal;color:#E5D7A8;font-size:.9em;white-space:nowrap}.gltr span{color:#5b6b75}
@@ -1169,13 +1169,13 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 
 /* glow styles: map + night */
 .glst{display:flex;background:#14222b;border:1px solid #2b3e48;border-radius:14px;padding:2px}.glst button{font:inherit;font-size:.76em;color:#A9B8C0;background:none;border:0;border-radius:11px;padding:3px 10px;cursor:pointer}.glst button.on{background:#2a3a33;color:#FFE28A}
-.glwm .glwg>.glc,.glwm .glwg>.glo,.glwm .glwg>.glg{margin:0!important;text-align:center;box-shadow:none;outline-offset:2px}
-.glwm .glc .gst{display:none}
+.glwm .glwg .glrw>.glc,.glwm .glwg .glrw>.glo,.glwm .glwg .glrw>.glg{margin:0!important;text-align:center;box-shadow:none;outline-offset:2px}
+.glwm .glc .gst{display:none;padding:0!important;box-sizing:border-box}
 .glwm.st-r{background:radial-gradient(100% 80% at 50% 20%,#18332a,#0e1f19);border-color:#234536;box-shadow:inset 0 0 40px #0008}
 .glwm.st-r .glwg{gap:14px 4px;padding-top:6px}
-.glwm.st-r .glwg>*{aspect-ratio:.66;border:0!important;background:none!important;border-radius:0!important}
-.glwm.st-r .glwg>.glo:after{content:"";display:block;margin:20% auto 0;width:84%;height:78%;border-radius:50% 50% 46% 46%/40% 40% 60% 60%;border:1px dashed rgba(120,170,140,.12)}
-.glwm.st-r .glwg>.glc{position:relative;display:flex!important;align-items:flex-end;justify-content:center;overflow:visible;outline:0;box-shadow:none!important}
+.glwm.st-r .glwg .glrw>*{aspect-ratio:.66;border:0!important;background:none!important;border-radius:0!important}
+.glwm.st-r .glwg .glrw>.glo:after{content:"";display:block;margin:20% auto 0;width:84%;height:78%;border-radius:50% 50% 46% 46%/40% 40% 60% 60%;border:1px dashed rgba(120,170,140,.12)}
+.glwm.st-r .glwg .glrw>.glc{position:relative;display:flex!important;align-items:flex-end;justify-content:center;overflow:visible;outline:0;box-shadow:none!important}
 .glwm.st-r .glc .gst{display:block;width:86%;height:80%;border-radius:50% 50% 46% 46%/40% 40% 60% 60%;background:radial-gradient(70% 60% at 45% 35%,#7d6a50,#4f402e 70%,#3b3022);box-shadow:0 3px 6px #0009,inset 0 -4px 6px #0006;transition:box-shadow .6s}
 .glwm.st-r .glc:before{content:"";position:absolute;top:12%;left:50%;transform:translateX(-50%);width:36%;height:17%;border-radius:40% 40% 10% 10%/60% 60% 10% 10%;background:linear-gradient(#d9d1c0,#a99f8b);box-shadow:0 2px 3px #0008;z-index:1;transition:background .6s,box-shadow .6s}
 .glwm.st-r .glc.l1:before{background:linear-gradient(#fff3c8,#e8b850);box-shadow:0 0 6px 2px rgba(255,205,100,.7)}
@@ -1191,9 +1191,9 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 .glwm.st-r .glc.gfl{animation:none}.glwm.st-r .glc.gfl:before{animation:glfr 2.4s ease-out}@keyframes glfr{0%{box-shadow:0 0 30px 14px rgba(255,220,130,.95)}}
 .glwm.st-s{background:radial-gradient(120% 80% at 50% 0%,#1b2a55,#0a0f24 75%);border-color:#24305a}
 .glwm.st-s .glwg{gap:6px 2px}
-.glwm.st-s .glwg>*{aspect-ratio:.7;border:0!important;background:none!important;border-radius:0!important}
-.glwm.st-s .glwg>.glo:after{content:"";display:block;margin:38% auto 0;width:3px;height:3px;border-radius:50%;background:#2a3360}
-.glwm.st-s .glwg>.glc{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;overflow:visible;outline:0;box-shadow:none!important}
+.glwm.st-s .glwg .glrw>*{aspect-ratio:.7;border:0!important;background:none!important;border-radius:0!important}
+.glwm.st-s .glwg .glrw>.glo:after{content:"";display:block;margin:38% auto 0;width:3px;height:3px;border-radius:50%;background:#2a3360}
+.glwm.st-s .glwg .glrw>.glc{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;overflow:visible;outline:0;box-shadow:none!important}
 .glwm.st-s .glc .gst{display:block;width:6px;height:6px;margin-top:34%;border-radius:50%;background:#4a5585;flex:none;transition:all .6s}
 .glwm.st-s .glc.l1 .gst,.glwm.st-s .glc.l2 .gst,.glwm.st-s .glc.l3 .gst{border-radius:0;background:#FFF1C4;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 4px rgba(255,230,160,.95))}
 .glwm.st-s .glc.l1 .gst{width:46%;aspect-ratio:1;height:auto;margin-top:18%}
@@ -1208,10 +1208,10 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 .glwm.st-s .glc.gfl{animation:none}.glwm.st-s .glc.gfl .gst{animation:glfs 2.4s ease-out}@keyframes glfs{0%{transform:scale(1.8) rotate(45deg)}}
 .glwm.st-n{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.06)}
 .glwm.st-n .glwg{gap:10px 4px}
-.glwm.st-n .glwg>*{aspect-ratio:.66;border:0!important;background:none!important;border-radius:0!important}
-.glwm.st-n .glwg>.glo{background:none!important}
-.glwm.st-n .glwg>.glo:after{content:"";display:block;margin:38% auto 0;width:60%;height:62%;border-radius:999px 999px 3px 3px;background:rgba(255,255,255,.035)}
-.glwm.st-n .glwg>.glc{position:relative;display:flex!important;align-items:flex-end;justify-content:center;overflow:visible;box-shadow:none!important;outline:0}
+.glwm.st-n .glwg .glrw>*{aspect-ratio:.66;border:0!important;background:none!important;border-radius:0!important}
+.glwm.st-n .glwg .glrw>.glo{background:none!important}
+.glwm.st-n .glwg .glrw>.glo:after{content:"";display:block;margin:38% auto 0;width:60%;height:62%;border-radius:999px 999px 3px 3px;background:rgba(255,255,255,.035)}
+.glwm.st-n .glwg .glrw>.glc{position:relative;display:flex!important;align-items:flex-end;justify-content:center;overflow:visible;box-shadow:none!important;outline:0}
 .glwm.st-n .glc .gst{display:block;width:78%;height:62%;border-radius:999px 999px 3px 3px;background:linear-gradient(#24323d,#18232b);border:1px solid rgba(255,255,255,.08);transition:border-color .6s,background .6s}
 .glwm.st-n .glc:before{content:"";position:absolute;left:50%;top:22%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#FFF4CF 0%,#F6CF7A 35%,rgba(246,180,80,0) 70%);transition:width .6s,height .6s,opacity .6s;pointer-events:none}
 .glwm.st-n .glc.l1:before{width:62%;aspect-ratio:1;height:auto;opacity:.6}
@@ -1226,15 +1226,31 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 .glwm.st-n .glc.gfl{animation:none}.glwm.st-n .glc.gfl:before{animation:glfn 2.4s ease-out}@keyframes glfn{0%{width:170%;opacity:1}}
 .glwm.st-r.nm .glc .gln,.glwm.st-n.nm .glc .gln{justify-content:flex-end;padding-bottom:5px}
 .glwm.st-n .glc:before{top:16%}
-.glwm.st-r .glwg>.glo:after{border-color:rgba(120,170,140,.07)}
-.glwm.st-s .glwg>*{aspect-ratio:.6}
+.glwm.st-r .glwg .glrw>.glo:after{border-color:rgba(120,170,140,.07)}
+.glwm.st-s .glwg .glrw>*{aspect-ratio:.6}
 .glwm.st-s .glc .gst{margin-top:26%}
 .glwm.st-s .glc.l1 .gst{width:38%;margin-top:14%}.glwm.st-s .glc.l2 .gst{width:50%;margin-top:8%}.glwm.st-s .glc.l3 .gst{width:64%;margin-top:2%}
 .glwm.st-s .glc:before{top:24%}.glwm.st-s .glc.l2:before{width:80%}.glwm.st-s .glc.l3:before{width:110%}
 .glwm.st-s.nm .glc .gln{height:auto;top:56%;bottom:auto;justify-content:flex-start}
-.glwm.st-s .glwg>.glo:after{margin-top:30%}
-.glwm.st-n .glc.l2:before{width:72%}.glwm.st-n .glc.l3:before{width:96%}.glwm.st-n .glc:before{top:13%}.glwm.st-s .glc.gfg .gst{width:7px!important;height:7px!important;aspect-ratio:auto;border-radius:50%}
-.glwm.st-n .glwg>*{aspect-ratio:.54}.glwm.st-n .glc .gst{height:56%}.glwm.st-n.nm .glc .gln{height:56%}.glwm.st-n .glc:before{top:16%}.glwm.st-n .glc.l3:before{width:90%}
+.glwm.st-s .glwg .glrw>.glo:after{margin-top:30%}
+.glwm.st-n .glc.l2:before{width:72%}.glwm.st-n .glc.l3:before{width:96%}.glwm.st-n .glc:before{top:13%}.glwm.st-s .glc.gfg .gst{width:7px!important;height:7px!important;max-height:7px!important;min-height:0!important;padding:0!important;aspect-ratio:auto;border-radius:50%;border:0!important;background:#4a5585!important;box-shadow:0 0 0 2px rgba(140,150,200,.35)}
+.glwm.st-n .glwg .glrw>*{aspect-ratio:.54}.glwm.st-n .glc .gst{height:56%}.glwm.st-n.nm .glc .gln{height:56%}.glwm.st-n .glc:before{top:16%}.glwm.st-n .glc.l3:before{width:90%}
+.glwm.st-n .glwg,.glwm.st-r .glwg,.glwm.st-s .glwg{padding-inline-end:16px}
+.glwm.st-n .glrw:before,.glwm.st-r .glrw:before,.glwm.st-s .glrw:before{content:attr(data-r);position:absolute;inset-inline-end:-16px;bottom:1px;width:14px;text-align:center;font-size:9px;line-height:1;opacity:.55}
+.glwm.st-n .glrw:after{content:"";position:absolute;left:-4px;right:-4px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(233,200,122,.38) 8%,rgba(233,200,122,.38) 92%,transparent);pointer-events:none}
+.glwm.st-n .glrw:before{color:#E9C87A}
+.glwm.st-n .glc:before{top:auto!important;bottom:calc(56% + 3px);transform:translate(-50%,0)!important}
+.glwm.st-n .glc.l1:before,.glwm.st-n .glc.l2:before,.glwm.st-n .glc.l3:before{box-shadow:none}
+.glwm.st-n .glc .gst:before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:9px;transform:translateX(-50%);background:linear-gradient(rgba(255,230,160,0),rgba(255,230,160,.6));opacity:0;transition:opacity .6s}
+.glwm.st-n .glc .gst{position:relative}
+.glwm.st-n .glc.l1 .gst:before,.glwm.st-n .glc.l2 .gst:before,.glwm.st-n .glc.l3 .gst:before{opacity:1}
+.glwm.st-n .glrw{padding-bottom:3px}
+.glwm.st-r .glrw{padding-bottom:7px}
+.glwm.st-r .glrw:after{content:"";position:absolute;left:-2px;right:-2px;bottom:0;height:5px;border-radius:3px;background:linear-gradient(#5a4a35,#3b3022);opacity:.55;pointer-events:none}
+.glwm.st-r .glrw:before{color:#cdbf9f;bottom:0}
+.glwm.st-s .glrw{padding-bottom:4px}
+.glwm.st-s .glrw:after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px dotted rgba(200,210,255,.3);pointer-events:none}
+.glwm.st-s .glrw:before{color:#9aa5d0}
 .glwm .gln small{display:block;font-size:.88em;font-weight:400;opacity:.85}.glwm .gln small.glx{font-size:.8em;opacity:.7}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -2915,7 +2931,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-31e";
+const BUILD = "2026-12-31g";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3820,14 +3836,14 @@ V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.len
   const w1 = x => String(x || "").trim().split(/\s+/)[0] || "", fm = d => String(d.family || "").trim(), c1 = {}, c2 = {}; Object.values(by).forEach(d => { const a = w1(d.name) + "|" + fm(d), b = a + "|" + w1(d.father); c1[a] = (c1[a] || 0) + 1; c2[b] = (c2[b] || 0) + 1; });
   const glLab = d => { const a = w1(d.name), F = fm(d), k = a + "|" + F, f = w1(d.father); let x = ""; if (c1[k] > 1) { x = f ? (d.gender === "f" ? "بنت " : "بن ") + f : ""; if (c2[k + "|" + f] > 1 && d.grave && !graveOld(d.grave)) x += (x ? " · " : "") + ar(d.grave); }
     return `<span class="gln${a.length > 5 || F.length > 7 ? " sm" : ""}">${e(a)}${F ? `<small>${e(F)}</small>` : ""}${x ? `<small class="glx">${e(x)}</small>` : ""}</span>`; };
-  let cells = ""; for (let vr = 0; vr < R; vr++) { const r = L && s.gridFlip ? R - 1 - vr : vr; for (let c = 0; c < C; c++) { const d = by[vr + ":" + c], t = L ? (L[r] || [])[c] : 1;
+  let cells = ""; for (let vr = 0; vr < R; vr++) { const r = L && s.gridFlip ? R - 1 - vr : vr; cells += `<div class="glrw" data-r="${ar(r + 1)}" style="grid-template-columns:repeat(${C},minmax(${C > 14 ? 16 : 0}px,1fr))">`; for (let c = 0; c < C; c++) { const d = by[vr + ":" + c], t = L ? (L[r] || [])[c] : 1;
     GLM.push({ vr, c, id: d ? d.id : null, gap: !d && (t === "" || t == null) });
-    cells += d ? `<button class="glc" data-glw="${e(d.id)}" aria-label="${e(dispName(d))}"><i class="gst"></i>${glLab(d)}</button>` : (t === "" || t == null) ? `<i class="glg"></i>` : `<i class="glo"></i>`; } }
+    cells += d ? `<button class="glc" data-glw="${e(d.id)}" aria-label="${e(dispName(d))}"><i class="gst"></i>${glLab(d)}</button>` : (t === "" || t == null) ? `<i class="glg"></i>` : `<i class="glo"></i>`; } cells += "</div>"; }
   const dow = rNow().getUTCDay(), hr = rNow().getUTCHours(), thu = (dow === 4 && hr >= 16) || (dow === 5 && hr < 4), g = gnInfo();
   return ["المقبرة المضيئة", `<div class="glw"><div class="glwh"><small>${thu ? "ليلة الجمعة" : DAYN[dow]} · ${e(hij(Date.now()))}</small><h3>&#10024; المقبرة المضيئة</h3><p>كل نور فاتحة انقرت اليوم لمن رحلوا</p>
    <div class="glwc"><span><b id="glf">…</b> فاتحة اليوم</span><span><b id="gln">…</b> قبر منوّر</span><span id="glon" hidden><i class="gldot"></i><b id="glonn"></b></span></div></div>
    ${g ? `<div class="gnc${g.live ? " on" : ""}"><small>${g.live ? "الحين" : "موعدنا"}</small><h4>&#10024; ليلة النور الجماعية</h4><p>${e(g.t || (g.live ? "اقرأ الفاتحة الحين وشوف المقبرة تضوي معنا 🤍" : "كلنا نقرأ الفاتحة في نفس الوقت ونشوف المقبرة تضوي"))}</p>${g.live ? "" : `<b class="gnw">${e(gnWhen(g.at))}</b><div class="gncd" id="gncd"></div>`}<button class="btn gnb" id="${g.live ? "gnd" : "gnj"}">${g.live ? "&#128367;&#65039; أنِر قبرًا مظلمًا" : "&#129293; ذكّرني وأنا معكم"}</button><p class="gnn" id="gnn"></p></div>` : ""}
-   ${R && C ? `<div class="glnt"><div class="glst" role="group" aria-label="شكل المقبرة">${[["r", "&#127807; روضة"], ["n", "&#128367;&#65039; ليل"], ["s", "&#10024; نجوم"]].map(([k, t]) => `<button type="button" data-gs="${k}" class="${glS() === k ? "on" : ""}">${t}</button>`).join("")}</div><button type="button" class="glsw${P.glNm ? " on" : ""}" id="glsw" aria-pressed="${P.glNm ? "true" : "false"}"><i></i>إظهار الأسماء</button></div><div class="glwm${P.glNm ? " nm" : ""} st-${glS()}" id="glwm"><div class="glwg" style="grid-template-columns:repeat(${C},minmax(${C > 14 ? 16 : 0}px,1fr))">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
+   ${R && C ? `<div class="glnt"><div class="glst" role="group" aria-label="شكل المقبرة">${[["r", "&#127807; روضة"], ["n", "&#128367;&#65039; ليل"], ["s", "&#10024; نجوم"]].map(([k, t]) => `<button type="button" data-gs="${k}" class="${glS() === k ? "on" : ""}">${t}</button>`).join("")}</div><button type="button" class="glsw${P.glNm ? " on" : ""}" id="glsw" aria-pressed="${P.glNm ? "true" : "false"}"><i></i>إظهار الأسماء</button></div><div class="glwm${P.glNm ? " nm" : ""} st-${glS()}" id="glwm"><div class="glwg">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
    <div class="glwl"><span style="--c:#6A5626">قليل</span><span style="--c:#C9A24A">متوسط</span><span style="--c:#FFE28A">كثير</span><span class="glfl" id="glfl" hidden>منسي</span></div>
    <div class="gltl" id="gltl" hidden></div>
    <div class="gltt" id="gltt" hidden>&#10024; أحد أنار قبرًا الحين</div>
