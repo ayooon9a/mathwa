@@ -1171,15 +1171,41 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 .glst{display:flex;background:#14222b;border:1px solid #2b3e48;border-radius:14px;padding:2px}.glst button{font:inherit;font-size:.76em;color:#A9B8C0;background:none;border:0;border-radius:11px;padding:3px 10px;cursor:pointer}.glst button.on{background:#2a3a33;color:#FFE28A}
 .glwm .glwg>.glc,.glwm .glwg>.glo,.glwm .glwg>.glg{margin:0!important;text-align:center;box-shadow:none;outline-offset:2px}
 .glwm .glc .gst{display:none}
-.glwm.st-m{background:#122128;border-color:#22383f}
-.glwm.st-m .glwg{gap:12px 6px}
-.glwm.st-m .glwg>*{aspect-ratio:.62;border-radius:5px!important;border:1px solid transparent!important}
-.glwm.st-m .glwg>.glo{background:#172a31;border-color:#1f343c!important}
-.glwm.st-m .glwg>.glc{background:#22383f;border-color:#2e4b54!important}
-.glwm.st-m .glwg>.glc.l1{background:linear-gradient(#8E7536,#6A5626);border-color:#A88C44!important;box-shadow:0 0 8px 2px rgba(247,217,140,.3)}
-.glwm.st-m .glwg>.glc.l2{background:linear-gradient(#E9C774,#C99A3E);border-color:#F4D88E!important;box-shadow:0 0 14px 5px rgba(247,217,140,.45)}
-.glwm.st-m .glwg>.glc.l3{background:linear-gradient(#FFEDB8,#F2C86A);border-color:#FFF5D6!important;box-shadow:0 0 24px 10px rgba(247,217,140,.6)}
-.glwm.st-m .glwg>.glc.gfg{border:1px dashed rgba(200,212,220,.45)!important}
+.glwm.st-r{background:radial-gradient(100% 80% at 50% 20%,#18332a,#0e1f19);border-color:#234536;box-shadow:inset 0 0 40px #0008}
+.glwm.st-r .glwg{gap:14px 4px;padding-top:6px}
+.glwm.st-r .glwg>*{aspect-ratio:.66;border:0!important;background:none!important;border-radius:0!important}
+.glwm.st-r .glwg>.glo:after{content:"";display:block;margin:20% auto 0;width:84%;height:78%;border-radius:50% 50% 46% 46%/40% 40% 60% 60%;border:1px dashed rgba(120,170,140,.12)}
+.glwm.st-r .glwg>.glc{position:relative;display:flex!important;align-items:flex-end;justify-content:center;overflow:visible;outline:0;box-shadow:none!important}
+.glwm.st-r .glc .gst{display:block;width:86%;height:80%;border-radius:50% 50% 46% 46%/40% 40% 60% 60%;background:radial-gradient(70% 60% at 45% 35%,#7d6a50,#4f402e 70%,#3b3022);box-shadow:0 3px 6px #0009,inset 0 -4px 6px #0006;transition:box-shadow .6s}
+.glwm.st-r .glc:before{content:"";position:absolute;top:12%;left:50%;transform:translateX(-50%);width:36%;height:17%;border-radius:40% 40% 10% 10%/60% 60% 10% 10%;background:linear-gradient(#d9d1c0,#a99f8b);box-shadow:0 2px 3px #0008;z-index:1;transition:background .6s,box-shadow .6s}
+.glwm.st-r .glc.l1:before{background:linear-gradient(#fff3c8,#e8b850);box-shadow:0 0 6px 2px rgba(255,205,100,.7)}
+.glwm.st-r .glc.l2:before{background:linear-gradient(#fff6d6,#f0c260);box-shadow:0 0 11px 4px rgba(255,205,100,.8)}
+.glwm.st-r .glc.l3:before{background:linear-gradient(#fffbe8,#ffd277);box-shadow:0 0 18px 7px rgba(255,210,110,.9)}
+.glwm.st-r .glc.l1 .gst{box-shadow:0 0 8px rgba(255,200,100,.35),0 3px 6px #0009,inset 0 -4px 6px #0006}
+.glwm.st-r .glc.l2 .gst{box-shadow:0 0 14px rgba(255,200,100,.5),0 3px 6px #0009,inset 0 -4px 6px #0006}
+.glwm.st-r .glc.l3 .gst{box-shadow:0 0 22px rgba(255,200,100,.7),0 3px 6px #0009,inset 0 -4px 6px #0006}
+.glwm.st-r .glc.gme .gst{outline:1.5px solid #fff;outline-offset:2px}.glwm.st-r .glc.gpk .gst{outline:2px dashed #FFE28A;outline-offset:2px}
+.glwm.st-r .glc.gfg .gst{outline:1px dashed rgba(200,212,220,.45);outline-offset:1px}
+.glwm.st-r.nm .glc .gln{position:absolute;left:0;right:0;bottom:2px;height:62%;color:#bfb196;text-shadow:0 1px 2px #000}
+.glwm.st-r.nm .glc.l1 .gln,.glwm.st-r.nm .glc.l2 .gln,.glwm.st-r.nm .glc.l3 .gln{color:#FFF0C8}
+.glwm.st-r .glc.gfl{animation:none}.glwm.st-r .glc.gfl:before{animation:glfr 2.4s ease-out}@keyframes glfr{0%{box-shadow:0 0 30px 14px rgba(255,220,130,.95)}}
+.glwm.st-s{background:radial-gradient(120% 80% at 50% 0%,#1b2a55,#0a0f24 75%);border-color:#24305a}
+.glwm.st-s .glwg{gap:6px 2px}
+.glwm.st-s .glwg>*{aspect-ratio:.7;border:0!important;background:none!important;border-radius:0!important}
+.glwm.st-s .glwg>.glo:after{content:"";display:block;margin:38% auto 0;width:3px;height:3px;border-radius:50%;background:#2a3360}
+.glwm.st-s .glwg>.glc{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;overflow:visible;outline:0;box-shadow:none!important}
+.glwm.st-s .glc .gst{display:block;width:6px;height:6px;margin-top:34%;border-radius:50%;background:#4a5585;flex:none;transition:all .6s}
+.glwm.st-s .glc.l1 .gst,.glwm.st-s .glc.l2 .gst,.glwm.st-s .glc.l3 .gst{border-radius:0;background:#FFF1C4;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 4px rgba(255,230,160,.95))}
+.glwm.st-s .glc.l1 .gst{width:46%;aspect-ratio:1;height:auto;margin-top:18%}
+.glwm.st-s .glc.l2 .gst{width:64%;aspect-ratio:1;height:auto;margin-top:10%}
+.glwm.st-s .glc.l3 .gst{width:86%;aspect-ratio:1;height:auto;margin-top:0}
+.glwm.st-s .glc:before{content:"";position:absolute;left:50%;top:30%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,240,200,.45),rgba(255,240,200,0) 70%);pointer-events:none}
+.glwm.st-s .glc.l2:before{width:90%;height:auto;aspect-ratio:1}.glwm.st-s .glc.l3:before{width:130%;height:auto;aspect-ratio:1}
+.glwm.st-s .glc.gme .gst{outline:1.5px solid #fff;outline-offset:3px;border-radius:50%}.glwm.st-s .glc.gpk .gst{outline:2px dashed #FFE28A;outline-offset:3px}
+.glwm.st-s .glc.gfg .gst{background:none;border:1px dashed #6a75a5}
+.glwm.st-s.nm .glc .gln{position:absolute;left:0;right:0;bottom:0;height:42%;justify-content:flex-start;color:#7e88ad}
+.glwm.st-s.nm .glc.l1 .gln,.glwm.st-s.nm .glc.l2 .gln,.glwm.st-s.nm .glc.l3 .gln{color:#FFF2CC}
+.glwm.st-s .glc.gfl{animation:none}.glwm.st-s .glc.gfl .gst{animation:glfs 2.4s ease-out}@keyframes glfs{0%{transform:scale(1.8) rotate(45deg)}}
 .glwm.st-n{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.06)}
 .glwm.st-n .glwg{gap:10px 4px}
 .glwm.st-n .glwg>*{aspect-ratio:.66;border:0!important;background:none!important;border-radius:0!important}
@@ -1198,6 +1224,18 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 .glwm.st-n.nm .glc .gln{position:absolute;left:0;right:0;bottom:0;height:62%;color:#7d8d96}
 .glwm.st-n.nm .glc.l1 .gln,.glwm.st-n.nm .glc.l2 .gln,.glwm.st-n.nm .glc.l3 .gln{color:#F3DEA8}
 .glwm.st-n .glc.gfl{animation:none}.glwm.st-n .glc.gfl:before{animation:glfn 2.4s ease-out}@keyframes glfn{0%{width:170%;opacity:1}}
+.glwm.st-r.nm .glc .gln,.glwm.st-n.nm .glc .gln{justify-content:flex-end;padding-bottom:5px}
+.glwm.st-n .glc:before{top:16%}
+.glwm.st-r .glwg>.glo:after{border-color:rgba(120,170,140,.07)}
+.glwm.st-s .glwg>*{aspect-ratio:.6}
+.glwm.st-s .glc .gst{margin-top:26%}
+.glwm.st-s .glc.l1 .gst{width:38%;margin-top:14%}.glwm.st-s .glc.l2 .gst{width:50%;margin-top:8%}.glwm.st-s .glc.l3 .gst{width:64%;margin-top:2%}
+.glwm.st-s .glc:before{top:24%}.glwm.st-s .glc.l2:before{width:80%}.glwm.st-s .glc.l3:before{width:110%}
+.glwm.st-s.nm .glc .gln{height:auto;top:56%;bottom:auto;justify-content:flex-start}
+.glwm.st-s .glwg>.glo:after{margin-top:30%}
+.glwm.st-n .glc.l2:before{width:72%}.glwm.st-n .glc.l3:before{width:96%}.glwm.st-n .glc:before{top:13%}.glwm.st-s .glc.gfg .gst{width:7px!important;height:7px!important;aspect-ratio:auto;border-radius:50%}
+.glwm.st-n .glwg>*{aspect-ratio:.54}.glwm.st-n .glc .gst{height:56%}.glwm.st-n.nm .glc .gln{height:56%}.glwm.st-n .glc:before{top:16%}.glwm.st-n .glc.l3:before{width:90%}
+.glwm .gln small{display:block;font-size:.88em;font-weight:400;opacity:.85}.glwm .gln small.glx{font-size:.8em;opacity:.7}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -2877,7 +2915,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-31d";
+const BUILD = "2026-12-31e";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3776,10 +3814,12 @@ function gnBan() { const g = gnInfo(); if (!g || (!g.live && g.at - Date.now() >
   return bnSlide({ id: "gn:" + g.ev, k: "u", sh: "t", t: g.live ? "✨ الحين · ليلة النور الجماعية" : "✨ ليلة النور الجماعية", s: g.live ? "اقرأ الفاتحة الحين وشوف المقبرة تضوي" : gnWhen(g.at) + " · نقرأ الفاتحة كلنا مع بعض", b: g.live ? "ادخل" : "ذكّرني", go: "glow" }); }
 const dN = n => n <= 10 ? ar(n) + " أيام" : ar(n) + " يومًا";
 let GLM = [];
+const glS = () => ["n", "s"].includes(P.glSt) ? P.glSt : "r";
 V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.length; C = Math.max(...L.map(r => r.length)); } else { R = +s.gridRows || 0; C = +s.gridCols || 0; }
   const by = {}; DB.list.forEach(d => { const p = gridPos(d); if (p) by[p.row + ":" + p.col] = d; }); GLM = [];
-  const w1 = x => String(x || "").trim().split(/\s+/)[0] || "", c1 = {}, c2 = {}; Object.values(by).forEach(d => { const a = w1(d.name), b = a + "|" + w1(d.father); c1[a] = (c1[a] || 0) + 1; c2[b] = (c2[b] || 0) + 1; });
-  const glLab = d => { const a = w1(d.name), f = w1(d.father); let sub = ""; if (c1[a] > 1) { sub = f; if (c2[a + "|" + f] > 1 && d.grave && !graveOld(d.grave)) sub += (sub ? " · " : "") + ar(d.grave); } return `<span class="gln${a.length > 4 || sub.length > 6 ? " sm" : ""}">${e(a)}${sub ? `<small>${e(sub)}</small>` : ""}</span>`; };
+  const w1 = x => String(x || "").trim().split(/\s+/)[0] || "", fm = d => String(d.family || "").trim(), c1 = {}, c2 = {}; Object.values(by).forEach(d => { const a = w1(d.name) + "|" + fm(d), b = a + "|" + w1(d.father); c1[a] = (c1[a] || 0) + 1; c2[b] = (c2[b] || 0) + 1; });
+  const glLab = d => { const a = w1(d.name), F = fm(d), k = a + "|" + F, f = w1(d.father); let x = ""; if (c1[k] > 1) { x = f ? (d.gender === "f" ? "بنت " : "بن ") + f : ""; if (c2[k + "|" + f] > 1 && d.grave && !graveOld(d.grave)) x += (x ? " · " : "") + ar(d.grave); }
+    return `<span class="gln${a.length > 5 || F.length > 7 ? " sm" : ""}">${e(a)}${F ? `<small>${e(F)}</small>` : ""}${x ? `<small class="glx">${e(x)}</small>` : ""}</span>`; };
   let cells = ""; for (let vr = 0; vr < R; vr++) { const r = L && s.gridFlip ? R - 1 - vr : vr; for (let c = 0; c < C; c++) { const d = by[vr + ":" + c], t = L ? (L[r] || [])[c] : 1;
     GLM.push({ vr, c, id: d ? d.id : null, gap: !d && (t === "" || t == null) });
     cells += d ? `<button class="glc" data-glw="${e(d.id)}" aria-label="${e(dispName(d))}"><i class="gst"></i>${glLab(d)}</button>` : (t === "" || t == null) ? `<i class="glg"></i>` : `<i class="glo"></i>`; } }
@@ -3787,7 +3827,7 @@ V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.len
   return ["المقبرة المضيئة", `<div class="glw"><div class="glwh"><small>${thu ? "ليلة الجمعة" : DAYN[dow]} · ${e(hij(Date.now()))}</small><h3>&#10024; المقبرة المضيئة</h3><p>كل نور فاتحة انقرت اليوم لمن رحلوا</p>
    <div class="glwc"><span><b id="glf">…</b> فاتحة اليوم</span><span><b id="gln">…</b> قبر منوّر</span><span id="glon" hidden><i class="gldot"></i><b id="glonn"></b></span></div></div>
    ${g ? `<div class="gnc${g.live ? " on" : ""}"><small>${g.live ? "الحين" : "موعدنا"}</small><h4>&#10024; ليلة النور الجماعية</h4><p>${e(g.t || (g.live ? "اقرأ الفاتحة الحين وشوف المقبرة تضوي معنا 🤍" : "كلنا نقرأ الفاتحة في نفس الوقت ونشوف المقبرة تضوي"))}</p>${g.live ? "" : `<b class="gnw">${e(gnWhen(g.at))}</b><div class="gncd" id="gncd"></div>`}<button class="btn gnb" id="${g.live ? "gnd" : "gnj"}">${g.live ? "&#128367;&#65039; أنِر قبرًا مظلمًا" : "&#129293; ذكّرني وأنا معكم"}</button><p class="gnn" id="gnn"></p></div>` : ""}
-   ${R && C ? `<div class="glnt"><div class="glst" role="group" aria-label="شكل المقبرة"><button type="button" data-gs="m" class="${P.glSt === "n" ? "" : "on"}">&#128506;&#65039; خريطة</button><button type="button" data-gs="n" class="${P.glSt === "n" ? "on" : ""}">&#128367;&#65039; ليل</button></div><button type="button" class="glsw${P.glNm ? " on" : ""}" id="glsw" aria-pressed="${P.glNm ? "true" : "false"}"><i></i>إظهار الأسماء</button></div><div class="glwm${P.glNm ? " nm" : ""} st-${P.glSt === "n" ? "n" : "m"}" id="glwm"><div class="glwg" style="grid-template-columns:repeat(${C},minmax(${C > 14 ? 16 : 0}px,1fr))">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
+   ${R && C ? `<div class="glnt"><div class="glst" role="group" aria-label="شكل المقبرة">${[["r", "&#127807; روضة"], ["n", "&#128367;&#65039; ليل"], ["s", "&#10024; نجوم"]].map(([k, t]) => `<button type="button" data-gs="${k}" class="${glS() === k ? "on" : ""}">${t}</button>`).join("")}</div><button type="button" class="glsw${P.glNm ? " on" : ""}" id="glsw" aria-pressed="${P.glNm ? "true" : "false"}"><i></i>إظهار الأسماء</button></div><div class="glwm${P.glNm ? " nm" : ""} st-${glS()}" id="glwm"><div class="glwg" style="grid-template-columns:repeat(${C},minmax(${C > 14 ? 16 : 0}px,1fr))">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
    <div class="glwl"><span style="--c:#6A5626">قليل</span><span style="--c:#C9A24A">متوسط</span><span style="--c:#FFE28A">كثير</span><span class="glfl" id="glfl" hidden>منسي</span></div>
    <div class="gltl" id="gltl" hidden></div>
    <div class="gltt" id="gltt" hidden>&#10024; أحد أنار قبرًا الحين</div>
@@ -3825,7 +3865,7 @@ V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.len
       sheet(`${hdr ? `<p class="glhd">${hdr}</p>` : ""}<div class="glwp"><img src="${e(avatar(d))}" alt=""><b>${e(dispName(d))}</b><small>${n ? `قرأ ${f ? "لها" : "له"} اليوم ${plP(n)}` : `ما انقرت ${f ? "لها" : "له"} فاتحة اليوم بعد`}</small></div>
         <div class="hrvbt">${me ? `<button class="btn" disabled>&#10003; قرأتها اليوم</button>` : `<button class="btn p" data-go="f-${e(d.id)}">&#128214; اقرأ وأنِر قبر${f ? "ها" : "ه"}</button>`}<button class="btn" data-go="d-${e(d.id)}">${f ? "صفحتها" : "صفحته"}</button></div>${again ? `<button class="btn w glag" id="glag">&#8635; اختر قبر ثاني</button>` : ""}`, (w, close) => { w.querySelectorAll("[data-go]").forEach(z => z.addEventListener("click", close)); const ag = w.querySelector("#glag"); if (ag) ag.onclick = () => { close(); again(); }; }); };
     Object.values(btn).forEach(b => b.onclick = () => { const d = DB.list.find(x => x.id === b.dataset.glw); if (d) gSheet(d); });
-    app.querySelectorAll("[data-gs]").forEach(b => b.onclick = () => { P.glSt = b.dataset.gs; savePrefs(); app.querySelectorAll("[data-gs]").forEach(x => x.classList.toggle("on", x === b)); const m = $("glwm"); m.classList.toggle("st-n", P.glSt === "n"); m.classList.toggle("st-m", P.glSt !== "n"); });
+    app.querySelectorAll("[data-gs]").forEach(b => b.onclick = () => { P.glSt = b.dataset.gs; savePrefs(); app.querySelectorAll("[data-gs]").forEach(x => x.classList.toggle("on", x === b)); const m = $("glwm"); ["r", "n", "s"].forEach(k => m.classList.toggle("st-" + k, glS() === k)); });
     const sw = $("glsw"); if (sw) sw.onclick = () => { P.glNm = P.glNm ? 0 : 1; savePrefs(); sw.classList.toggle("on", !!P.glNm); sw.setAttribute("aria-pressed", P.glNm ? "true" : "false"); $("glwm").classList.toggle("nm", !!P.glNm); };
     const pick = (pool, hdr, empty) => { const P0 = pool(); if (!P0.length) return toast(empty); const cur = ids.find(id => btn[id].dataset.pk), L2 = P0.length > 1 ? P0.filter(x => x !== cur) : P0, id = L2[Math.floor(Math.random() * L2.length)];
       ids.forEach(x => delete btn[x].dataset.pk); btn[id].dataset.pk = 1; apply(); try { btn[id].scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) {}
