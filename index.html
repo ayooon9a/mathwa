@@ -1251,6 +1251,14 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 .glwm.st-s .glrw{padding-bottom:4px}
 .glwm.st-s .glrw:after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px dotted rgba(200,210,255,.3);pointer-events:none}
 .glwm.st-s .glrw:before{color:#9aa5d0}
+.wfs{margin:2px 0 8px;line-height:1.8;color:#d9e6df}.wfs b{color:#FFE28A}
+.wfb.ok{background:#E8F1EC!important;color:#1B6B4A!important;border:1.5px solid #9fc8b3!important}
+.wft{text-align:center;color:#7A6A4A;margin:8px 0 0}.wfch small{font-weight:400;color:#a89a7c;margin-inline-start:6px;font-size:.85em}
+.glwf{margin:10px 0 4px;background:linear-gradient(90deg,#3a2f12,#5a4718);border:1px solid #C9A24A;border-radius:14px;padding:9px 12px;font-size:.84em;color:#FFE9B0;text-align:center;cursor:pointer}.glwf b{color:#FFE28A}.glwf small{font-size:1em}
+.glwm.wf.st-n .glc:not(.l1):not(.l2):not(.l3):before{width:46%;height:auto;aspect-ratio:1;opacity:.45}
+.glwm.wf.st-n .glc:not(.l1):not(.l2):not(.l3) .gst{border-color:rgba(246,207,122,.3)}
+.glwm.wf.st-r .glc:not(.l1):not(.l2):not(.l3):before{background:linear-gradient(#fbecc0,#d9b35e);box-shadow:0 0 5px 1px rgba(255,205,100,.45)}
+.glwm.wf.st-s .glc:not(.l1):not(.l2):not(.l3) .gst{background:#FFE9B0;box-shadow:0 0 6px 2px rgba(255,230,160,.6)}
 .glwm .gln small{display:block;font-size:.88em;font-weight:400;opacity:.85}.glwm .gln small.glx{font-size:.8em;opacity:.7}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -2931,7 +2939,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-31g";
+const BUILD = "2026-12-31h";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3657,7 +3665,7 @@ function topBan() { const fb = funBanner(), C = bnCfg(), oi = id => { const i = 
   if (!sl.length) return fb; if (sl.length === 1) return fb + `<div class="tbn1">${sl[0]}</div>`;
   return fb + `<div class="tbw" style="--bns:${Math.max(2, Math.min(10, +C.sec || 3))}s"><div class="tbn" id="tbn">${sl.map(x => `<div class="tbs">${x}</div>`).join("")}</div><div class="tbd" id="tbd" aria-hidden="true">${sl.map((_, i) => `<s${i ? "" : ' class="on"'}></s>`).join("")}</div></div>`; }
 let bnT = null;
-function bnBind() { clearInterval(bnT); const c = $("tbn"), d = $("tbd"); if (!c || !d) return; const w0 = () => c.clientWidth + 10, cur = () => Math.round(Math.abs(c.scrollLeft) / w0());
+function bnBind() { clearInterval(bnT); setTimeout(wafaPop, 1200); const c = $("tbn"), d = $("tbd"); if (!c || !d) return; const w0 = () => c.clientWidth + 10, cur = () => Math.round(Math.abs(c.scrollLeft) / w0());
   const on = () => { const i = cur(); d.querySelectorAll("s").forEach((s, k) => s.classList.toggle("on", k === i)); }; c.addEventListener("scroll", on, { passive: true });
   const stop = () => { clearInterval(bnT); bnT = null; c.parentNode.classList.add("tbstop"); }; ["touchstart", "pointerdown", "wheel"].forEach(t => c.addEventListener(t, stop, { passive: true }));
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return c.parentNode.classList.add("tbstop");
@@ -3843,7 +3851,7 @@ V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.len
   return ["المقبرة المضيئة", `<div class="glw"><div class="glwh"><small>${thu ? "ليلة الجمعة" : DAYN[dow]} · ${e(hij(Date.now()))}</small><h3>&#10024; المقبرة المضيئة</h3><p>كل نور فاتحة انقرت اليوم لمن رحلوا</p>
    <div class="glwc"><span><b id="glf">…</b> فاتحة اليوم</span><span><b id="gln">…</b> قبر منوّر</span><span id="glon" hidden><i class="gldot"></i><b id="glonn"></b></span></div></div>
    ${g ? `<div class="gnc${g.live ? " on" : ""}"><small>${g.live ? "الحين" : "موعدنا"}</small><h4>&#10024; ليلة النور الجماعية</h4><p>${e(g.t || (g.live ? "اقرأ الفاتحة الحين وشوف المقبرة تضوي معنا 🤍" : "كلنا نقرأ الفاتحة في نفس الوقت ونشوف المقبرة تضوي"))}</p>${g.live ? "" : `<b class="gnw">${e(gnWhen(g.at))}</b><div class="gncd" id="gncd"></div>`}<button class="btn gnb" id="${g.live ? "gnd" : "gnj"}">${g.live ? "&#128367;&#65039; أنِر قبرًا مظلمًا" : "&#129293; ذكّرني وأنا معكم"}</button><p class="gnn" id="gnn"></p></div>` : ""}
-   ${R && C ? `<div class="glnt"><div class="glst" role="group" aria-label="شكل المقبرة">${[["r", "&#127807; روضة"], ["n", "&#128367;&#65039; ليل"], ["s", "&#10024; نجوم"]].map(([k, t]) => `<button type="button" data-gs="${k}" class="${glS() === k ? "on" : ""}">${t}</button>`).join("")}</div><button type="button" class="glsw${P.glNm ? " on" : ""}" id="glsw" aria-pressed="${P.glNm ? "true" : "false"}"><i></i>إظهار الأسماء</button></div><div class="glwm${P.glNm ? " nm" : ""} st-${glS()}" id="glwm"><div class="glwg">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
+   ${R && C ? `<div class="glnt"><div class="glst" role="group" aria-label="شكل المقبرة">${[["r", "&#127807; روضة"], ["n", "&#128367;&#65039; ليل"], ["s", "&#10024; نجوم"]].map(([k, t]) => `<button type="button" data-gs="${k}" class="${glS() === k ? "on" : ""}">${t}</button>`).join("")}</div><button type="button" class="glsw${P.glNm ? " on" : ""}" id="glsw" aria-pressed="${P.glNm ? "true" : "false"}"><i></i>إظهار الأسماء</button></div>${wafaSt() === "live" ? `<div class="glwf" data-go="wafa">&#128367;&#65039; <b>ليلة الأحبة الآن</b> · المقبرة كلها تضوي الليلة<small id="glwfn"></small></div>` : ""}<div class="glwm${P.glNm ? " nm" : ""} st-${glS()}${wafaSt() === "live" ? " wf" : ""}" id="glwm"><div class="glwg">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
    <div class="glwl"><span style="--c:#6A5626">قليل</span><span style="--c:#C9A24A">متوسط</span><span style="--c:#FFE28A">كثير</span><span class="glfl" id="glfl" hidden>منسي</span></div>
    <div class="gltl" id="gltl" hidden></div>
    <div class="gltt" id="gltt" hidden>&#10024; أحد أنار قبرًا الحين</div>
@@ -3882,6 +3890,7 @@ V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.len
         <div class="hrvbt">${me ? `<button class="btn" disabled>&#10003; قرأتها اليوم</button>` : `<button class="btn p" data-go="f-${e(d.id)}">&#128214; اقرأ وأنِر قبر${f ? "ها" : "ه"}</button>`}<button class="btn" data-go="d-${e(d.id)}">${f ? "صفحتها" : "صفحته"}</button></div>${again ? `<button class="btn w glag" id="glag">&#8635; اختر قبر ثاني</button>` : ""}`, (w, close) => { w.querySelectorAll("[data-go]").forEach(z => z.addEventListener("click", close)); const ag = w.querySelector("#glag"); if (ag) ag.onclick = () => { close(); again(); }; }); };
     Object.values(btn).forEach(b => b.onclick = () => { const d = DB.list.find(x => x.id === b.dataset.glw); if (d) gSheet(d); });
     app.querySelectorAll("[data-gs]").forEach(b => b.onclick = () => { P.glSt = b.dataset.gs; savePrefs(); app.querySelectorAll("[data-gs]").forEach(x => x.classList.toggle("on", x === b)); const m = $("glwm"); ["r", "n", "s"].forEach(k => m.classList.toggle("st-" + k, glS() === k)); });
+    if ($("glwfn") && sb) sb.rpc("wafa_count").then(r => { const n = +(r && r.data) || 0, el = $("glwfn"); if (el && n) el.textContent = ` · ${ar(n)} قرأوا لجميع موتانا`; }, () => {});
     const sw = $("glsw"); if (sw) sw.onclick = () => { P.glNm = P.glNm ? 0 : 1; savePrefs(); sw.classList.toggle("on", !!P.glNm); sw.setAttribute("aria-pressed", P.glNm ? "true" : "false"); $("glwm").classList.toggle("nm", !!P.glNm); };
     const pick = (pool, hdr, empty) => { const P0 = pool(); if (!P0.length) return toast(empty); const cur = ids.find(id => btn[id].dataset.pk), L2 = P0.length > 1 ? P0.filter(x => x !== cur) : P0, id = L2[Math.floor(Math.random() * L2.length)];
       ids.forEach(x => delete btn[x].dataset.pk); btn[id].dataset.pk = 1; apply(); try { btn[id].scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) {}
@@ -4381,20 +4390,26 @@ function wafaSt() { const s = S(); if ((s.auto || {}).wafa === false) return nul
   const [h, mi] = String(s.wafaT || "20:00").split(":").map(Number), t0 = h * 60 + (mi || 0), m = r.getUTCHours() * 60 + r.getUTCMinutes();
   return m < 18 * 60 ? null : m < t0 ? "soon" : m < t0 + 60 ? "live" : null; }
 const wafaT = () => T12(S().wafaT || "20:00") + " م";
-function wafaList() { let l = DB.list.filter(d => { const n = daysAgo(d); return n != null && n >= 0 && n <= 30; }).sort((a, b) => a.dateG < b.dateG ? 1 : -1), lbl = "رحلوا هذا الشهر";
-  if (!l.length) { l = DB.list.filter(d => d.dateG).sort((a, b) => a.dateG < b.dateG ? 1 : -1).slice(0, 5); lbl = "آخر من رحلوا"; } return { l, lbl }; }
-function wafaBan() { const st = wafaSt(); if (!st) return ""; return `<button class="wfbn" data-go="wafa"><span>${st === "live" ? `<b>&#128367;&#65039; ليلة الأحبة الآن</b><small>اقرأ الفاتحة مع أهل البلد لمن رحلوا هذا الشهر</small>` : `<b>&#128367;&#65039; الليلة ليلة الأحبة</b><small>الساعة ${wafaT()} نقرأ الفاتحة جميعًا لمن رحلوا</small>`}</span><i>‹</i></button>`; }
-V.wafa = () => { const { l, lbl } = wafaList(), st = wafaSt(), T = todayStr(), done = l.length && l.every(d => (P.fat || {})[d.id] === T);
+function wafaList() { const l = DB.list.filter(d => { const n = daysAgo(d); return n != null && n >= 0 && n <= 30; }).sort((a, b) => a.dateG < b.dateG ? 1 : -1); return { l, lbl: "رحلوا هذا الشهر" }; }
+function wafaBan() { const st = wafaSt(); if (!st) return ""; const id = "wf:" + todayStr(); if ((P.bnx || {})[id]) return "";
+  return bnSlide({ id, k: "u", sh: "t", t: st === "live" ? "🕯️ ليلة الأحبة الآن" : "🕯️ الليلة ليلة الأحبة", s: st === "live" ? "نقرأ الفاتحة جميعًا لجميع موتانا" : "الساعة " + wafaT() + " نقرأ الفاتحة لجميع موتانا", b: st === "live" ? "اقرأ معنا" : "ادخل", go: "wafa" }); }
+function wafaPop() { const st = wafaSt(), T = todayStr(); if (!st || P.wfpop === T || P.wfd === T || route()[0] !== "home" || document.querySelector(".sheet")) return; P.wfpop = T; savePrefs();
+  sheet(`<div style="text-align:center"><div style="font-size:46px;line-height:1">&#128367;&#65039;</div><h3 style="margin:8px 0 4px;color:#0F3D2E">${st === "live" ? "ليلة الأحبة الآن" : "الليلة ليلة الأحبة"}</h3>
+  <p style="margin:0 0 4px;line-height:1.8">${st === "live" ? "أهل البلد يقرأون الفاتحة الآن<br>لجميع موتى عنك | العليوات 🤍" : "الساعة <b>" + wafaT() + "</b> نقرأ الفاتحة جميعًا<br>لجميع موتى عنك | العليوات 🤍"}</p></div>
+  <div class="hrvbt"><button class="btn p" data-go="wafa">${st === "live" ? "&#128214; اقرأ معنا الآن" : "ادخل الصفحة"}</button><button class="btn" id="wfpx">لاحقًا</button></div>
+  ${pushOn() ? "" : `<button class="btn w" id="wfpn" style="margin-top:8px">&#128276; فعّل الإشعارات يوصلك التذكير كل خميس</button>`}`, (w, close) => { w.querySelectorAll("[data-go]").forEach(z => z.addEventListener("click", close)); const x = w.querySelector("#wfpx"); if (x) x.onclick = close;
+    const n = w.querySelector("#wfpn"); if (n) n.onclick = () => { close(); setTimeout(() => { try { const b = $("bell"); if (b) b.click(); } catch (e2) {} }, 300); }; }); }
+V.wafa = () => { const { l } = wafaList(), st = wafaSt(), T = todayStr(), done = P.wfd === T, all = DB.list.length;
   const hd = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", ...TZ }).format(Date.now() + HOF());
-  return ["ليلة الأحبة", `<div class="wfh"><small>${DAYN[rNow().getUTCDay()]} · ${hd}</small><h3>&#128367;&#65039; ليلة الأحبة</h3><div class="wfl"><b id="wfn">${ar(1)}</b><span><i class="rdd"></i>${st === "live" ? "يقرأون الآن" : "معك الآن"}</span></div><p class="wfw">${st === "live" ? "" : "نجتمع كل خميس الساعة " + wafaT()}</p></div>
-  <div class="card"><div class="wfch">${lbl} · ${ar(l.length)}</div>${l.map(d => `<a class="wfr" href="#d-${e(d.id)}"><span>${e(dispName(d))}</span><small>${agoTxt(daysAgo(d))}</small></a>`).join("") || `<p class="empty">لا يوجد</p>`}</div>
-  ${l.length ? `<button class="btn wfb" id="wfb"${done ? " disabled" : ""}>${done ? "&#10003; قرأتها لهم · تقبّل الله منك &#129293;" : "&#128214; قرأت الفاتحة لهم جميعًا"}</button><p class="wft" id="wft"></p><button class="wfo" id="wfo">ما تحفظها؟ افتح سورة الفاتحة</button><button class="wfo" data-go="glow">&#10024; شوف المقبرة المضيئة</button>` : ""}`, () => {
-    const tot = async () => { try { if (!sb || !l.length) return; const { data } = await sb.rpc("fatiha_today_many", { ids: l.map(d => d.id) }); const n = Object.values(data || {}).reduce((a, v) => a + (+v || 0), 0); const el = $("wft"); if (el) el.textContent = n ? `قرأوا لهم اليوم ${ar(n)} فاتحة` : ""; } catch (x) {} };
+  return ["ليلة الأحبة", `<div class="wfh"><small>${DAYN[rNow().getUTCDay()]} · ${hd}</small><h3>&#128367;&#65039; ليلة الأحبة</h3><p class="wfs">${st === "live" ? "الآن" : "الليلة"} نقرأ الفاتحة<br><b>لجميع موتى عنك | العليوات</b></p><div class="wfl"><b id="wfn">${ar(1)}</b><span><i class="rdd"></i>${st === "live" ? "يقرأون الآن" : "معك الآن"}</span></div><p class="wfw">${st === "live" ? "" : "نجتمع كل خميس الساعة " + wafaT()}</p></div>
+  <button class="btn wfb${done ? " ok" : ""}" id="wfb"${done ? " disabled" : ""}>${done ? "&#10003; قرأتها لهم · تقبّل الله منك &#129293;" : "&#128214; قرأت الفاتحة لجميع موتانا"}</button><p class="wft" id="wft"></p>
+  <button class="wfo" id="wfo">ما تحفظها؟ افتح سورة الفاتحة</button><button class="wfo" data-go="glow">&#10024; شوف المقبرة ${st === "live" ? "وهي تضوي" : "المضيئة"}</button>
+  ${l.length ? `<div class="card"><div class="wfch">&#129293; رحلوا هذا الشهر <small>نخصّهم بالذكر</small></div>${l.slice(0, 5).map(d => `<a class="wfr" href="#d-${e(d.id)}"><span>${e(dispName(d))}</span><small>${agoTxt(daysAgo(d))}</small></a>`).join("")}<button class="btn w" data-go="wafayat" style="margin-top:8px">عرض كل الأسماء (${ar(all)}) &#8249;</button></div>` : `<button class="btn w" data-go="wafayat" style="margin-top:12px">عرض كل الأسماء (${ar(all)}) &#8249;</button>`}`, () => {
+    const tot = async () => { try { if (!sb) return; const { data } = await sb.rpc("wafa_count"); const n = +data || 0, el = $("wft"); if (el) el.innerHTML = n ? `قرأ اليوم <b>${ar(n)}</b> ${n === 1 ? "شخص" : n === 2 ? "شخصان" : n <= 10 ? "أشخاص" : "شخصًا"} الفاتحة لجميع موتانا` : ""; } catch (x) {} };
     tot();
-    const b = $("wfb"); if (b) b.onclick = async () => { b.disabled = true; const T2 = todayStr(); P.fat = Object.fromEntries(Object.entries(P.fat || {}).filter(([k, v]) => v === T2));
-      if (sb) await Promise.all(l.filter(d => P.fat[d.id] !== T2).map(d => sb.rpc("add_fatiha", { did: d.id, dev: P.dev }).then(() => { P.fat[d.id] = T2; }, () => {}))); savePrefs();
-      b.innerHTML = "&#10003; قرأتها لهم · تقبّل الله منك &#129293;"; toast("تقبّل الله منك 🤍"); tot(); };
-    const o = $("wfo"); if (o) o.onclick = () => { ctx = null; window._mf = l.map(d => (d.title ? d.title + " " : "") + d.name).join("، "); go("s-1"); };
+    const b = $("wfb"); if (b) b.onclick = async () => { b.disabled = true; try { if (sb) await sb.rpc("wafa_add", { dev: P.dev }); } catch (x) {} P.wfd = todayStr(); savePrefs();
+      b.classList.add("ok"); b.innerHTML = "&#10003; قرأتها لهم · تقبّل الله منك &#129293;"; toast("تقبّل الله منك 🤍"); tot(); };
+    const o = $("wfo"); if (o) o.onclick = () => { ctx = null; window._mf = "جميع موتى عنك | العليوات"; go("s-1"); };
     try { if (!sb || !sb.channel) return; const ch = sb.channel("wafa", { config: { presence: { key: Math.random().toString(36).slice(2) } } }); window._rdc = ch;
       ch.on("presence", { event: "sync" }, () => { if (window._rdc !== ch) return; const n = Math.max(1, Object.keys(ch.presenceState()).length), el = $("wfn"); if (el) el.textContent = ar(n); });
       ch.subscribe(stt => { if (stt === "SUBSCRIBED") ch.track({ at: Date.now() }).catch(() => {}); }); } catch (x) {} }]; };
