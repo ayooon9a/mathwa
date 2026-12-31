@@ -1166,6 +1166,38 @@ html[data-th=n] .ded p,html[data-ui2=q] .ded p{color:#A9CDB9}html[data-th=n] .de
 .anb{display:flex;gap:8px;margin-top:10px}.anb .w{flex:1}.anok{background:#E5F4EC!important;color:#1B6B4A!important;border-color:#BFE3CF!important;text-align:center}.anc2{display:block;font-size:.78em;color:var(--mut);margin-top:6px}
 .anqd{font-size:.92em;color:#8C6F2E;margin:14px 2px 6px}.anq{display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer}.anq span{flex:1}.anq b{display:block;color:var(--gink,var(--g));font-size:.92em}.anq small{font-size:.78em;color:var(--mut)}.anq.off{opacity:.55}.anq.off b{text-decoration:line-through}
 .anav{width:52px;height:52px;border-radius:50%;border:2.5px solid #C9A24A;object-fit:cover;flex:none;background:#eef3ef}.anqc{width:22px;height:22px;accent-color:#1B8A5A;flex:none}.anqp{background:#FBF6EA;border:1px dashed #D9C89A;border-radius:14px;padding:10px 12px;font-size:.85em;line-height:1.7;margin:6px 0}.anqp small{color:#8C6F2E}
+
+/* glow styles: map + night */
+.glst{display:flex;background:#14222b;border:1px solid #2b3e48;border-radius:14px;padding:2px}.glst button{font:inherit;font-size:.76em;color:#A9B8C0;background:none;border:0;border-radius:11px;padding:3px 10px;cursor:pointer}.glst button.on{background:#2a3a33;color:#FFE28A}
+.glwm .glwg>.glc,.glwm .glwg>.glo,.glwm .glwg>.glg{margin:0!important;text-align:center;box-shadow:none;outline-offset:2px}
+.glwm .glc .gst{display:none}
+.glwm.st-m{background:#122128;border-color:#22383f}
+.glwm.st-m .glwg{gap:12px 6px}
+.glwm.st-m .glwg>*{aspect-ratio:.62;border-radius:5px!important;border:1px solid transparent!important}
+.glwm.st-m .glwg>.glo{background:#172a31;border-color:#1f343c!important}
+.glwm.st-m .glwg>.glc{background:#22383f;border-color:#2e4b54!important}
+.glwm.st-m .glwg>.glc.l1{background:linear-gradient(#8E7536,#6A5626);border-color:#A88C44!important;box-shadow:0 0 8px 2px rgba(247,217,140,.3)}
+.glwm.st-m .glwg>.glc.l2{background:linear-gradient(#E9C774,#C99A3E);border-color:#F4D88E!important;box-shadow:0 0 14px 5px rgba(247,217,140,.45)}
+.glwm.st-m .glwg>.glc.l3{background:linear-gradient(#FFEDB8,#F2C86A);border-color:#FFF5D6!important;box-shadow:0 0 24px 10px rgba(247,217,140,.6)}
+.glwm.st-m .glwg>.glc.gfg{border:1px dashed rgba(200,212,220,.45)!important}
+.glwm.st-n{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.06)}
+.glwm.st-n .glwg{gap:10px 4px}
+.glwm.st-n .glwg>*{aspect-ratio:.66;border:0!important;background:none!important;border-radius:0!important}
+.glwm.st-n .glwg>.glo{background:none!important}
+.glwm.st-n .glwg>.glo:after{content:"";display:block;margin:38% auto 0;width:60%;height:62%;border-radius:999px 999px 3px 3px;background:rgba(255,255,255,.035)}
+.glwm.st-n .glwg>.glc{position:relative;display:flex!important;align-items:flex-end;justify-content:center;overflow:visible;box-shadow:none!important;outline:0}
+.glwm.st-n .glc .gst{display:block;width:78%;height:62%;border-radius:999px 999px 3px 3px;background:linear-gradient(#24323d,#18232b);border:1px solid rgba(255,255,255,.08);transition:border-color .6s,background .6s}
+.glwm.st-n .glc:before{content:"";position:absolute;left:50%;top:22%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#FFF4CF 0%,#F6CF7A 35%,rgba(246,180,80,0) 70%);transition:width .6s,height .6s,opacity .6s;pointer-events:none}
+.glwm.st-n .glc.l1:before{width:62%;aspect-ratio:1;height:auto;opacity:.6}
+.glwm.st-n .glc.l2:before{width:88%;aspect-ratio:1;height:auto;opacity:.85}
+.glwm.st-n .glc.l3:before{width:125%;aspect-ratio:1;height:auto;opacity:1}
+.glwm.st-n .glc.l1 .gst,.glwm.st-n .glc.l2 .gst,.glwm.st-n .glc.l3 .gst{border-color:rgba(246,207,122,.45);background:linear-gradient(#3a3a32,#22261f)}
+.glwm.st-n .glc.gme .gst{outline:1.5px solid #fff;outline-offset:2px}
+.glwm.st-n .glc.gpk .gst{outline:2px dashed #FFE28A;outline-offset:2px}
+.glwm.st-n .glc.gfg .gst{border-style:dashed;border-color:rgba(200,212,220,.4)}
+.glwm.st-n.nm .glc .gln{position:absolute;left:0;right:0;bottom:0;height:62%;color:#7d8d96}
+.glwm.st-n.nm .glc.l1 .gln,.glwm.st-n.nm .glc.l2 .gln,.glwm.st-n.nm .glc.l3 .gln{color:#F3DEA8}
+.glwm.st-n .glc.gfl{animation:none}.glwm.st-n .glc.gfl:before{animation:glfn 2.4s ease-out}@keyframes glfn{0%{width:170%;opacity:1}}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -2845,7 +2877,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2026-12-31c";
+const BUILD = "2026-12-31d";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3750,12 +3782,12 @@ V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.len
   const glLab = d => { const a = w1(d.name), f = w1(d.father); let sub = ""; if (c1[a] > 1) { sub = f; if (c2[a + "|" + f] > 1 && d.grave && !graveOld(d.grave)) sub += (sub ? " · " : "") + ar(d.grave); } return `<span class="gln${a.length > 4 || sub.length > 6 ? " sm" : ""}">${e(a)}${sub ? `<small>${e(sub)}</small>` : ""}</span>`; };
   let cells = ""; for (let vr = 0; vr < R; vr++) { const r = L && s.gridFlip ? R - 1 - vr : vr; for (let c = 0; c < C; c++) { const d = by[vr + ":" + c], t = L ? (L[r] || [])[c] : 1;
     GLM.push({ vr, c, id: d ? d.id : null, gap: !d && (t === "" || t == null) });
-    cells += d ? `<button class="glc" data-glw="${e(d.id)}" aria-label="${e(dispName(d))}">${glLab(d)}</button>` : (t === "" || t == null) ? `<i class="glg"></i>` : `<i class="glo"></i>`; } }
+    cells += d ? `<button class="glc" data-glw="${e(d.id)}" aria-label="${e(dispName(d))}"><i class="gst"></i>${glLab(d)}</button>` : (t === "" || t == null) ? `<i class="glg"></i>` : `<i class="glo"></i>`; } }
   const dow = rNow().getUTCDay(), hr = rNow().getUTCHours(), thu = (dow === 4 && hr >= 16) || (dow === 5 && hr < 4), g = gnInfo();
   return ["المقبرة المضيئة", `<div class="glw"><div class="glwh"><small>${thu ? "ليلة الجمعة" : DAYN[dow]} · ${e(hij(Date.now()))}</small><h3>&#10024; المقبرة المضيئة</h3><p>كل نور فاتحة انقرت اليوم لمن رحلوا</p>
    <div class="glwc"><span><b id="glf">…</b> فاتحة اليوم</span><span><b id="gln">…</b> قبر منوّر</span><span id="glon" hidden><i class="gldot"></i><b id="glonn"></b></span></div></div>
    ${g ? `<div class="gnc${g.live ? " on" : ""}"><small>${g.live ? "الحين" : "موعدنا"}</small><h4>&#10024; ليلة النور الجماعية</h4><p>${e(g.t || (g.live ? "اقرأ الفاتحة الحين وشوف المقبرة تضوي معنا 🤍" : "كلنا نقرأ الفاتحة في نفس الوقت ونشوف المقبرة تضوي"))}</p>${g.live ? "" : `<b class="gnw">${e(gnWhen(g.at))}</b><div class="gncd" id="gncd"></div>`}<button class="btn gnb" id="${g.live ? "gnd" : "gnj"}">${g.live ? "&#128367;&#65039; أنِر قبرًا مظلمًا" : "&#129293; ذكّرني وأنا معكم"}</button><p class="gnn" id="gnn"></p></div>` : ""}
-   ${R && C ? `<div class="glnt"><small>اضغط على أي قبر</small><button type="button" class="glsw${P.glNm ? " on" : ""}" id="glsw" aria-pressed="${P.glNm ? "true" : "false"}"><i></i>إظهار الأسماء</button></div><div class="glwm${P.glNm ? " nm" : ""}" id="glwm"><div class="glwg" style="grid-template-columns:repeat(${C},minmax(${C > 14 ? 16 : 0}px,1fr))">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
+   ${R && C ? `<div class="glnt"><div class="glst" role="group" aria-label="شكل المقبرة"><button type="button" data-gs="m" class="${P.glSt === "n" ? "" : "on"}">&#128506;&#65039; خريطة</button><button type="button" data-gs="n" class="${P.glSt === "n" ? "on" : ""}">&#128367;&#65039; ليل</button></div><button type="button" class="glsw${P.glNm ? " on" : ""}" id="glsw" aria-pressed="${P.glNm ? "true" : "false"}"><i></i>إظهار الأسماء</button></div><div class="glwm${P.glNm ? " nm" : ""} st-${P.glSt === "n" ? "n" : "m"}" id="glwm"><div class="glwg" style="grid-template-columns:repeat(${C},minmax(${C > 14 ? 16 : 0}px,1fr))">${cells}</div></div>` : `<p class="empty" style="color:#B9C6CC">ما فيه مخطط للمقبرة بعد</p>`}
    <div class="glwl"><span style="--c:#6A5626">قليل</span><span style="--c:#C9A24A">متوسط</span><span style="--c:#FFE28A">كثير</span><span class="glfl" id="glfl" hidden>منسي</span></div>
    <div class="gltl" id="gltl" hidden></div>
    <div class="gltt" id="gltt" hidden>&#10024; أحد أنار قبرًا الحين</div>
@@ -3793,6 +3825,7 @@ V.glow = () => { const s = S(), L = gLay(); let R = 0, C = 0; if (L) { R = L.len
       sheet(`${hdr ? `<p class="glhd">${hdr}</p>` : ""}<div class="glwp"><img src="${e(avatar(d))}" alt=""><b>${e(dispName(d))}</b><small>${n ? `قرأ ${f ? "لها" : "له"} اليوم ${plP(n)}` : `ما انقرت ${f ? "لها" : "له"} فاتحة اليوم بعد`}</small></div>
         <div class="hrvbt">${me ? `<button class="btn" disabled>&#10003; قرأتها اليوم</button>` : `<button class="btn p" data-go="f-${e(d.id)}">&#128214; اقرأ وأنِر قبر${f ? "ها" : "ه"}</button>`}<button class="btn" data-go="d-${e(d.id)}">${f ? "صفحتها" : "صفحته"}</button></div>${again ? `<button class="btn w glag" id="glag">&#8635; اختر قبر ثاني</button>` : ""}`, (w, close) => { w.querySelectorAll("[data-go]").forEach(z => z.addEventListener("click", close)); const ag = w.querySelector("#glag"); if (ag) ag.onclick = () => { close(); again(); }; }); };
     Object.values(btn).forEach(b => b.onclick = () => { const d = DB.list.find(x => x.id === b.dataset.glw); if (d) gSheet(d); });
+    app.querySelectorAll("[data-gs]").forEach(b => b.onclick = () => { P.glSt = b.dataset.gs; savePrefs(); app.querySelectorAll("[data-gs]").forEach(x => x.classList.toggle("on", x === b)); const m = $("glwm"); m.classList.toggle("st-n", P.glSt === "n"); m.classList.toggle("st-m", P.glSt !== "n"); });
     const sw = $("glsw"); if (sw) sw.onclick = () => { P.glNm = P.glNm ? 0 : 1; savePrefs(); sw.classList.toggle("on", !!P.glNm); sw.setAttribute("aria-pressed", P.glNm ? "true" : "false"); $("glwm").classList.toggle("nm", !!P.glNm); };
     const pick = (pool, hdr, empty) => { const P0 = pool(); if (!P0.length) return toast(empty); const cur = ids.find(id => btn[id].dataset.pk), L2 = P0.length > 1 ? P0.filter(x => x !== cur) : P0, id = L2[Math.floor(Math.random() * L2.length)];
       ids.forEach(x => delete btn[x].dataset.pk); btn[id].dataset.pk = 1; apply(); try { btn[id].scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) {}
