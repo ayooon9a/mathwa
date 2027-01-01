@@ -1291,6 +1291,7 @@ html[data-th=n] .thxc{background:#2a2414;border-color:#4a4128}html[data-th=n] .t
 #trst{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;background:#14473A;color:#fff;border:0;border-radius:16px;padding:8px 12px;font:inherit;text-align:start;box-shadow:0 8px 22px rgba(0,0,0,.28);transform:translateY(140%);opacity:0;transition:transform .35s ease,opacity .35s;cursor:pointer;max-width:560px;margin:0 auto}
 #trst.on{transform:none;opacity:1}#trst .tsv{flex:none;width:50px}#trst .tsv svg{width:50px;height:auto;display:block}#trst .tst{flex:1;min-width:0;display:block!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important}#trst .tsv{background:none!important;padding:0!important}#trst .tst b,#trst .tst small{display:block!important;white-space:normal}#trst b{display:block;color:#FFE28A;font-size:.92em}#trst small{display:block;font-size:.82em;opacity:.95}#trst em{font-style:normal;color:#FFE28A;font-weight:700;font-size:.82em;white-space:nowrap}
 .sepv{font-style:normal;opacity:.45;font-weight:300;margin:0 .12em}
+.dsho.vrec{background:#14473A;border-color:#14473A}.dsho.vrec b{color:#FFE28A}.dsho.vrec small{color:#d8e6dd}.dsho.vrec i,.dsho.vrec em{color:#FFE28A}.dsho.vrec:disabled{opacity:.75;cursor:default}.ahd .aht.on{border:2px solid #C9A24A}
 .glwm .gln small{display:block;font-size:.88em;font-weight:400;opacity:.85}.glwm .gln small.glx{font-size:.8em;opacity:.7}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -1792,7 +1793,7 @@ V.d = id => { const d = DB.list.find(x => x.id === id); if (!d) return ["غير 
   <div class="card ahd"><div class="ahg ahg3">
   <button class="aht" id="dut" aria-expanded="false"><i>&#129330;</i><span>الدعاء</span><b id="dc">…</b></button>
   <button class="aht" id="tst" aria-expanded="false"><i>&#128255;</i><span>التسبيح</span><b id="tgc">…</b></button>
-  <button class="aht" id="vb" ${vt ? "disabled" : ""}><i>&#128332;</i><span>${vt ? "زرت" + (f ? "ها" : "ه") + " ✓" : "الزيارة"}</span><b id="vc">…</b></button></div>
+  <button class="aht${vt ? " on" : ""}" id="vb"><i>&#128332;</i><span>${vt ? "زرت" + (f ? "ها" : "ه") + " ✓" : "الزيارة"}</span><b id="vc">…</b></button></div>
   <div class="ahp" id="dup" hidden><div class="dchips">${DUAC(f).map((t, i) => `<button type="button" class="dch" data-du="${i}" aria-pressed="${i === 0}">${e(t)}</button>`).join("")}</div>
   <button class="btn au w" id="dub" ${(P.dua || {})[d.id] === todayStr() ? "disabled" : ""}>${(P.dua || {})[d.id] === todayStr() ? "&#10003; دعوت " + lh + " اليوم" : "&#129293; دعوت " + lh}</button></div>
   ${tb && tb.t ? `<div class="ahp" id="tsp" hidden><p class="read" style="margin:6px 0">${e(tb.t)}</p>${tb.s ? `<span class="src">${e(tb.s)}</span>` : ""}
@@ -3132,7 +3133,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2027-01-01c";
+const BUILD = "2027-01-01d";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -3706,8 +3707,17 @@ function v7Html(d) { const f = d.gender === "f", n = daysAgo(d), az = n != null 
 function bindV7(d) { const f = d.gender === "f";
   if (sb) { sb.rpc("visit_week", { did: d.id }).then(({ data }) => { if ($("vc")) $("vc").textContent = ar(data || 0); }, () => {});
     if ($("ac")) sb.rpc("azaa_count", { did: d.id }).then(({ data }) => { if ($("ac")) $("ac").textContent = ar(data || 0); }, () => {}); }
-  const vb = $("vb"); if (vb) vb.onclick = async () => { vb.disabled = true; try { const { data, error } = await sb.rpc("add_visit", { did: d.id, dev: P.dev }); if (error) throw error;
-    P.vis = Object.fromEntries(Object.entries(P.vis || {}).filter(([k, v]) => v === todayStr())); P.vis[d.id] = todayStr(); P.lv = P.lv || {}; P.lv[d.id] = todayStr(); savePrefs(); $("vc").textContent = ar(data); treeToast(d, "v"); } catch (x) { vb.disabled = false; toast("تعذّر الحفظ، تأكد من الإنترنت"); } };
+  const vb = $("vb"); if (vb) vb.onclick = () => { const done = (P.vis || {})[d.id] === todayStr(), h = f ? "قبرها" : "قبره";
+    sheet(`<p style="font-size:1.1em;font-weight:700;margin:0;text-align:center">&#128332; الزيارة</p><p class="note" style="text-align:center;margin:2px 0 10px">وش تبي تسوي؟</p>
+    <button type="button" class="dsho" id="vz"><i>&#128214;</i><span><b>اقرأ الزيارة عند القبر</b><small>الزيارة والأدعية</small></span><em>&#8249;</em></button>
+    <button type="button" class="dsho vrec" id="vr" ${done ? "disabled" : ""}><i>&#10003;</i><span><b>${done ? "سجّلت زيارتك اليوم ✓" : "زرت " + h + " اليوم"}</b><small>${done ? "تقدر تسجّل الزيارة مرة وحدة في اليوم" : "تنحسب زيارتك وتطلع ورقة في " + (f ? "شجرتها" : "شجرته") + " &#127807;"}</small></span>${done ? "" : "<em>&#8249;</em>"}</button>
+    <button class="btn w" style="margin-top:4px" data-x>إغلاق</button>`, (w, close) => {
+      w.querySelector("#vz").onclick = () => { close(); go("ziyara"); };
+      const vr = w.querySelector("#vr"); vr.onclick = async () => { if (done) return; vr.disabled = true;
+        try { const { data, error } = await sb.rpc("add_visit", { did: d.id, dev: P.dev }); if (error) throw error;
+          P.vis = Object.fromEntries(Object.entries(P.vis || {}).filter(([k, v]) => v === todayStr())); P.vis[d.id] = todayStr(); P.lv = P.lv || {}; P.lv[d.id] = todayStr(); savePrefs();
+          if (data != null && $("vc")) $("vc").textContent = ar(data); const sp = vb.querySelector("span"); if (sp) sp.textContent = "زرت" + (f ? "ها" : "ه") + " ✓"; vb.classList.add("on"); close(); treeToast(d, "v"); }
+        catch (x) { vr.disabled = false; toast("تعذّر الحفظ، تأكد من الإنترنت"); } }; }); };
   const ab = $("ab"); if (ab) ab.onclick = async () => { ab.disabled = true; try { const { data, error } = await sb.rpc("add_azaa", { did: d.id, dev: P.dev }); if (error) throw error;
     P.azd = P.azd || {}; P.azd[d.id] = 1; savePrefs(); $("ac").textContent = ar(data); ab.innerHTML = "&#10003; عزّيت"; toast("أحسن الله عزاءكم وعظّم أجركم"); } catch (x) { ab.disabled = false; toast("تعذّر الحفظ، تأكد من الإنترنت"); } };
   const tb = S().tasbih, tsb = $("tsb"); if (tsb && tb) { const N = +tb.n || 100; tsb.onclick = () => { P.tsb = P.tsb || {}; P.tsb[d.id] = ((P.tsb[d.id] || 0) + 1); savePrefs(); const c = P.tsb[d.id] % N; $("tsn").textContent = ar(c === 0 ? N : c); tsb.style.background = `conic-gradient(var(--au) 0 ${c === 0 ? 100 : Math.round(c / N * 100)}%,var(--line) 0)`; if (navigator.vibrate) navigator.vibrate(c === 0 ? [40, 60, 40] : 12); if (c === 0) { toast("تقبّل الله، أُهدي ثوابها"); tgAdd(d); } };
