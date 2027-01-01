@@ -1275,6 +1275,7 @@ html[data-th=n] .thxc{background:#2a2414;border-color:#4a4128}html[data-th=n] .t
 .gfh{text-align:center;background:linear-gradient(135deg,#0F3D2E,#1B6B4A);color:#fff;border-radius:22px;padding:18px 14px;margin-top:6px}.gfh small{color:#E9C87A}.gfh b{display:block;font-size:3.2em;color:#FFE28A;line-height:1.15}.gfh span{font-size:.9em;color:#d6e6de}
 .gfg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 6px}.gfg div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 2px;text-align:center}.gfg b{display:block;font-size:1.25em;color:var(--ink)}.gfg span{font-size:.72em;color:var(--mut)}
 .gfa{font-size:.9em;margin-top:10px}.gfa b{color:var(--gink)}
+.cdst{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}.cdst button{font:inherit;font-size:.8em;border:1.5px solid var(--line);border-radius:16px;padding:5px 12px;background:var(--card);color:var(--ink)}.cdst button.on{background:#0F3D2E;color:#FFE28A;border-color:#0F3D2E}
 .glwm .gln small{display:block;font-size:.88em;font-weight:400;opacity:.85}.glwm .gln small.glx{font-size:.8em;opacity:.7}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -1767,7 +1768,7 @@ V.d = id => { const d = DB.list.find(x => x.id === id); if (!d) return ["غير 
   ${bo ? `<div class="bout"><span aria-hidden="true">&#127759;</span><div><small>مكان الدفن</small><b>${f ? "دُفنت" : "دُفن"} في ${e(bo)}</b></div></div>` : `<div class="dchp"><span>عنك – العليوات</span>${d.zone ? `<span>${e(zoneName(d.zone))}</span>` : ""}${d.grave ? `<span>${e(graveLbl(d))}</span>` : ""}${loc ? `<button class="ok" data-go="map-${e(d.id)}">&#128205; عرض الموقع${gridPos(d) ? "" : " · " + st[0]}</button>` : `<button data-go="req-${e(d.id)}">&#128205; طلب إضافة الموقع</button>`}</div>`}
   ${!bo && d.desc && d.desc.trim() !== zoneName(d.zone) ? `<p style="margin:10px 0 0;text-align:start">${e(d.desc)}</p>` : ""}<div class="spkp" id="spkp" hidden aria-live="polite"><div class="spkw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b>يقرأ الحين…</b><p id="spkt"></p><button type="button" class="btn" id="spks" style="min-height:36px">&#9208; إيقاف</button></div></div>${bo ? "" : glCard(d)}
   ${canPh(d) ? ((P.phs || {})[d.id] ? `<p class="phsent">&#128247; وصلتنا صورتك ${d.title === "الطفل" ? "له" : "له"} · بتطلع بعد المراجعة &#129293;</p>` : `<div class="phask"><b>ما عندنا صورة ${lh} &#129293;</b><span>إذا عندك صورة ${lh}، أرسلها · وبعد المراجعة تطلع في صفحته</span><button class="btn p w" data-pha="${e(d.id)}">&#128247; أرسل صورته</button></div>`) : ""}
-  ${n0 != null && n0 >= 0 && n0 <= 40 ? `<button class="btn w nshr" id="nshr">&#128228; مشاركة النعي</button><button class="btn w thxb" data-thx="${e(d.id)}">&#129293; بطاقة شكر وعرفان</button>` : ""}
+  ${n0 != null && n0 >= 0 && n0 <= 40 ? `<button class="btn w nshr" id="nshr">&#128228; مشاركة النعي</button><button class="btn w thxb" data-thx="${e(d.id)}">&#129293; بطاقة شكر وعرفان</button><button class="btn w tzb" data-tz="${e(d.id)}">&#128330;&#65039; أرسل تعزيتك</button>` : ""}
   ${funList().includes(d) ? funCard(d) : funPend().includes(d) ? funPendCard(d, 1) : ""}${admin && (d.funeralAt || (daysAgo(d) != null && daysAgo(d) >= 0 && daysAgo(d) <= 7)) ? `<div class="fnad"><small>يظهر لك كمسؤول بس</small><div><button class="btn p" data-fned="${e(d.id)}">&#9201;&#65039; تعديل التشييع</button><button class="btn w" data-aedit="${e(d.id)}">&#9999;&#65039; كل البيانات</button></div></div>` : ""}${annBan(d)}
   <div class="fbx"><b>${occ ? `&#129293; ${occ} ${f ? "لرحيلها" : "لرحيله"}` : `أهدِ ${lh} الفاتحة`}</b><small id="ftd">${occ && d.occNote ? "&#128205; " + e(d.occNote) : "&nbsp;"}</small><p class="rdn" id="rdn" hidden aria-live="polite"></p><a class="btn au" href="#f-${e(d.id)}">&#128214; اقرأ ${lh} الفاتحة</a>${occ && d.occUrl ? `<a class="btn w" style="margin-top:8px" href="${e(d.occUrl)}" target="_blank" rel="noopener">&#128205; موقع المناسبة</a>` : ""}</div>${deathG(d) ? `<button class="btn w calb" data-cal="${e(d.id)}">&#128197; أضف السنوية لتقويمي</button>` : ""}
   <div class="card ahd"><div class="ahh"><b>أهدِ ${lh}</b><span>اضغط على العمل</span></div>
@@ -2521,7 +2522,7 @@ AP.texts = el => { const s = S(); el.innerHTML = `  <h2>الإهداء (آخر �
   <div class="card"><p class="note" style="margin:0 0 8px">كل سطر فقرة. إذا بدأ النص بكلمة «إهداء» تطلع بالذهبي. وإذا تركته فاضي ما يطلع الإهداء.</p><textarea class="inp" id="t_ded" style="min-height:110px">${e(dedTxt())}</textarea>
   <div class="btns" style="margin-top:8px"><button type="button" class="btn p" id="dedsv">حفظ الإهداء</button><button type="button" class="btn" id="dedrs">النص الأصلي</button></div></div>
   <h2>خلفية بطاقة النعي والذكرى</h2>
-  <div class="card"><p class="note" style="margin:0 0 8px">صورة طولية (1080×1350) بخلفية غامقة وبدون كتابة، والتطبيق يكتب الاسم والتاريخ فوقها.</p>
+  <div class="card"><label class="l" for="cstd">التصميم الافتراضي للبطاقة</label><select class="inp" id="cstd">${CST.map(([k, t]) => `<option value="${k}"${(s.cardStyle || "d") === k ? " selected" : ""}>${t}</option>`).join("")}</select><p class="note" style="margin:6px 0 8px">الناس يقدرون يبدلون التصميم بأنفسهم قبل المشاركة. والخلفية تحت تنطبق على التصميم «الحالي» بس: صورة 1080×1920 فاتحة وبدون كتابة.</p>
   ${s.cardBg ? `<img src="${e(pub(s.cardBg))}" alt="الخلفية الحالية" style="width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-bottom:8px">` : `<p class="note">حاليًا: التصميم الافتراضي (أخضر بإطار ذهبي)</p>`}
   <div class="btns"><label class="btn p" style="cursor:pointer">رفع خلفية<input type="file" id="cbg" accept="image/*" hidden></label>${s.cardBg ? `<button type="button" class="btn" id="cbgx">رجوع للافتراضي</button>` : ""}</div></div>
 <form id="tf" novalidate>
@@ -2952,14 +2953,107 @@ async function shareCard(d) { toast("جاري تجهيز البطاقة…");
     const tx = qrc ? W / 2 + 90 : W / 2; x.textAlign = "center"; wrap(fem ? "اقرأ لها الفاتحة" : "اقرأ له الفاتحة", fy + 66, 42, 700, "#14543A", null, 56, 520, tx); wrap((qrc ? "امسح الباركود · " : "") + location.host, fy + 126, 30, 400, "#8A6420", null, 44, 520, tx);
     x.font = F(26); x.fillStyle = "#A99670"; x.fillText("مَثوى · غابوا وما غاب ذكرهم · عنك | العليوات", W / 2, H - 70);
     return c; };
-  const blobOf = cvBlob;
-  let H, blob, OF = 0; try { const e0 = draw(false, 2600).endY; H = Math.max(1920, Math.ceil(e0 + 360)); OF = Math.max(0, Math.round((H - 360 - e0) / 3)); } catch (er) { return shareFail(d, 1, er); }
-  try { blob = await blobOf(draw(true, H, OF)); } catch (er) { blob = null; } if (!blob) { try { blob = await blobOf(draw(false, H, OF)); } catch (er) { return shareFail(d, 2, er); } } if (!blob) return shareFail(d, 3, "blob");
-  const url = URL.createObjectURL(blob), file = new File([blob], "mathwa.jpg", { type: "image/jpeg" }), link = appLink() + "/#d-" + d.id;
-  sheet(`<p style="font-size:1.1em;font-weight:700;margin:0 0 8px">${mem ? "بطاقة ذكرى" : "بطاقة النعي"}</p><img src="${url}" alt="بطاقة نعي ${e(dispName(d))}" style="width:100%;max-height:52vh;object-fit:contain;border-radius:12px">
-    <div class="btns"><button class="btn p" id="shs">مشاركة</button><a class="btn" href="${url}" download="mathwa.jpg">حفظ الصورة</a></div><button class="btn w" style="margin-top:8px" data-x>إغلاق</button>`, w => {
+  const blobOf = cvBlob, kit = { ph, qrc, logo, majT, mem, fem };
+  const mk = async st => { if (st !== "d") { let b = null; try { b = await blobOf(oDraw(st, d, kit, true)); } catch (er) {} if (!b) b = await blobOf(oDraw(st, d, kit, false)); return b; }
+    const e0 = draw(false, 2600).endY, H = Math.max(1920, Math.ceil(e0 + 360)), OF = Math.max(0, Math.round((H - 360 - e0) / 3)); let b = null; try { b = await blobOf(draw(true, H, OF)); } catch (er) {} if (!b) b = await blobOf(draw(false, H, OF)); return b; };
+  let st = CST.some(z => z[0] === P.cardSt) ? P.cardSt : (CST.some(z => z[0] === S().cardStyle) ? S().cardStyle : "d"), blob;
+  try { blob = await mk(st); } catch (er) { return shareFail(d, 2, er); } if (!blob) return shareFail(d, 3, "blob");
+  let url = URL.createObjectURL(blob), file = new File([blob], "mathwa.jpg", { type: "image/jpeg" }); const link = appLink() + "/#d-" + d.id;
+  sheet(`<p style="font-size:1.1em;font-weight:700;margin:0 0 8px">${mem ? "بطاقة ذكرى" : "بطاقة النعي"}</p><div class="cdst">${CST.map(([k, t]) => `<button type="button" data-cst="${k}" class="${k === st ? "on" : ""}">${t}</button>`).join("")}</div><img id="cdim" src="${url}" alt="بطاقة نعي ${e(dispName(d))}" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;transition:opacity .2s">
+    <div class="btns"><button class="btn p" id="shs">مشاركة</button><a class="btn" id="cdsv" href="${url}" download="mathwa.jpg">حفظ الصورة</a></div><button class="btn w" style="margin-top:8px" data-x>إغلاق</button>`, w => {
+    w.querySelectorAll("[data-cst]").forEach(bt => bt.onclick = async () => { if (bt.dataset.cst === st) return; st = bt.dataset.cst; P.cardSt = st; savePrefs(); w.querySelectorAll("[data-cst]").forEach(z => z.classList.toggle("on", z === bt)); const im = w.querySelector("#cdim"); im.style.opacity = .35;
+      try { const b2 = await mk(st); if (b2) { URL.revokeObjectURL(url); url = URL.createObjectURL(b2); file = new File([b2], "mathwa.jpg", { type: "image/jpeg" }); im.src = url; w.querySelector("#cdsv").href = url; } } catch (z) { toast("تعذّر تجهيز هذا التصميم"); } im.style.opacity = 1; });
     w.querySelector("#shs").onclick = async () => { if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: link }); } catch (z) {} }
       else location.href = "https://wa.me/?text=" + encodeURIComponent(dispName(d) + "\n" + link); }; }); }
+const CST = [["d", "الحالي"], ["a", "أبيض وأسود"], ["b", "أسود وذهبي"], ["c", "أسود بإطار"]];
+const VQ1 = "يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً", VB1 = "بسم الله الرحمن الرحيم", IL1 = "إنا لله وإنا إليه راجعون";
+function cvKit(x, W) { const F = (sz, w, fam) => `${w || 400} ${sz}px ${fam || '"IBM Plex Sans Arabic", sans-serif'}`;
+  const lines = (t, sz, w, fam, mw) => { x.font = F(sz, w, fam); const out = []; String(t).split("\n").forEach(par => { const ws = par.split(" "); let ln = ""; ws.forEach(wd => { const ts = ln ? ln + " " + wd : wd; if (x.measureText(ts).width > mw && ln) { out.push(ln); ln = wd; } else ln = ts; }); if (ln) out.push(ln); }); return out; };
+  const wrap = (t, y, sz, w, col, fam, lh, mw, cx) => { const ls = lines(t, sz, w, fam, mw || 860); x.font = F(sz, w, fam); x.fillStyle = col; const L = lh || sz * 1.5; ls.forEach((l, i) => x.fillText(l, cx || W / 2, y + i * L)); return y + ls.length * L; };
+  const rr = (X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
+  const orn = (cx, cy, sx, sy, col, k) => { x.save(); x.translate(cx, cy); x.scale(sx * (k || 1), sy * (k || 1)); x.strokeStyle = col; x.lineWidth = 2.6; x.lineCap = "round"; x.beginPath(); x.moveTo(0, 62); x.lineTo(0, 24); x.quadraticCurveTo(0, 0, 24, 0); x.lineTo(62, 0); x.stroke(); x.beginPath(); x.moveTo(12, 62); x.lineTo(12, 32); x.quadraticCurveTo(12, 12, 32, 12); x.lineTo(62, 12); x.stroke(); x.fillStyle = col; x.beginPath(); x.arc(30, 30, 4, 0, Math.PI * 2); x.fill(); x.beginPath(); x.moveTo(40, 52); x.quadraticCurveTo(50, 30, 70, 40); x.quadraticCurveTo(50, 40, 40, 52); x.fill(); x.restore(); };
+  const div = (y, col, w2) => { const g = x.createLinearGradient(W / 2 - (w2 || 220), 0, W / 2 + (w2 || 220), 0); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.5, col); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(W / 2 - (w2 || 220), y - 1.5, 2 * (w2 || 220), 3); x.save(); x.translate(W / 2, y); x.rotate(Math.PI / 4); x.strokeStyle = col; x.lineWidth = 2; x.strokeRect(-7, -7, 14, 14); x.restore(); };
+  return { F, lines, wrap, rr, orn, div }; }
+function cvQR(x, K, W, fy, k, col, sub, txt) { if (k.qrc) { x.fillStyle = "#fff"; K.rr(W / 2 - 290, fy, 170, 170, 16); x.fill(); try { x.drawImage(k.qrc, W / 2 - 282, fy + 8, 154, 154); } catch (z) {} } const tx = k.qrc ? W / 2 + 80 : W / 2;
+  K.wrap(txt, fy + 62, 40, 700, col, null, 52, 480, tx); K.wrap((k.qrc ? "امسح الباركود · " : "") + location.host, fy + 118, 27, 400, sub, null, 40, 480, tx); }
+function oDraw(st, d, k, withPh) { const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"), K = cvKit(x, W);
+  x.direction = "rtl"; x.textAlign = "center"; x.textBaseline = "middle";
+  const fem = k.fem, mem = k.mem, nm = fullName(d), ttl = d.title || "", g = deathG(d), dt = [d.dateH || (g ? hij(Date.parse(g + "T12:00:00Z")) : ""), g ? gre(Date.parse(g + "T12:00:00Z")) : ""].filter(Boolean).join("  ·  ");
+  const info = []; if (!mem && d.funeral) info.push(["التشييع", d.funeral]); if (!mem && d.azaa) info.push(["مجلس العزاء", d.azaa + (k.majT ? " · " + k.majT : "")]);
+  const rh = fem ? "رحم الله من أهدى لروحها سورة الفاتحة" : "رحم الله من أهدى لروحه سورة الفاتحة", qt = fem ? "اقرأ لها الفاتحة" : "اقرأ له الفاتحة", MQ = '"MQ", "Amiri", serif';
+  const photo = (cy, r, ringIn, ringOut, gray) => { x.save(); x.beginPath(); x.arc(W / 2, cy, r, 0, Math.PI * 2); x.fillStyle = "#d9d9d9"; x.fill();
+    if (withPh && k.ph) { x.clip(); const s2 = Math.max(2 * r / k.ph.width, 2 * r / k.ph.height), w = k.ph.width * s2, h = k.ph.height * s2; let src = k.ph;
+      if (gray) { try { const t = document.createElement("canvas"); t.width = Math.round(w); t.height = Math.round(h); const tx = t.getContext("2d"); tx.drawImage(k.ph, 0, 0, t.width, t.height); const id = tx.getImageData(0, 0, t.width, t.height), p = id.data; for (let i = 0; i < p.length; i += 4) { const v = p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11; p[i] = p[i + 1] = p[i + 2] = v; } tx.putImageData(id, 0, 0); src = t; } catch (z) {} }
+      x.drawImage(src, W / 2 - w / 2, cy - h / 2, w, h); } x.restore();
+    x.beginPath(); x.arc(W / 2, cy, r + 6, 0, Math.PI * 2); x.strokeStyle = ringIn; x.lineWidth = 12; x.stroke(); x.beginPath(); x.arc(W / 2, cy, r + 14, 0, Math.PI * 2); x.strokeStyle = ringOut; x.lineWidth = 5; x.stroke(); };
+  if (st === "a") { x.fillStyle = "#111"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff"; x.fillRect(24, 24, W - 48, H - 48);
+    x.fillStyle = "#111"; x.beginPath(); x.moveTo(24, 24); x.lineTo(W - 24, 24); x.lineTo(W - 24, 520); x.quadraticCurveTo(W / 2, 700, 24, 520); x.closePath(); x.fill();
+    x.strokeStyle = "#cfcfcf"; x.lineWidth = 10; x.beginPath(); x.moveTo(24, 566); x.quadraticCurveTo(W / 2, 752, W - 24, 566); x.stroke();
+    let y = K.wrap(VB1, 150, 38, 400, "rgba(255,255,255,.8)"); y = K.wrap(VQ1, y + 24, 54, 400, "#fff", MQ, 86, 880);
+    y = Math.max(y + 40, 760); y = K.wrap(T0(fem) + (ttl ? " " + ttl : "") + ":", y, 48, 700, "#111", null, 66, 900);
+    const ls = K.lines(nm, 84, 700, null, 840); x.font = K.F(84, 700); const bw = Math.min(W - 120, Math.max(...ls.map(l => x.measureText(l).width)) + 110), bh = ls.length * 108 + 50; x.fillStyle = "#111"; K.rr(W / 2 - bw / 2, y + 20, bw, bh, 26); x.fill(); ls.forEach((l, i) => { x.fillStyle = "#fff"; x.fillText(l, W / 2, y + 20 + 25 + 54 + i * 108); }); y += bh + 70;
+    y = K.wrap(mem ? (fem ? "الفاتحة لروحها" : "الفاتحة لروحه") : rh, y, 44, 700, "#111", null, 62);
+    if (dt) y = K.wrap(dt, y + 10, 34, 400, "#555");
+    info.forEach(([t, b2]) => { y = K.wrap(t + ": " + b2, y + 16, 38, 400, "#222", null, 56, 900); });
+    if (y < H - 470) K.wrap(IL1, H - 400, 50, 700, "#111");
+    cvQR(x, K, W, H - 300, k, "#111", "#555", qt); return c; }
+  if (st === "b") { const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#1e1e1e"); gr.addColorStop(1, "#0b0b0b"); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "#B8913C"; x.lineWidth = 3; x.strokeRect(70, 70, W - 140, H - 140); [[52, 52, 1, 1], [W - 52, 52, -1, 1], [52, H - 52, 1, -1], [W - 52, H - 52, -1, -1]].forEach(([a, b2, sx, sy]) => K.orn(a, b2, sx, sy, "#C9A24A", 1.5));
+    x.save(); x.translate(130, 130); x.rotate(-Math.PI / 4); x.fillStyle = "#000"; x.fillRect(-320, -46, 640, 92); x.fillStyle = "#555"; x.fillRect(-320, -46, 640, 5); x.fillRect(-320, 41, 640, 5); x.restore();
+    let y = K.wrap(VB1, 210, 36, 400, "#C9A24A"); y = K.wrap(VQ1, y + 22, 50, 400, "#E9C87A", MQ, 82, 860); K.div(y + 20, "#C9A24A"); y += 80;
+    y = K.wrap(T0(fem), y, 42, 400, "#dddddd"); y = K.wrap((ttl ? ttl + " " : "") + nm, y + 20, 76, 700, "#ffffff", null, 96, 860);
+    photo(y + 40 + 170, 170, "#2a2a2a", "#B8913C", true); y += 40 + 340 + 80;
+    if (mem) y = K.wrap(fem ? "الفاتحة لروحها" : "الفاتحة لروحه", y, 46, 700, "#E9C87A");
+    info.forEach(([t, b2]) => { y = K.wrap(t + ": " + b2, y, 40, 600, "#E9C87A", null, 60, 880) + 6; });
+    if (dt) y = K.wrap(dt, y + 6, 32, 400, "#a8a8a8"); K.div(y + 30, "#C9A24A", 180); y = K.wrap(rh, y + 80, 34, 400, "#bbbbbb");
+    cvQR(x, K, W, H - 320, k, "#E9C87A", "#aaaaaa", qt); return c; }
+  x.fillStyle = "#141414"; x.fillRect(0, 0, W, H); x.fillStyle = "rgba(255,255,255,.035)"; for (let yy = 0; yy < H; yy += 9) for (let xx = (yy / 9) % 2 ? 4 : 0; xx < W; xx += 9) x.fillRect(xx, yy, 1.6, 1.6);
+  x.strokeStyle = "#C9A24A"; x.lineWidth = 5; x.strokeRect(40, 40, W - 80, H - 80); [[70, 70, 1, 1], [W - 70, 70, -1, 1], [70, H - 70, 1, -1], [W - 70, H - 70, -1, -1]].forEach(([a, b2, sx, sy]) => K.orn(a, b2, sx, sy, "#C9A24A", 1.9));
+  let y = K.wrap(VB1, 250, 38, 400, "#C9A24A"); y = K.wrap(VQ1, y + 22, 50, 400, "#E9C87A", MQ, 82, 820);
+  y = K.wrap((fem ? "توفيت إلى رحمة الله تعالى" : "توفي إلى رحمة الله تعالى") + "\n" + (fem ? "المغفور لها بإذن الله" : "المغفور له بإذن الله"), y + 50, 46, 400, "#EDE3C8", null, 72);
+  { const t = (ttl ? ttl + " " : "") + nm, ls = K.lines(t, 70, 700, null, 800); x.font = K.F(70, 700); const bw = Math.min(W - 160, Math.max(...ls.map(l => x.measureText(l).width)) + 130), bh = ls.length * 92 + 48; x.fillStyle = "#F3ECDD"; K.rr(W / 2 - bw / 2, y + 40, bw, bh, bh / 2); x.fill(); x.strokeStyle = "#C9A24A"; x.lineWidth = 4; x.stroke(); ls.forEach((l, i) => { x.fillStyle = "#111"; x.fillText(l, W / 2, y + 40 + 24 + 46 + i * 92); }); y += 40 + bh + 60; }
+  if (mem) y = K.wrap(fem ? "الفاتحة لروحها" : "الفاتحة لروحه", y, 48, 700, "#E9C87A");
+  if (!mem && d.azaa) y = K.wrap("تُقبل التعازي في " + d.azaa + (k.majT ? "\n" + k.majT : ""), y, 42, 400, "#EDE3C8", null, 66, 860);
+  if (!mem && d.funeral) y = K.wrap("التشييع: " + d.funeral, y + 10, 40, 400, "#EDE3C8", null, 62, 860);
+  if (dt) y = K.wrap(dt, y + 10, 32, 400, "#a49c8a"); if (y < H - 520) K.wrap("عظّم الله أجوركم", Math.max(y + 80, H - 470), 64, 700, "#E9C87A");
+  cvQR(x, K, W, H - 320, k, "#E9C87A", "#aaaaaa", qt); return c; }
+const T0 = fem => fem ? "انتقلت إلى رحمة الله تعالى" : "انتقل إلى رحمة الله تعالى";
+/* ----- بطاقة التعزية ----- */
+function tazForm(d, o0) { o0 = o0 || {}; const fam = String(d.family || "").trim(), fem = d.gender === "f";
+  sheet(`<p style="font-size:1.1em;font-weight:700;margin:0 0 4px;text-align:center">&#128330;&#65039; بطاقة تعزية</p><p class="note" style="text-align:center;margin:0 0 8px">في وفاة ${e(dispName(d))}</p><div style="text-align:start">
+   <label class="l" for="tz_f">اسمك أو اسم جهتك (المعزّي) *</label><textarea class="inp" id="tz_f" rows="2" maxlength="120" placeholder="مثال: فلان بن فلان آل فلان وأبناؤه">${e(P.tzf || "")}</textarea>
+   <label class="l" for="tz_t">إلى</label><input class="inp" id="tz_t" maxlength="90" value="${o0.t != null ? e(o0.t) : fam ? e("أسرة " + fam) : ""}" placeholder="مثال: أسرة آل فلان">
+   <label class="l" for="tz_s">ويخصّون بالعزاء (اختياري)</label><textarea class="inp" id="tz_s" rows="3" maxlength="200" placeholder="مثال: ${fem ? "زوجها وأبناءها وإخوانها" : "والدة الفقيد وإخوانه وأخواته"}">${e(o0.s || "")}</textarea>
+   <p class="l" style="margin-top:10px">الشكل</p><div class="cdst"><button type="button" data-tzs="g" class="on">رمادي كلاسيكي</button><button type="button" data-tzs="e">بألوان مَثوى</button></div></div>
+   <button class="btn p w" id="tz_go" style="margin-top:12px">جهّز البطاقة</button><p class="note" id="tz_er" style="color:#a33;text-align:center"></p>`, (w, close) => {
+    let st = P.tzs === "e" ? "e" : "g"; w.querySelectorAll("[data-tzs]").forEach(b => { b.classList.toggle("on", b.dataset.tzs === st); b.onclick = () => { st = b.dataset.tzs; w.querySelectorAll("[data-tzs]").forEach(z => z.classList.toggle("on", z === b)); }; });
+    w.querySelector("#tz_go").onclick = async () => { const o = { f: w.querySelector("#tz_f").value.trim(), t: w.querySelector("#tz_t").value.trim(), s: w.querySelector("#tz_s").value.trim() }; if (o.f.length < 3) { w.querySelector("#tz_er").textContent = "اكتب اسم المعزّي"; return; }
+      P.tzf = o.f; P.tzs = st; savePrefs(); close(); tazShow(d, o, st); }; }); }
+async function tazShow(d, o, st) { toast("جاري تجهيز البطاقة…"); try { await tmo(Promise.all(['400 40px "IBM Plex Sans Arabic"', '700 60px "IBM Plex Sans Arabic"', '50px "MQ"'].map(f => document.fonts.load(f))), 2000); } catch (z) {}
+  const img = (src) => new Promise(res => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  const logo = await tmo(img(LOGO_SRC), 2000).catch(() => null);
+  const qrc = await tmo(new Promise(res => { try { qrLib(() => { try { const dv = document.createElement("div"); new QRCode(dv, { text: dLink(d), width: 320, height: 320, colorDark: "#14543A", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M }); setTimeout(() => res(dv.querySelector("canvas") || dv.querySelector("img")), 60); } catch (z) { res(null); } }); } catch (z) { res(null); } }), 3500).catch(() => null);
+  let blob = null; try { blob = await cvBlob(tzDraw(st, d, o, { logo, qrc })); } catch (er) {} if (!blob) return toast("تعذّر تجهيز البطاقة");
+  const url = URL.createObjectURL(blob), file = new File([blob], "mathwa-taziya.jpg", { type: "image/jpeg" });
+  sheet(`<p style="font-size:1.1em;font-weight:700;margin:0 0 8px">بطاقة التعزية</p><img src="${url}" alt="بطاقة تعزية" style="width:100%;max-height:52vh;object-fit:contain;border-radius:12px"><div class="btns"><button class="btn p" id="tzsh">مشاركة</button><a class="btn" href="${url}" download="mathwa-taziya.jpg">حفظ الصورة</a></div><button class="btn w" style="margin-top:8px" id="tzed">تعديل</button>`, (w, close) => {
+    w.querySelector("#tzsh").onclick = async () => { if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (z) {} } else toast("احفظ الصورة وأرسلها"); };
+    w.querySelector("#tzed").onclick = () => { close(); setTimeout(() => tazForm(d, o), 250); }; }); }
+function tzDraw(st, d, o, k) { const W = 1080, H = 1920, gry = st === "g", ink = gry ? "#111" : "#0F3D2E", ink2 = gry ? "#111" : "#1B6B4A", mut = gry ? "#444" : "#8a6a14", mut2 = gry ? "#555" : "#7a6c52", ln = gry ? "#111" : "#C9A24A", fem = d.gender === "f";
+  const one = (sc, off) => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"), K = cvKit(x, W); x.direction = "rtl"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = gry ? "#ffffff" : "#FBF7EE"; x.fillRect(0, 0, W, H); x.strokeStyle = ln; x.lineWidth = 5; x.strokeRect(70, 70, W - 140, H - 140); x.lineWidth = 2; x.strokeRect(54, 54, W - 108, H - 108);
+    let y = 120; if (k.logo) { const lw = 130, lh = lw * k.logo.height / k.logo.width; if (gry) { x.fillStyle = "#111"; K.rr(W / 2 - lw / 2 - 22, y - 14, lw + 44, lh + 28, 20); x.fill(); x.fillStyle = "#fff"; K.rr(W / 2 - lw / 2 - 6, y - 4, lw + 12, lh + 8, 14); x.fill(); } x.drawImage(k.logo, W / 2 - lw / 2, y, lw, lh); y += lh + 50; } else y += 40; y += off || 0;
+    const Z = n => Math.round(n * sc);
+    y = K.wrap(IL1, y + Z(10), Z(56), 400, ink, '"MQ", "Amiri", serif', Z(80));
+    y = K.wrap("يتقدّم", y + Z(24), Z(38), 400, mut); y = K.wrap(o.f, y + Z(8), Z(64), 700, ink, null, Z(86), 860);
+    y = K.wrap("بخالص العزاء والمواساة" + (o.t ? " إلى" : ""), y + Z(18), Z(38), 400, mut); if (o.t) y = K.wrap(o.t, y + Z(8), Z(56), 700, ink2, null, Z(76), 860);
+    K.div(y + Z(30), ln, 160); y += Z(70);
+    y = K.wrap("في وفاة", y, Z(38), 400, mut); y = K.wrap(fem ? "المغفور لها بإذن الله تعالى" : "المغفور له بإذن الله تعالى", y + Z(4), Z(32), 400, mut2);
+    y = K.wrap((d.title ? d.title + " " : "") + fullName(d), y + Z(10), Z(68), 700, ink, null, Z(90), 880);
+    if (o.s) { y = K.wrap("ويخصّون بالعزاء", y + Z(26), Z(38), 400, mut); y = K.wrap(o.s, y + Z(8), Z(46), 700, ink2, null, Z(70), 860); }
+    cvQR(x, K, W, H - 290, k, ink, mut2, fem ? "اقرأ لها الفاتحة" : "اقرأ له الفاتحة"); c.endY = y; return c; };
+  for (const sc of [1, .92, .84, .76]) { const c0 = one(sc, 0); if (c0.endY < H - 340 || sc === .76) { const off = Math.max(0, Math.min(260, Math.round((H - 360 - c0.endY) / 2))); return off > 20 ? one(sc, off) : c0; } } }
+document.addEventListener("click", ev => { const b = ev.target && ev.target.closest && ev.target.closest("[data-tz]"); if (!b) return; const d = DB.list.find(z => z.id === b.dataset.tz); if (d) tazForm(d); });
+document.addEventListener("change", async ev => { if (!ev.target || ev.target.id !== "cstd") return; try { await saveSettings({ cardStyle: ev.target.value }); toast("تم حفظ التصميم ✓"); } catch (x) { toast("تعذّر الحفظ"); } });
 
 /* ----- القبلة ----- */
 const KAABA = [21.4225, 39.8262];
@@ -2981,7 +3075,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2027-01-01a";
+const BUILD = "2027-01-01b";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
