@@ -1293,6 +1293,15 @@ html[data-th=n] .thxc{background:#2a2414;border-color:#4a4128}html[data-th=n] .t
 .sepv{font-style:normal;opacity:.45;font-weight:300;margin:0 .12em}
 .dsho.vrec{background:#14473A;border-color:#14473A}.dsho.vrec b{color:#FFE28A}.dsho.vrec small{color:#d8e6dd}.dsho.vrec i,.dsho.vrec em{color:#FFE28A}.dsho.vrec:disabled{opacity:.75;cursor:default}.ahd .aht.on{border:2px solid #C9A24A}
 .bnx,.ocg,[data-gs],.gltm,.ptlink{position:relative}.bnx::after,.ocg::after,[data-gs]::after,.gltm::after,.ptlink::after{content:"";position:absolute;inset:-9px}
+.dtw1{grid-template-columns:1fr}
+.dtabs button{display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;line-height:1.25}.dtabs button i{font-style:normal;font-size:1.25em}
+.dtabs{background:none;padding:0;gap:6px}.dtabs button{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 0}.dtabs button[aria-selected=true]{background:#14473A;border-color:#14473A;color:#FFE28A;box-shadow:none}
+.dtbg{position:absolute;top:-7px;left:-4px;background:#C9A24A;color:#fff;font-style:normal;font-size:.7em;border-radius:10px;padding:0 6px;min-width:18px;line-height:17px;text-align:center}
+#dc::after{content:" دعاء"}#tgc::after{content:" تسبيحة"}#vc::after{content:" هالأسبوع"}#dc::after,#tgc::after,#vc::after{font-size:.9em;opacity:.85}
+.hdb>span{font-size:1em}.hdb>span:first-child{font-size:1.5em}
+.dq2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dq2 button{display:flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid color-mix(in srgb,var(--au) 55%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--card) 88%,#F6E3B0),var(--card));border-radius:16px;padding:11px 6px;font:inherit;color:var(--ink);cursor:pointer}.dq2 i{font-style:normal;font-size:1.6em}.dq2 b{color:var(--gink)}.dq2 small{font-size:.76em;color:var(--mut,#8a8577)}
+.dqn{font-size:.8em;color:var(--mut,#8a7a5e);margin:10px 2px 4px}.dqc{display:flex;flex-wrap:wrap;gap:6px}.dqc button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:7px 13px;font:inherit;font-size:.92em;font-weight:700;color:var(--gink);cursor:pointer;min-height:38px}.dqc .mo{border-style:dashed;color:var(--au)}
+.dkh .dkt{display:block;color:var(--gink)}.dkh .note{margin:2px 0 6px}.dkz{text-align:center;color:var(--au);font-weight:700;margin:4px 0 8px}
 .glwm .gln small{display:block;font-size:.88em;font-weight:400;opacity:.85}.glwm .gln small.glx{font-size:.8em;opacity:.7}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -1800,13 +1809,15 @@ V.d = id => { const d = DB.list.find(x => x.id === id); if (!d) return ["غير 
   ${tb && tb.t ? `<div class="ahp" id="tsp" hidden><p class="read" style="margin:6px 0">${e(tb.t)}</p>${tb.s ? `<span class="src">${e(tb.s)}</span>` : ""}
     <button class="tsb" id="tsb" aria-label="اضغط للتسبيح" style="background:conic-gradient(var(--au) 0 ${Math.round((tl % N) / N * 100)}%,var(--line) 0)"><b id="tsn">${ar(tl % N)}</b><small>من ${ar(N)}</small></button><button class="btn" id="tsr" style="min-height:36px;margin-top:8px">تصفير</button></div>` : ""}</div>
   <button class="trc e" id="trb" aria-expanded="false"><span class="trs" id="trs"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="102" rx="38" ry="6" fill="#E9E1CC"/><path d="M60 102V72" stroke="#8B6B3D" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="11" ry="6" transform="rotate(-30 50 68)" fill="#A8D39A"/><ellipse cx="70" cy="66" rx="11" ry="6" transform="rotate(30 70 66)" fill="#A8D39A"/></svg></span><span class="trx"><b id="trn">&#127793; ${f ? "شجرتها" : "شجرته"} تنتظر أول ورقة</b><small id="trm">كن أول من يزرعها بفاتحة</small><span class="trp" id="trp" hidden><i id="trpi"></i></span><small class="trnx" id="trnx"></small></span><em>عرض ›</em></button><div class="card tree" id="tree" hidden>${treeSvg({})}</div>
-  <div class="dtwo"><button type="button" class="btn w" id="shm">&#128444;&#65039; بطاقات ومشاركة</button><button type="button" class="btn w" id="cnw2">&#9997;&#65039; اكتب تعزية</button></div>
+  <div class="dtwo dtw1"><button type="button" class="btn w" id="shm">&#128444;&#65039; بطاقات ومشاركة</button></div>
   ${n0 != null && n0 >= 0 && n0 <= 14 && ctHasShahid() ? `<a class="shln" href="#services" onclick="window._svcGo='shahid'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9813D" stroke-width="1.8" aria-hidden="true"><path d="M6 21V9a6 6 0 0 1 12 0v12Z"/><line x1="4" y1="21" x2="20" y2="21"/></svg><span>تحتاج شاهد للقبر؟</span><b>أرقام تهمّك ‹</b></a>` : ""}
   ${d.bio ? `<h2>نبذة عن${f ? "ها" : "ه"}</h2><div class="card bio">${e(d.bio)}</div>` : ""}
-  <div class="dtabs" role="tablist">${[["tz", "التعازي"], ["qr", "القرآن"], ["fm", "العائلة"], ["mo", "المزيد"]].map(([k2, t]) => `<button type="button" role="tab" data-dtab="${k2}" aria-selected="${(window._dTab || "tz") === k2}">${t}</button>`).join("")}</div>
+  <div class="dtabs" role="tablist">${[["tz", "التعازي", "&#128330;&#65039;"], ["qr", "القرآن", "&#128214;"], ["fm", "العائلة", "&#128106;"], ["mo", "المزيد", "&#8943;"]].map(([k2, t, ic]) => `<button type="button" role="tab" data-dtab="${k2}" aria-selected="${(window._dTab || "tz") === k2}"><i aria-hidden="true">${ic}</i>${t}<em class="dtbg" id="dtb-${k2}" ${k2 === "fm" && fc > 1 ? "" : "hidden"}>${k2 === "fm" && fc > 1 ? ar(fc) : ""}</em></button>`).join("")}</div>
   <div class="dtp" data-dtp="tz" ${(window._dTab || "tz") === "tz" ? "" : "hidden"}><div class="card"><b class="tbh">كتاب التعازي</b>${az ? `<div class="cnh"><span>قدّموا التعزية <b id="ac">…</b></span><button class="btn" id="ab" ${ad ? "disabled" : ""}>${ad ? "&#10003; عزّيت" : "&#129330; أحسن الله عزاءكم"}</button></div>` : ""}<div id="cnl"><p class="note" style="margin:0">جاري التحميل…</p></div><button class="btn w" style="margin-top:10px" id="cnw">&#9997;&#65039; اكتب تعزية أو دعاء</button></div></div>
   <div class="dtp" data-dtp="qr" ${window._dTab === "qr" ? "" : "hidden"}>
-  <button class="hdb" data-go="hd-${e(d.id)}"><span aria-hidden="true">&#128214;</span><span><b>أهدوا ${lh} من القرآن</b><small>جزء أو سورة · وشاركها في سناب وواتساب</small></span><em>&#8249;</em></button><div class="card"><span class="note">الختمة الجماعية</span><b class="big" id="kc" style="font-size:1.3em">…</b><button class="btn w" data-go="kh-${e(d.id)}" style="min-height:40px">احجز جزء</button></div></div>
+  <div class="dq2"><button type="button" data-qh="s"><i aria-hidden="true">&#128214;</i><b>اقرأ سورة</b><small>سورة وحدة لروح${f ? "ها" : "ه"}</small></button><button type="button" data-qh="j"><i aria-hidden="true">&#128218;</i><b>اقرأ جزء</b><small>جزء من الثلاثين</small></button></div>
+  <p class="dqn">أو اختر سورة وابدأ على طول:</p><div class="dqc">${HDPOP.slice(0, 4).map(n => `<button type="button" data-qs="${n}">${e(qName(n))}</button>`).join("")}<button type="button" class="mo" data-qh="s">سورة ثانية ›</button></div>
+  <div class="card dkh"><b class="dkt">&#128255; الختمة الجماعية</b><p class="note">احجز جزء واقرأه، ونختم القرآن جميعًا لروح${f ? "ها" : "ه"}.</p><b class="big" id="kc" style="font-size:1.2em">…</b><p class="dkz" id="kz" hidden>كن أول من يحجز جزء في ختمت${f ? "ها" : "ه"} &#129293;</p><button class="btn p w" data-go="kh-${e(d.id)}" style="min-height:42px">احجز جزء</button></div></div>
   <div class="dtp" data-dtp="fm" ${window._dTab === "fm" ? "" : "hidden"}>${fc > 1 ? `<button class="card dfam" data-go="fm-${e(k)}"><span class="note">عائلة</span><b class="big" style="font-size:1.2em;color:var(--gink)">${e(k)}</b><small class="note">${ar(fc)} اسم في المقبرة ‹</small></button>` : `<p class="note" style="text-align:center;margin:10px 0">ما فيه أسماء ثانية من ${k ? "عائلة " + e(k) : "عائلته"} مسجلة في المقبرة.</p>`}
   ${relHtml(d)}</div>
   <div class="dtp" data-dtp="mo" ${window._dTab === "mo" ? "" : "hidden"}>
@@ -1820,8 +1831,9 @@ V.d = id => { const d = DB.list.find(x => x.id === id); if (!d) return ["غير 
   <button class="opr" id="edr"><i>&#9998;</i><span>طلب تعديل (الموقع، تصحيح، إخفاء)</span></button></div></div>`, () => {
   if ($("stn")) $("stn").querySelector("img").onclick = () => $("stn").classList.toggle("big");
   $("fv").onclick = () => remSheet(d); $("rem").onclick = () => remSheet(d); $("card").onclick = () => shareCard(d); $("shm").onclick = () => dShare(d);
-  $("cnw2").onclick = () => { dTab("tz"); setTimeout(() => { const c = $("cnw"); if (c) c.click(); }, 50); };
   app.querySelectorAll("[data-dtab]").forEach(b => b.onclick = () => dTab(b.dataset.dtab));
+  app.querySelectorAll("[data-qh]").forEach(b => b.onclick = () => { window._hdt = b.dataset.qh; go("hd-" + d.id); });
+  app.querySelectorAll("[data-qs]").forEach(b => b.onclick = () => hdGo(d, "s", +b.dataset.qs));
   if ($("dtipx")) $("dtipx").onclick = () => { P.dpTip = 1; savePrefs(); const t = $("dtip"); if (t) t.remove(); };
   if (window._trOpen === d.id) { window._trOpen = null; setTimeout(() => { const b = $("trb"); if (b && $("tree").hidden) b.click(); if (b) b.scrollIntoView({ block: "center", behavior: "smooth" }); }, 700); } if ($("nshr")) $("nshr").onclick = () => shareCard(d); $("edr").onclick = () => edReq(d);
   const tg = (b, p) => { const o = p.hidden; p.hidden = !o; b.setAttribute("aria-expanded", o); };
@@ -2707,7 +2719,7 @@ AP.stats = async el => { el.innerHTML = `<p class="empty">جاري التحمي�
 async function loadDeadExtras(d) { if (!sb) return;
   sb.rpc("fatiha_count", { did: d.id }).then(({ data }) => { if ($("fc")) $("fc").textContent = ar(data || 0); }, () => {});
   sb.rpc("tasbih_gift_count", { did: d.id }).then(({ data }) => { if ($("tgc")) $("tgc").textContent = ar(data || 0); }, () => {});
-  sb.from("khatma").select("juz,done").eq("deceased_id", d.id).then(({ data }) => { if ($("kc")) $("kc").textContent = `${ar((data || []).filter(k => k.done).length)} من ${ar(30)}`; }, () => {});
+  sb.from("khatma").select("juz,done").eq("deceased_id", d.id).then(({ data }) => { const L = data || [], dn = L.filter(k => k.done).length; if ($("kc")) { $("kc").textContent = `${ar(dn)} من ${ar(30)} جزء انقرى`; $("kc").hidden = !L.length; } if ($("kz")) $("kz").hidden = !!L.length; const bg = $("dtb-qr"); if (bg) { bg.textContent = L.length ? ar(L.length) : ""; bg.hidden = !L.length; } }, () => {});
   const fb = $("fb"); if (fb) fb.onclick = async () => { if ((P.fat || {})[d.id] === todayStr()) { go("s-1"); return; } fb.disabled = true;
     try { const { data, error } = await sb.rpc("add_fatiha", { did: d.id, dev: P.dev }); if (error) throw error; P.fat = Object.fromEntries(Object.entries(P.fat || {}).filter(([k, v]) => v === todayStr())); P.fat[d.id] = todayStr(); savePrefs();
       if ($("fc")) $("fc").textContent = ar(data); fb.innerHTML = "&#10003; اقرأ الفاتحة"; toast("تقبّل الله، اقرأ الفاتحة لروح" + (d.gender === "f" ? "ها" : "ه")); setTimeout(() => go("s-1"), 1200); }
@@ -3090,17 +3102,18 @@ function dShare(d) { const f = d.gender === "f", n0 = daysAgo(d), rec = n0 != nu
     w.querySelectorAll("[data-sho]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.sho; setTimeout(close, 0);
       if (k === "sc") shareCard(d); else if (k === "ln") { const t = dispName(d) + "\n" + lnk; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else location.href = "https://wa.me/?text=" + encodeURIComponent(t); } })); }); }
 const TRM = [10, 25, 50, 100, 200, 300, 500, 1000];
+const lvN = n => n === 1 ? "ورقة وحدة" : n === 2 ? "ورقتين" : ar(n) + (n >= 3 && n <= 10 ? " ورقات" : " ورقة");
 const trNext = t => TRM.find(m => m > t) || Math.ceil((t + 1) / 500) * 500;
 function trCard(d, data, tot) { const b = $("trb"); if (!b) return; const f = d.gender === "f", sh = f ? "شجرتها" : "شجرته", mh = f ? "محبينها" : "محبينه";
   b.classList.toggle("e", !tot);
   if (!tot) { $("trn").innerHTML = `&#127793; ${sh} تنتظر أول ورقة`; $("trm").textContent = "كن أول من يزرعها بفاتحة"; $("trp").hidden = true; $("trnx").textContent = ""; return; }
   const nx = trNext(tot), pv = [0].concat(TRM).filter(m => m <= tot).pop() || 0;
-  $("trs").innerHTML = treeSvg(data); $("trn").innerHTML = `&#127807; ${ar(tot)} ورقة في ${sh}`; $("trm").textContent = `من ${mh}، وكل عمل يطلّع ورقة`;
-  $("trp").hidden = false; $("trpi").style.width = Math.max(6, Math.round((tot - pv) / (nx - pv) * 100)) + "%"; $("trnx").innerHTML = `باقي ${ar(nx - tot)} ورقة وتكبر &#127795;`; }
+  $("trs").innerHTML = treeSvg(data); $("trn").innerHTML = `&#127807; ${lvN(tot)} في ${sh}`; $("trm").textContent = `من ${mh}، وكل عمل يطلّع ورقة`;
+  $("trp").hidden = false; $("trpi").style.width = Math.max(6, Math.round((tot - pv) / (nx - pv) * 100)) + "%"; $("trnx").innerHTML = `باقي ${lvN(nx - tot)} وتكبر &#127795;`; }
 async function treeToast(d, k) { const W = { f: ["&#128214;", "فاتحتك", "صارت", "بفاتحتك"], d: ["&#129330;", "دعاؤك", "صار", "بدعائك"], t: ["&#128255;", "تسبيحك", "صار", "بتسبيحك"], v: ["&#128332;", "زيارتك", "صارت", "بزيارتك"] }[k]; if (!W || !d) return;
   const f = d.gender === "f", sh = f ? "شجرتها" : "شجرته", mh = f ? "محبينها" : "محبينه"; let data = null, tot = 0;
   try { const r = sb ? await sb.rpc("tree_counts", { did: d.id }) : null; data = r && r.data; tot = ["f", "d", "k", "t", "v"].reduce((a, x) => a + (+(data || {})[x] || 0), 0); } catch (x) {}
-  const l2 = !tot ? "" : tot === 1 ? `&#127793; بدأت ${sh} ${W[3]}، وأنت أول من زرعها` : TRM.includes(tot) ? `&#127795; ${sh} كبرت، صار فيها ${ar(tot)} ورقة من ${mh}` : `&#127807; ${ar(tot)} ورقة من ${mh}`;
+  const l2 = !tot ? "" : tot === 1 ? `&#127793; بدأت ${sh} ${W[3]}، وأنت أول من زرعها` : TRM.includes(tot) ? `&#127795; ${sh} كبرت، صار فيها ${lvN(tot)} من ${mh}` : `&#127807; ${lvN(tot)} من ${mh}`;
   for (let i = 0; i < 300 && document.querySelector(".sheet"); i++) await new Promise(r => setTimeout(r, 400));
   let el = $("trst"); if (!el) { el = document.createElement("button"); el.id = "trst"; el.type = "button"; document.body.appendChild(el); }
   el.innerHTML = `<span class="tsv">${treeSvg(data || {})}</span><span class="tst"><b>${W[0]} ${W[1]} ${W[2]} ورقة في ${sh}</b>${l2 ? `<small>${l2}</small>` : ""}</span><em>عرض ›</em>`;
@@ -3135,7 +3148,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2027-01-01f";
+const BUILD = "2027-01-01g";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
