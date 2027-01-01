@@ -1302,6 +1302,7 @@ html[data-th=n] .thxc{background:#2a2414;border-color:#4a4128}html[data-th=n] .t
 .dq2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dq2 button{display:flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid color-mix(in srgb,var(--au) 55%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--card) 88%,#F6E3B0),var(--card));border-radius:16px;padding:11px 6px;font:inherit;color:var(--ink);cursor:pointer}.dq2 i{font-style:normal;font-size:1.6em}.dq2 b{color:var(--gink)}.dq2 small{font-size:.76em;color:var(--mut,#8a8577)}
 .dqn{font-size:.8em;color:var(--mut,#8a7a5e);margin:10px 2px 4px}.dqc{display:flex;flex-wrap:wrap;gap:6px}.dqc button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:7px 13px;font:inherit;font-size:.92em;font-weight:700;color:var(--gink);cursor:pointer;min-height:38px}.dqc .mo{border-style:dashed;color:var(--au)}
 .dkh .dkt{display:block;color:var(--gink)}.dkh .note{margin:2px 0 6px}.dkz{text-align:center;color:var(--au);font-weight:700;margin:4px 0 8px}
+.ocgl{display:block;font-style:normal;color:#F1C75B;font-weight:700;font-size:.86em;margin-top:3px}
 .glwm .gln small{display:block;font-size:.88em;font-weight:400;opacity:.85}.glwm .gln small.glx{font-size:.8em;opacity:.7}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -1585,7 +1586,7 @@ function friHtml() { if (new Date(Date.now() + 3 * 36e5).getUTCDay() !== 5) retu
 function hCard(d, cls, go, sub) { const f = d.gender === "f", old = d.grave && graveOld(d.grave);
   const gl = d.burialPlace ? `<span class="ocg ocg1 ocbp"><small>${f ? "دُفنت في" : "دُفن في"}</small><b>${e(d.burialPlace)}</b></span>` : d.grave && !old ? `<button type="button" class="ocg ocg1" data-go="${gHas(d) ? "map-" : "d-"}${e(d.id)}" aria-label="${e("قبر " + gAr(d.grave))}"><small>القبر</small><b>${e(gAr(d.grave))}</b></button>` : "";
   return `<div class="occ ocx oc2 tkt hc ${cls}"><button class="ocb" data-go="${go}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span class="oct"><b class="fitn">${e(dispName(Object.assign({}, d, { grandfather: "" })))}</b><span class="oco">${sub}</span>${d.occNote && !d.occUrl && cls === "" ? `<small>&#128205; ${e(d.occNote)}</small>` : ""}</span></button><div class="ocst">${gl}<a class="ocfb" href="#f-${e(d.id)}">&#128214; الفاتحة</a><small class="ocn" data-ftc="${e(d.id)}"></small></div>${cls === "" && d.occUrl ? `<a class="ocl" href="${e(d.occUrl)}" target="_blank" rel="noopener">&#128205; ${e(d.occNote || "الموقع")}</a>` : ""}</div>`; }
-function homeOcc() { const l = DB.list.map(d => [d, occOf(d)]).filter(x => x[1] && !majInfo(x[0])); if (!l.length) return "";
+function homeOcc() { const rc = hOn("recent") ? recentDead().map(d => d.id) : []; const l = DB.list.map(d => [d, occOf(d)]).filter(x => x[1] && !majInfo(x[0]) && !rc.includes(x[0].id)); if (!l.length) return "";
   l.sort((a, b) => (P.fav.includes(b[0].id) ? 1 : 0) - (P.fav.includes(a[0].id) ? 1 : 0));
   return `<h2 class="obh"><span aria-hidden="true">&#129293;</span>مناسبات اليوم</h2>` + l.map(([d, o]) => hCard(d, "", "f-" + d.id, `${o} ${d.gender === "f" ? "لرحيلها" : "لرحيله"}`)).join(""); }
 const funList = () => { const now = Date.now(); return DB.list.filter(d => d.funeralAt && Date.parse(d.funeralAt) > now - 90 * 6e4 && Date.parse(d.funeralAt) - now < 24 * 36e5).sort((a, b) => Date.parse(a.funeralAt) - Date.parse(b.funeralAt)); };
@@ -1722,7 +1723,7 @@ V.home = () => { const s = S(), now = Date.now(), hw = hwOn();
   ${hw || !hOn("pt") ? "" : ptCard()}${hw ? "" : `<button class="sbox sb2" data-go="search"><span class="mg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></span><span class="tx"><b>ابحث عن متوفى</b><small>بالاسم أو اسم العائلة</small></span></button>`}
   ${P.favTop || !hOn("fav") ? "" : favStrip()}${(() => { const r = hOn("recent") ? recentDead() : []; return r.length ? `<h2 class="obh"><span aria-hidden="true">&#127808;</span>انتقلوا إلى رحمة الله</h2>
   ${r.map(d => { const n = daysAgo(d), m = majInfo(d), bd = (n <= 1 ? `<i class="ocbd">جديد</i>` : "") + (m && (m.k === "on" || m.k === "last") ? `<i class="ocbd mj">${d.gender === "f" ? "مجلسها" : "مجلسه"} اليوم</i>` : "");
-    return hCard(d, "ocd", "d-" + d.id, `${agoTxt(n)} · ${e(hij(new Date(d.dateG + "T12:00:00Z")))}${bd}`); }).join("")}
+    const oc = occOf(d); return hCard(d, "ocd", "d-" + d.id, `${agoTxt(n)} · ${e(hij(new Date(d.dateG + "T12:00:00Z")))}${bd}${oc ? `<i class="ocgl">&#9670; ${oc} ${d.gender === "f" ? "لرحيلها" : "لرحيله"}</i>` : ""}`); }).join("")}
   ${r.length > 5 ? `<button class="btn w" data-go="wafayat">عرض الكل (${ar(r.length)}) &#8249;</button>` : ""}` : ""; })()}
   ${hw && hwCfg().mem || !hOn("occ") ? "" : homeOcc()}
   ${friHtml()}${remHtml()}
@@ -3148,7 +3149,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2027-01-01h";
+const BUILD = "2027-01-02a";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
