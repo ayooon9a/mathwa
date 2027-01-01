@@ -1292,6 +1292,7 @@ html[data-th=n] .thxc{background:#2a2414;border-color:#4a4128}html[data-th=n] .t
 #trst.on{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .35s ease,opacity .35s,visibility 0s}#trst .tsv{flex:none;width:50px}#trst .tsv svg{width:50px;height:auto;display:block}#trst .tst{flex:1;min-width:0;display:block!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important}#trst .tsv{background:none!important;padding:0!important}#trst .tst b,#trst .tst small{display:block!important;white-space:normal}#trst b{display:block;color:#FFE28A;font-size:.92em}#trst small{display:block;font-size:.82em;opacity:.95}#trst em{font-style:normal;color:#FFE28A;font-weight:700;font-size:.82em;white-space:nowrap}
 .sepv{font-style:normal;opacity:.45;font-weight:300;margin:0 .12em}
 .dsho.vrec{background:#14473A;border-color:#14473A}.dsho.vrec b{color:#FFE28A}.dsho.vrec small{color:#d8e6dd}.dsho.vrec i,.dsho.vrec em{color:#FFE28A}.dsho.vrec:disabled{opacity:.75;cursor:default}.ahd .aht.on{border:2px solid #C9A24A}
+.bnx,.ocg,[data-gs],.gltm,.ptlink{position:relative}.bnx::after,.ocg::after,[data-gs]::after,.gltm::after,.ptlink::after{content:"";position:absolute;inset:-9px}
 .glwm .gln small{display:block;font-size:.88em;font-weight:400;opacity:.85}.glwm .gln small.glx{font-size:.8em;opacity:.7}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -1374,7 +1375,7 @@ let DB = { zones: [{id:"z1",name:"المنطقة المرقّمة",sort:1},{id:"
 let P = { fav: [], fs: 1, th: "w", dev: "", fat: {}, kh: {}, who: "" };
 try { const c = JSON.parse(localStorage.getItem(CK) || "null"); if (c && c.list) DB = c; } catch (e) {}
 try { const p = JSON.parse(localStorage.getItem(PK) || "null"); if (p) P = Object.assign(P, p); } catch (e) {}
-if (!P.dev) { P.dev = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} }
+if (!P.dev) { P.dpTip = 1; P.dev = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} }
 const saveCache = () => { try { localStorage.setItem(CK, JSON.stringify(DB)); } catch (e) {} };
 const savePrefs = () => { try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} };
 const S = () => Object.assign({}, DEF, DB.settings || {});
@@ -1573,7 +1574,7 @@ function remLoad() { if (window._remIds || !sb) return; sb.rpc("rem_pool").then(
 function friHtml() { if (new Date(Date.now() + 3 * 36e5).getUTCDay() !== 5) return ""; const l = DB.list.filter(d => { const n = daysAgo(d); return n != null && n >= 0 && n <= 6; }).sort((a, b) => (b.dateG > a.dateG ? 1 : -1)); if (!l.length) return "";
   return `<h2 class="obh"><span aria-hidden="true">&#129293;</span>جمعة مباركة<small class="obs">رحلوا هذا الأسبوع</small></h2><div class="frs"><p>اقرأ لهم الفاتحة وادعُ لهم</p>${l.slice(0, 6).map(d => `<a class="frn" href="#f-${e(d.id)}"><b class="fitn">${e(dispName(d))}</b><i>${agoTxt(daysAgo(d))}</i></a>`).join("")}${l.length === 1 ? `<a class="btn frb" href="#f-${e(l[0].id)}">&#128214; اقرأ ${l[0].gender === "f" ? "لها" : "له"} الفاتحة</a>` : `<small class="frt">اضغط على الاسم لتقرأ الفاتحة</small>`}</div>`; }
 function hCard(d, cls, go, sub) { const f = d.gender === "f", old = d.grave && graveOld(d.grave);
-  const gl = d.burialPlace ? `<span class="ocg ocg1 ocbp"><small>${f ? "دُفنت في" : "دُفن في"}</small><b>${e(d.burialPlace)}</b></span>` : d.grave && !old ? `<button type="button" class="ocg ocg1" data-go="${gHas(d) ? "map-" : "d-"}${e(d.id)}" aria-label="${e("قبر " + d.grave)}"><small>القبر</small><b>${e(gAr(d.grave))}</b></button>` : "";
+  const gl = d.burialPlace ? `<span class="ocg ocg1 ocbp"><small>${f ? "دُفنت في" : "دُفن في"}</small><b>${e(d.burialPlace)}</b></span>` : d.grave && !old ? `<button type="button" class="ocg ocg1" data-go="${gHas(d) ? "map-" : "d-"}${e(d.id)}" aria-label="${e("قبر " + gAr(d.grave))}"><small>القبر</small><b>${e(gAr(d.grave))}</b></button>` : "";
   return `<div class="occ ocx oc2 tkt hc ${cls}"><button class="ocb" data-go="${go}"><img src="${e(avatar(d))}" alt="" loading="lazy"><span class="oct"><b class="fitn">${e(dispName(Object.assign({}, d, { grandfather: "" })))}</b><span class="oco">${sub}</span>${d.occNote && !d.occUrl && cls === "" ? `<small>&#128205; ${e(d.occNote)}</small>` : ""}</span></button><div class="ocst">${gl}<a class="ocfb" href="#f-${e(d.id)}">&#128214; الفاتحة</a><small class="ocn" data-ftc="${e(d.id)}"></small></div>${cls === "" && d.occUrl ? `<a class="ocl" href="${e(d.occUrl)}" target="_blank" rel="noopener">&#128205; ${e(d.occNote || "الموقع")}</a>` : ""}</div>`; }
 function homeOcc() { const l = DB.list.map(d => [d, occOf(d)]).filter(x => x[1] && !majInfo(x[0])); if (!l.length) return "";
   l.sort((a, b) => (P.fav.includes(b[0].id) ? 1 : 0) - (P.fav.includes(a[0].id) ? 1 : 0));
@@ -3100,6 +3101,7 @@ async function treeToast(d, k) { const W = { f: ["&#128214;", "فاتحتك", "�
   const f = d.gender === "f", sh = f ? "شجرتها" : "شجرته", mh = f ? "محبينها" : "محبينه"; let data = null, tot = 0;
   try { const r = sb ? await sb.rpc("tree_counts", { did: d.id }) : null; data = r && r.data; tot = ["f", "d", "k", "t", "v"].reduce((a, x) => a + (+(data || {})[x] || 0), 0); } catch (x) {}
   const l2 = !tot ? "" : tot === 1 ? `&#127793; بدأت ${sh} ${W[3]}، وأنت أول من زرعها` : TRM.includes(tot) ? `&#127795; ${sh} كبرت، صار فيها ${ar(tot)} ورقة من ${mh}` : `&#127807; ${ar(tot)} ورقة من ${mh}`;
+  for (let i = 0; i < 300 && document.querySelector(".sheet"); i++) await new Promise(r => setTimeout(r, 400));
   let el = $("trst"); if (!el) { el = document.createElement("button"); el.id = "trst"; el.type = "button"; document.body.appendChild(el); }
   el.innerHTML = `<span class="tsv">${treeSvg(data || {})}</span><span class="tst"><b>${W[0]} ${W[1]} ${W[2]} ورقة في ${sh}</b>${l2 ? `<small>${l2}</small>` : ""}</span><em>عرض ›</em>`;
   el.onclick = () => { el.classList.remove("on"); const [rk, ra] = route(); if (rk === "d" && ra === d.id) { const b = $("trb"); if (b) { if ($("tree").hidden) b.click(); b.scrollIntoView({ block: "center", behavior: "smooth" }); } } else { window._trOpen = d.id; go("d-" + d.id); } };
@@ -3133,7 +3135,7 @@ const ICO = {glow:`<path d="M40 8a22 22 0 1 0 16 38A24 24 0 0 1 40 8z" fill="#1B
 ICO.photo = `<rect x="7" y="18" width="50" height="36" rx="9" fill="#1B6B4A"/><path d="M22 19l4-8h12l4 8z" fill="#1B6B4A"/><circle cx="32" cy="36" r="11" fill="#C9A24A"/><circle cx="32" cy="36" r="5" fill="#1B6B4A"/><circle cx="48" cy="26" r="2.5" fill="#C9A24A"/>`;
 const ico = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
 /* ----- الساعة والحرارة والزوار ----- */
-const BUILD = "2027-01-01e";
+const BUILD = "2027-01-01f";
 function tickClock() { const s = fT(Date.now()), m = s.match(/^(.*?)[\s\u202f\u00a0]+(\S+)$/), h = m ? m[1] : s, per = m ? m[2] : "";
   document.querySelectorAll(".ck").forEach(el => el.innerHTML = `${e(h)}<span>${e(per)}</span>`);
   document.querySelectorAll(".cday").forEach(el => el.textContent = fDM(Date.now(), "islamic-umalqura")); }
@@ -4708,7 +4710,7 @@ addEventListener("hashchange", () => { const [k, a] = route(); if ((k === "d" ||
 if (P.lastOpen !== todayStr()) { P.lastOpen = todayStr(); savePrefs(); hit("open", ""); }
 loadAll().then(() => { const k = route()[0]; if (!["req", "admin", "settings", "search", "s", "qr"].includes(k)) render(); else if (k === "search" && $("q")) $("q").dispatchEvent(new Event("input")); });
 setInterval(() => { if (route()[0] === "home") render(); }, 60000);
-function sheet(html, bind) { const w = document.createElement("div"); w.className = "sheet"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
+function sheet(html, bind) { const tq = document.getElementById("trst"); if (tq) tq.classList.remove("on"); const w = document.createElement("div"); w.className = "sheet"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
   w.innerHTML = `<div>${html}</div>`; document.body.appendChild(w); const close = () => w.remove(); w.addEventListener("click", ev => { if (ev.target === w) close(); });
   w.querySelectorAll("[data-x]").forEach(b => b.onclick = close); if (bind) bind(w, close); const f = w.querySelector("button"); if (f) f.focus(); }
 function notifySheet(d) { const link = `${dLink(d)}`;
